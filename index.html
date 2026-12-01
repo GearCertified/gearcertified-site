@@ -133,7 +133,7 @@ header :focus-visible{outline-color:#fff}
 nav{display:flex;gap:28px;font-weight:600;font-size:.95rem}
 nav a{padding:8px 2px;border-bottom:2px solid transparent;transition:border-color .2s}
 nav a:hover{border-color:#fff}
-.logo{display:block;line-height:0}.logo img{height:auto;width:200px;max-width:55vw;filter:invert(1)}
+.logo{display:block;line-height:0}@media (max-width:900px){.logo a{display:block;padding:18px 26px;margin:-18px -26px;-webkit-tap-highlight-color:transparent;cursor:pointer}}.logo img{height:auto;width:200px;max-width:55vw;filter:invert(1)}
 .btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:.01em;font-size:.95rem;padding:15px 28px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s}
 .btn-primary{background:var(--green);color:#fff}
 .btn-primary:hover{background:var(--green-2)}
@@ -1058,8 +1058,8 @@ footer .fsub-msg{text-align:left}
 html{--a11y-b:56px;--a11y-d:56px;--ws:1}
 html[data-a11y-size="s"]{--ws:.82}
 html[data-a11y-size="l"]{--ws:1.25}
-@media (max-width:700px){html{--a11y-b:21vh;--a11y-d:48px}}
-#a11yBtn{position:fixed;left:20px;bottom:calc(var(--a11y-b) + env(safe-area-inset-bottom,0px));z-index:60;width:calc(var(--a11y-d)*var(--ws));height:calc(var(--a11y-d)*var(--ws));padding:0;display:grid;place-items:center;border-radius:50%;border:4px solid rgba(200,200,200,.8);background:#1c1c1c;color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s,opacity .2s}
+@media (max-width:700px){html{--a11y-b:14vh;--a11y-d:48px}}
+#a11yBtn{position:fixed;left:20px;bottom:calc(var(--a11y-b) + env(safe-area-inset-bottom,0px));z-index:60;width:calc(var(--a11y-d)*var(--ws));height:calc(var(--a11y-d)*var(--ws));padding:0;display:grid;place-items:center;border-radius:50%;border:3px solid #9a9a9a;background:#1c1c1c;color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s,opacity .2s}
 #a11yBtn:hover{transform:scale(1.06)}
 #a11yBtn:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
 #a11yBtn svg{width:50%;height:50%;display:block}
@@ -1430,7 +1430,7 @@ html.a11y-seizure .rev-dup,html.a11y-seizure .rev-clone,html.a11y-adhd .rev-dup,
 <h3>Information we collect</h3><ul><li>Your email address, when you sign up for launch notifications or updates.</li><li>A record of your consent: the date and time, the wording you agreed to, the version of this policy, and where you signed up.</li><li>Your name, email address, message, and any attachments, if you email us.</li><li>Technical data such as your IP address, browser and device type, and the pages you request. Our hosting provider logs this automatically, and Google receives your IP address when your browser loads the fonts used on this site.</li><li>Small settings saved in your own browser, such as that you signed up, your consent record, and your light or dark mode choice.</li></ul><p>We do not collect payment card details or run a checkout on this website. Purchases are made on Amazon.</p>
 <h3>How and why we use it</h3><ul><li>To notify you when we launch, after you sign up (to provide what you asked for).</li><li>To send you product updates, launch news, offers, and other marketing emails (with your consent, which you can withdraw at any time).</li><li>To answer your messages and give support.</li><li>To keep proof of consent and unsubscribe requests, and to comply with the law (legal obligation and our legitimate interest in protecting our business).</li><li>To keep the website secure and working, and to prevent misuse of our sign-up form (legitimate interests).</li></ul>
 <h3>Consent</h3><p>We ask for your consent before sending marketing emails, and you give it by ticking the box on our sign-up form. You can withdraw your consent at any time by using the unsubscribe link in any of our emails or by emailing us. Withdrawing consent does not affect what we did before you withdrew it.</p>
-<h3>Sharing and service providers</h3><p>We do not sell your personal information, and we do not share it for cross-context behavioral advertising. We share information only with service providers that help us run this website and send email, under contract and only for our purposes, and when required by law or to protect our rights. These currently include:</p><ul><li>Google, which stores our sign-up list (using Google Sheets) and provides the fonts used on this site.</li><li>Our website hosting provider, which delivers this site and keeps technical logs.</li><li>Wikipedia (Wikimedia Foundation) and TheMealDB, which may receive the text of a general question you type into our chat assistant (such as a recipe or topic question) when the assistant cannot answer it itself, along with your IP address. Please do not type personal information into the chat.</li><li>The email service we use to send our emails, once we start sending them.</li></ul><p>If we sell or restructure our business, your information may be transferred to the new owner, who must continue to protect it under this policy.</p>
+<h3>Sharing and service providers</h3><p>We do not sell your personal information, and we do not share it for cross-context behavioral advertising. We share information only with service providers that help us run this website and send email, under contract and only for our purposes, and when required by law or to protect our rights. These currently include:</p><ul><li>Google, which stores our sign-up list (using Google Sheets) and provides the fonts used on this site.</li><li>Our website hosting provider, which delivers this site and keeps technical logs.</li><li>The email service we use to send our emails, once we start sending them.</li></ul><p>If we sell or restructure our business, your information may be transferred to the new owner, who must continue to protect it under this policy.</p>
 <h3>Amazon</h3><p>Our products are sold on Amazon, and the Amazon links on this website go to our own product listing. This is not an affiliate website. When you click through, you leave this website. Amazon handles your order, payment, shipping, and returns under its own terms and privacy notice, and we do not see your Amazon account or payment details. As a seller, we may receive limited order information from Amazon, which we use only as Amazon allows and to handle your order or support request.</p>
 <h3>International transfers</h3><p>We and our providers may process information in countries other than your own, including Canada and the United States. Where the law requires, we use appropriate safeguards for these transfers.</p>
 <h3>How long we keep it</h3><p>We keep your email address until you unsubscribe or ask us to delete it. We may keep a minimal record of your consent and unsubscribe request afterwards so we can honor your choice and meet legal requirements, such as proof of consent under Canada’s anti-spam law. We keep support emails for as long as needed to help you and meet our legal obligations.</p>
@@ -2137,15 +2137,17 @@ addEventListener("resize",function(){if(away)root.style.setProperty("--annh",bar
 </script>
 <style id="gc-chat-css">
 /* customer support assistant */
-#gcChatBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:58;display:flex;align-items:center;gap:9px;height:52px;padding:0 20px 0 17px;border:0;border-radius:999px;background:var(--ink);color:var(--white);font:700 .88rem/1 Inter,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 12px 28px -10px rgba(0,0,0,.55);transition:transform .2s}
+#gcChatBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:58;display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--white);cursor:pointer;box-shadow:0 12px 28px -10px rgba(0,0,0,.55);transition:transform .2s}
+#gcChatBtn .gcc-on{position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:#22c55e;border:2.5px solid var(--white);box-sizing:border-box}
 #gcChatBtn:hover{transform:translateY(-2px)}
-#gcChatBtn svg{width:21px;height:21px;flex:none}
+#gcChatBtn svg{width:26px;height:26px;flex:none}
 #gcChatBtn:focus-visible,#gcChat button:focus-visible,#gcChat input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #gcChat{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:59;width:min(380px,calc(100vw - 32px));height:min(580px,calc(100vh - 120px));height:min(580px,calc(100dvh - 120px));display:none;flex-direction:column;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 26px 60px -20px rgba(0,0,0,.5);overflow:hidden;font-family:Inter,system-ui,sans-serif}
 #gcChat.open{display:flex}
 #gcChat .gcc-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:var(--ink);color:var(--white)}
 #gcChat .gcc-hd b{display:block;font-size:.98rem;font-weight:800}
 #gcChat .gcc-hd span{display:block;font-size:.76rem;opacity:.75;margin-top:2px}
+#gcChat .gcc-hd span{display:flex;align-items:center;gap:6px}#gcChat .gcc-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex:none}
 #gcChat .gcc-x{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
 #gcChat .gcc-x:hover{background:rgba(128,128,128,.3)}
 #gcChat .gcc-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;background:var(--white)}
@@ -2166,7 +2168,19 @@ addEventListener("resize",function(){if(away)root.style.setProperty("--annh",bar
 #gcChat .gcc-send{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--ink);color:var(--white);cursor:pointer}
 #gcChat .gcc-send svg{width:19px;height:19px}
 #gcChat .gcc-note{padding:0 14px 10px;font-size:.7rem;color:var(--muted);text-align:center;background:var(--white)}
-@media (max-width:700px){#gcChatBtn{padding:0;width:52px;justify-content:center}#gcChatBtn span{display:none}#gcChat{right:12px;left:12px;width:auto;bottom:calc(78px + env(safe-area-inset-bottom,0px));height:min(580px,calc(100vh - 100px));height:min(580px,calc(100dvh - 100px))}}
+@media (max-width:700px){
+#gcChat{left:0;right:0;top:0;bottom:auto;width:auto;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}
+#gcChat.open~#gcChatBtn{display:none}
+html.gc-chat-open #a11yBtn,html.gc-chat-open #a11yPanel{display:none!important}
+#gcChat .gcc-hd{padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px 16px}
+#gcChat .gcc-x{width:44px;height:44px;font-size:1.8rem}
+#gcChat .gcc-log{padding:14px 14px 8px;gap:10px;-webkit-overflow-scrolling:touch}
+#gcChat .gcc-m{max-width:90%;font-size:1rem;line-height:1.45}
+#gcChat .gcc-a{padding:11px 15px;font-size:.9rem;min-height:44px}
+#gcChat .gcc-in{padding:10px 12px 6px}
+#gcChat .gcc-in input{padding:13px 16px}
+#gcChat .gcc-note{padding:2px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+}
 @media (prefers-reduced-motion:reduce){#gcChat .gcc-dots i{animation:none;opacity:.6}}
 </style>
 <script id="gc-chat-js">
@@ -2199,102 +2213,108 @@ function buy(){var u=amz();return u?{l:"Buy on Amazon",h:u,x:1,p:1}:null}
 /* knowledge: k = keywords (prefix match; a trailing | means whole word), w = weight, a = answer, b = buttons */
 var KB=[
 {k:["human","real person","representative","speak to","talk to","customer service","customer support","support team","phone","call|","contact","reach you","reach out","get in touch","message you","email you","live chat"],w:2,
- a:function(){return"Happy to connect you with our team. Please use the contact page, or email "+EMAIL+"."},b:["contact","email"]},
+ a:function(){return"Our team can help through the contact page or at support@gearcertified.com."},b:["contact","email"]},
 {k:["are you a","are you human","are you real","are you ai","ai|","bot|","robot","chatgpt"],w:2,
- a:function(){return"I\u2019m GearCertified\u2019s automated virtual assistant, not a person. I can answer basic questions and help you find things on the site. For anything else, our team is on the contact page."},b:["contact"]},
+ a:function(){return"I’m an automated assistant, not a person. Our team is on the contact page if you’d rather talk to someone."},b:["contact"]},
 {k:["injur","pain","doctor","medical","surgery","carpal","tendon","tendin","condition","safe for","health","rehab","arthritis","sprain"],w:2,
- a:function(){return"I can\u2019t give medical or fitness advice, and nothing on this site is medical advice. Please talk to a qualified professional if you\u2019re unsure about your health. For product questions our team can help on the contact page."},b:["contact"]},
+ a:function(){return"I can’t give medical advice. Please check with a qualified professional."},b:[]},
 {k:["wholesale","bulk","distribut","retailer","sponsor","partner","collab","influencer","affiliate","press","media|","business","custom","logo","private label","team order","gym order"],w:2,
- a:function(){return"That\u2019s a question for our team directly. Please send it through the contact page so the right person sees it."},b:["contact","email"]},
+ a:function(){return"That’s one for our team. Please send it through the contact page."},b:["contact","email"]},
 {k:["return","refund","exchange","order","track","cancel","damaged","defect","broken","missing","warranty","replace","lost package","wrong item","invoice","receipt"],w:1.5,
- a:function(){return"Purchases are made on Amazon, and Amazon handles orders, shipping, returns and refunds under its own policies. For help with an existing order, please contact Amazon. If something is wrong with the product itself, our team can help, so use the contact page."},b:["contact","terms"]},
+ a:function(){return"Orders, shipping and returns are handled by Amazon. If the product itself has a problem, our team can help."},b:["contact"]},
 {k:["unsubscribe","stop emails","opt out","opt-out","delete my data","delete my information","remove my email","stop receiving","too many emails"],w:2,
- a:function(){return"Every marketing email has an unsubscribe link. You can also email "+EMAIL+" and we\u2019ll stop marketing emails within 10 business days of your request."},b:["email","privacy"]},
+ a:function(){return"Use the unsubscribe link in any email, or email support@gearcertified.com and we’ll stop marketing emails within 10 business days."},b:["email"]},
 /* ---- brand notes: price + function only; prices seen on each brand's site Dec 2026, update when they change ---- */
 {k:["versa","gripps","gripp","versagripps","versa gripp","versa grip"],w:6,
- a:function(){return"Versa Gripps Pro are $79.99 on versagripps.com (Dec 2026), so Vanta Grips at $32.95 are about $47 less. On function, Versa Gripps are wrist straps for pulling with no cable attachment, while Vanta Grips’ steel ring attaches to cable machines too, so one pair covers both."},b:function(){return live()?[buy()]:["box"]}},
+ a:function(){return"Versa Gripps Pro are $79.99 (Dec 2026) vs $32.95 for Vanta Grips. Versa Gripps have no cable attachment, while Vanta’s steel ring clips onto cables too."},b:[]},
 {k:["battalion","battalionusa","death grip","deathgrip","cuff strap","cuff straps"],w:6,
- a:function(){return"Battalion’s Death Grip Cuff Straps are $57.99 on battalionusa.com (Dec 2026), so Vanta Grips at $32.95 are about $25 less. Both are made for the same job: grip and wrist support for pulling and cable work."},b:function(){return live()?[buy()]:["box"]}},
+ a:function(){return"Battalion’s Death Grip Cuff Straps are $57.99 (Dec 2026) vs $32.95 for Vanta Grips."},b:[]},
 {k:["titangoat","titan goat","titan-goat"],w:6,
- a:function(){return"TitanGoat Hybrid Grips are €49.90 on titangoat.com (Dec 2026, in euros, before shipping and taxes). Vanta Grips are $32.95 USD, which is lower in most cases. Both are made for the same job: grip and wrist support for pulling and cable work."},b:function(){return live()?[buy()]:["box"]}},
+ a:function(){return"TitanGoat Hybrid Grips are €49.90 before shipping and taxes (Dec 2026). Vanta Grips are $32.95 USD."},b:[]},
 /* ---- comparisons: factual about Vanta only; no claims about other brands ---- */
 {k:["other brand","other brands","competitor","competition","compared to","compare to","compare with","comparison","vs|","vs.","versus","better than","difference between","how are you different","what makes you different","why choose","why buy","why vanta","alternative","alternatives","similar to"],w:2.8,
- a:function(){return"Vanta Grips are $32.95 and work as both lifting straps and cable cuffs, with built-in wrist support. Which brand or product are you comparing against? I can give you the price difference and how they function."},b:function(){return live()?[buy()]:["box"]}},
+ a:function(){return"Vanta Grips are $32.95 and work as both lifting straps and cable cuffs. Which product are you comparing against?"},b:[]},
 {k:["ankle cuff","ankle cuffs","ankle strap","ankle straps","ankle","kickback","kickbacks","glute kickback","leg extension","leg curl","hip abduction","hip adduction","leg exercise","leg exercises"],w:6,
- a:function(){return"Yes, you can use Vanta Grips on your ankles. The steel ring clips onto a cable machine the same way, so they work for ankle cable exercises like glute kickbacks, hip abduction and leg curls."},b:["size"]},
+ a:function(){return"Yes. The steel ring clips onto a cable machine, so they work for ankle exercises like kickbacks and leg curls."},b:[]},
 {k:["exercise","exercises","can i do","can i use","can you do","what can i do","what can i use","which lifts","which exercises","what lifts","what movements","workout","workouts","row","rows","rowing","deadlift","deadlifts","pull up","pull ups","pull-up","pullup","pullups","chin up","chin ups","lat pulldown","pulldown","pulldowns","shrug","shrugs","curl","curls","face pull","face pulls","pushdown","pushdowns","tricep","triceps","bicep","biceps","cable fly","cable flys","cable row","cable rows","rdl","romanian","hang","hangs","farmer","carry","carries"],w:5,
- a:function(){return"Yes, Vanta Grips are made for pulling and cable exercises. Use them for rows, lat pulldowns, pull-ups, deadlifts, shrugs, curls, face pulls, pushdowns and other cable work, and on your ankles for cable kickbacks and leg work. They aren’t made for pressing movements."},b:["faq"]},
+ a:function(){return"Yes, they’re made for pulling and cable work: rows, pulldowns, pull-ups, deadlifts, shrugs, curls, face pulls and more. Not for pressing movements."},b:[]},
 {k:["cable cuff","cable cuffs","cable wrist","wrist cuff","wrist cuffs","cable attachment","cable handle","cable handles","cuffs vs","vs cuff","vs cuffs","versus cuff","than cuffs","than cuff"],w:5,
- a:function(){return"Cable cuffs only work on cable machines. Vanta Grips replace them: the steel ring clips onto the cable, and the same pair also works as lifting straps on bars, so you don’t need both."},b:["faq"]},
+ a:function(){return"They replace cable cuffs. The steel ring clips onto the cable, and the same pair works as lifting straps on bars."},b:[]},
 {k:["lifting strap","lifting straps","regular straps","normal straps","traditional strap","traditional straps","versus strap","vs strap","vs straps","strap or","straps or","straps vs","straps versus","straps instead","better than straps","than straps","than strap"],w:5,
- a:function(){return"Regular lifting straps are a loose strip you loop and wrap around the bar, which takes setup between sets, and they don’t work on cables. Vanta Grips have a palm flap that stays upright so you wrap the bar in one quick motion, plus wrist support, and the steel ring attaches to cable machines."},b:["faq"]},
+ a:function(){return"Regular straps need wrapping between sets and don’t work on cables. Vanta Grips have a palm flap for a quick one-motion wrap, built-in wrist support and a steel ring for cables."},b:[]},
 {k:["chalk","bare hand","barehand","hook","hooks","gloves","glove","wrist wrap","wrist wraps","figure 8","figure-8","figure eight","than chalk","than hooks"],w:4,
- a:function(){return"Chalk, hooks and bare hands give you no wrist support or cable attachment. Vanta Grips add a rubber grip and padded wrist support, and they clip onto cables too."},b:["faq"]},
+ a:function(){return"Those give no wrist support or cable attachment. Vanta Grips add both, plus a rubber grip."},b:[]},
+{id:"bump",k:["bump","hump","raised","nub","finger padding","finger pad","finger pads","finger cushion","top of the grip","top of the flap","top of the palm","top padding","knuckle","knuckles"],w:6,
+ a:function(){return"The raised bump at the top of the grip is extra finger padding. It cushions your fingers and helps you hold the bar more securely."},b:[]},
+{id:"neck",k:["hourglass","hour glass","neck","narrow part","narrow section","waist","flop","flops","floppy","flopping","flop over","rigid","rigidity","stiff","stiffness","falls over","fold over","folds over","keeps its shape","hold its shape","holds its shape","stay upright","stays upright"],w:6,
+ a:function(){return"The hourglass-shaped neck is padded for extra rigid support. It keeps the palm flap standing upright instead of flopping over, so it’s easy to reach for the bar and wrap in one motion."},b:[]},
+{id:"both",k:["bumps","palm flap","palm flaps","flap","flaps","padded parts","padded areas","padded details","what is the padding for","what's the padding for","padding for","what are the bumps"],w:6,
+ a:function(){return"There are two padded details. The bump on top is finger padding for comfort and grip, and the hourglass-shaped neck is padded for rigid support so the flap stays upright and doesn’t flop."},b:[]},
 /* ---- general Amazon knowledge (what is Prime, orders, returns, payment, reviews) ---- */
 {k:["signup for prime","sign up for prime","join prime","get prime","become a prime","how do i get prime","free trial","trial|","how much is prime","how much does prime","how much for prime","prime cost","prime price","prime fee","prime subscription","cancel prime","prime trial"],w:1.9,
- a:function(){return"You can join, manage or cancel Prime from your Amazon account on Amazon\u2019s Prime page. Amazon sometimes offers a free trial to new members, and pricing and plans vary by country, so Amazon is the best place to see what you qualify for. You don\u2019t need Prime to buy Vanta Grips. Prime just gets you free shipping on eligible U.S. orders."},b:function(){return live()?[buy()]:["signup"]}},
+ a:function(){return"You can join or cancel from your Amazon account. You don’t need Prime to buy Vanta Grips; it just gives free shipping on eligible U.S. orders."},b:[]},
 {k:["what is prime","what's prime","whats prime","what does prime","what do prime","what is a prime","amazon prime","prime member","prime membership","prime benefits","prime perks","prime video","prime eligible","prime shipping","prime"],w:1.9,
- a:function(){return"Amazon Prime is Amazon\u2019s paid membership program. Members typically get fast, free shipping on eligible items, plus extras like Prime Video and access to member-only deals such as Prime Day. Exact benefits, prices and availability depend on your country and can change, so check Amazon for current details. For our grips, Prime members in the U.S. get free shipping on Amazon."},b:function(){return live()?[buy()]:["signup","faq"]}},
+ a:function(){return"Amazon Prime is Amazon’s paid membership, with free fast shipping on eligible items and perks like Prime Video. Details vary by country. U.S. Prime members get free shipping on our grips."},b:[]},
 {k:["prime day","black friday","cyber monday","amazon sale","amazon deals","lightning deal"],w:1.9,
- a:function(){return"Prime Day is Amazon\u2019s big sales event for Prime members, with deals across lots of products. Amazon announces the dates and the deals, so keep an eye on Amazon for details. If you sign up for our newsletter, we\u2019ll also let you know about our own deals and restocks."},b:["signup"]},
+ a:function(){return"Prime Day is Amazon’s big sales event for Prime members. Amazon announces the dates."},b:[]},
 {k:["what is amazon","what's amazon","who is amazon","what does amazon","amazon account","amazon app","do i need an amazon","need an amazon","need amazon","need an account","create an account","sign in","log in|","login","is amazon safe","is amazon legit","is amazon trusted"],w:1.9,
- a:function(){return"Amazon is the online marketplace where Vanta Grips are sold. You\u2019ll need an Amazon account to place an order, and checkout, payment, shipping and returns all happen on Amazon under its own policies. This website doesn\u2019t have accounts or logins."},b:function(){return live()?[buy()]:["signup"]}},
+ a:function(){return"Amazon is the marketplace where Vanta Grips are sold. You need an Amazon account to order, and payment, shipping and returns all happen there."},b:[]},
 {k:["your orders","where is my order","where's my order","where is my package","track my","how do i track","how do i return","how to return","how can i return","start a return","return policy","a-to-z","a to z","amazon return","amazon refund","amazon returns"],w:2,
- a:function(){return"Because purchases are made on Amazon, Amazon handles tracking, returns and refunds. Sign in to Amazon and open Your Orders to track a package, start a return or request a refund. Return windows and conditions are set by Amazon\u2019s policy. If something is wrong with the grips themselves, our team can help through the contact page."},b:["contact","terms"]},
+ a:function(){return"Amazon handles tracking and returns. Sign in and open Your Orders. If the grips themselves have a problem, contact our team."},b:["contact"]},
 {k:["leave a review","write a review","how do i review","how to review","review my order","review the product","post a review"],w:2,
  a:function(){return"To review something you bought, sign in to Amazon, open Your Orders and choose the option to write a product review next to the item. Reviews on Amazon are the best place to share your feedback publicly. We read them and appreciate every one."},b:[]},
 {k:["payment method","pay with","how do i pay","how can i pay","credit card","debit card","paypal","apple pay","google pay","klarna","afterpay","installment","gift card"],w:1.9,
- a:function(){return"Payment happens at checkout on Amazon, which shows the payment options available to your account and country. We never see or store your payment details."},b:["privacy"]},
+ a:function(){return"Payment happens at checkout on Amazon. We never see your payment details."},b:[]},
 {k:["launch","release","when do","when will","when can","available","availability","where can i buy","where to buy","how do i buy","how can i buy","buy","purchase","amazon","on sale","in stock","restock","countdown","jan"],w:1,
- a:function(){return live()?"Vanta Grips are live on Amazon.com at $32.95 USD, with free shipping for U.S. Amazon Prime members. The price on Amazon when you order is what applies.":"Vanta Grips launch on Amazon.com on January 15, 2027, at $32.95 USD, with free shipping for U.S. Amazon Prime members. Join the waitlist and you\u2019ll be emailed the moment they go live."},
+ a:function(){return live()?"Vanta Grips are live on Amazon.com at $32.95 USD.":"They launch on Amazon.com on January 15, 2027 at $32.95 USD. Join the waitlist and we’ll email you when they go live."},
  b:function(){return live()?[buy()]:["signup"]}},
 {k:["price","cost","how much","usd","cheap","expensive","afford","pricing"],w:1.5,
- a:function(){return"Vanta Grips are $32.95 USD, and an order includes a pair of grips, a frosted ziplock pouch and an instructional user guide. The price shown on Amazon when you order is what applies."},b:function(){return live()?[buy()]:["signup","box"]}},
-{k:["ship","deliver","prime","free shipping","international","canada","outside the us","overseas","countries","country","abroad","uk|","europe","australia","how long"],w:1,
- a:function(){return"Shipping is through Amazon: free for U.S. Amazon Prime members, and Amazon also offers international options. You can see which destinations are available, plus delivery costs and times, at checkout on Amazon."},b:["faq"]},
+ a:function(){return"Vanta Grips are $32.95 USD, with free shipping for U.S. Amazon Prime members."},b:[]},
+{k:["ship","deliver","prime","free shipping","international","canada","outside the us","overseas","countries","country","abroad","uk|","europe","australia","how long"],w:2.5,
+ a:function(){return"Shipping is through Amazon: free for U.S. Prime members, with international options. Costs and times show at checkout."},b:[]},
 {k:["size","sizing","fit|","fits|","fitting","wrist","measure","small wrist","big wrist","too small","too big","tight","circumference","inch","cm|","how big","how small"],w:1.5,
- a:function(){return"The grips fit wrists from 5.9 to 8.1 inches (15.0 to 20.6 cm). To measure, wrap a soft tape around the narrowest part of your wrist, flat and snug but not tight, and read where the tape meets itself. The sizing guide walks you through it."},b:["size"]},
-{k:["box","included","include","come with","comes with","contents","what do i get","what\u2019s in","what's in","pouch","manual","user guide","instruction"],w:1.5,
- a:function(){return"Each order comes with a pair of lifting grips, a frosted ziplock pouch and an instructional user guide."},b:["box"]},
+ a:function(){return"They fit wrists from 5.9 to 8.1 in (15.0 to 20.6 cm). Measure around the narrowest part of your wrist, snug but not tight."},b:["size"]},
+{k:["in the box","in the package","in the pack","box","included","include","come with","comes with","contents","what do i get","what\u2019s in","what's in","pouch","manual","user guide","instruction"],w:1.5,
+ a:function(){return"A pair of grips, a frosted ziplock pouch and an instructional user guide."},b:[]},
 {k:["strap","cuff","threading","do i still need","still need"],w:2,
- a:function(){return"No. The 2-in-1 grips replace both lifting straps and cable cuffs. The palm flap stays upright so you reach for the bar and wrap it in one quick motion, and the steel ring attaches straight to cable machines."},b:["faq"]},
+ a:function(){return"No, they replace both lifting straps and cable cuffs."},b:[]},
 {k:["pinch","dig|","digs","comfort","padding","neoprene","rub","chafe"],w:2,
- a:function(){return"The wrist cuffs use premium 7mm thick neoprene, and the metal hardware sits deep inside the padding so it never touches your wrist. That\u2019s what prevents pinching and digging."},b:["faq"]},
+ a:function(){return"The wrist cuffs are 7mm neoprene, and the metal hardware sits deep inside the padding so it never touches your wrist."},b:[]},
 {k:["what is synthetic","what's synthetic","whats synthetic","what is a synthetic","what are synthetic","synthetic rubber","is the rubber synthetic","is it synthetic","what is rubber","what's rubber","whats rubber","what is the rubber","what's the rubber","whats the rubber","what rubber","what kind of rubber","what type of rubber","which rubber"],w:8,
- a:function(){return"Synthetic rubber is engineered rubber, made from petrochemical polymers instead of tapped from rubber trees. Because it\u2019s produced in a controlled process, it\u2019s consistent from pair to pair, and it can be tuned for the things lifters care about: a confident grip, flexibility, and resistance to wear, sweat and abrasion. It\u2019s the same family of material trusted in tires and athletic equipment. \ud83c\udfcb\ufe0f\n\nThat\u2019s the standard we build to with Vanta Grips\u2019 elite-grade rubber palm grips: a secure hold on the bar when the weight gets heavy. Want the exact rubber compound? Our team can confirm it through the contact page."},b:function(){return live()?[buy()]:["signup","box"]}},
+ a:function(){return"Synthetic rubber is engineered rubber made from petrochemical polymers. It’s consistent from pair to pair and tuned for grip, flexibility and resistance to wear and sweat. For the exact compound, our team can confirm through the contact page."},b:["contact"]},
 {k:["what is neoprene","what's neoprene","whats neoprene","what exactly is neoprene","what neoprene is","what is the neoprene","what's the neoprene","define neoprene","neoprene mean","neoprene made of","neoprene made from"],w:8,
- a:function(){return"Neoprene is a flexible synthetic rubber foam (polychloroprene), first developed in the 1930s. It\u2019s cushioned, durable, shrugs off sweat and water, and holds its shape, which is why it\u2019s used in wetsuits and high-end cable cuffs. \ud83d\udcaa\n\nOn Vanta Grips it\u2019s a premium 7mm thick layer around your wrist, with the metal hardware sunk deep inside the padding so it never touches your skin. All the support, none of the pinching."},b:function(){return live()?[buy()]:["signup","box"]}},
+ a:function(){return"Neoprene is a flexible, durable, sweat-resistant synthetic rubber foam (polychloroprene), used in wetsuits and cable cuffs. On Vanta Grips it’s a 7mm layer around your wrist."},b:[]},
 {k:["what is stainless","what's stainless","whats stainless","what is a stainless","stainless steel mean","what is steel","what's steel","whats steel","what is seamless","what's seamless","whats seamless","what is a seamless","seamless mean","what does seamless"],w:8,
- a:function(){return"Stainless steel is a steel alloy with chromium added, which is what makes it so strong and resistant to rust and corrosion, even with sweaty hands and gym humidity. \u2728\n\nOur ring is seamless, meaning it\u2019s formed as one continuous loop with no joint or weld line to become a weak point. That\u2019s why it won\u2019t bend or break under heavy cable loads."},b:function(){return live()?[buy()]:["signup","box"]}},
+ a:function(){return"Stainless steel is steel alloyed with chromium, so it resists rust and corrosion. Our ring is seamless: one continuous loop with no weld line to fail."},b:[]},
 {k:["what is box","what's box","whats box","what is double box","what is the stitching","what's the stitching","what is stitching","x stitch","x-stitch","box stitch","box x","double box","what is heavy","what's heavy","whats heavy","what is the fabric","what's the fabric","whats the fabric","what fabric","what kind of fabric","what type of fabric","which fabric","what is the material holding","what is the strap"],w:8,
- a:function(){return"The ring is sewn onto heavy-duty fabric using double box X-stitching: a square of stitching reinforced with a cross through the middle, the same kind of reinforcement used on load-bearing straps. It spreads the strain across the whole patch instead of a single line of thread, which helps prevent tearing and keeps the ring locked in place on your heaviest sets. \ud83d\udd12\n\nNeed the exact fabric composition? Our team can confirm it through the contact page."},b:function(){return live()?[buy(),"contact"]:["signup","contact"]}},
+ a:function(){return"Double box X-stitching is a square of stitching with a cross through it, the same reinforcement used on load-bearing straps. It spreads strain so the ring stays locked in and the fabric doesn’t tear. For the exact fabric, our team can confirm through the contact page."},b:["contact"]},
 {k:["what is frosted","what's frosted","whats frosted","what is a frosted","what is the frosted","what's the frosted","whats the frosted","what are frosted","frosted mean","what is ziplock","what's ziplock","whats ziplock","what is a ziplock","what is a zip lock","what is the ziplock","what's the ziplock","what is the pouch","what's the pouch","whats the pouch","what is the bag","what's the bag","whats the bag","what is a pouch"],w:8,
- a:function(){return"A frosted ziplock is a resealable bag with a translucent, matte finish: you can make out what\u2019s inside without it being on display, and it looks sleek and premium instead of like a plain plastic bag. The zip closure seals it shut and opens again whenever you need your grips. \u2728\n\nYours is reusable and measures 20 \u00d7 25 cm (about 7.9 \u00d7 9.8 in). It keeps your grips clean, dry and organized in your gym bag, and it makes unboxing feel like a premium experience."},b:function(){return live()?[buy()]:["signup","box"]}},
+ a:function(){return"A frosted ziplock is a resealable bag with a translucent, matte finish. Yours is reusable and measures 20 × 25 cm (about 7.9 × 9.8 in)."},b:[]},
 {k:["ziplock","zip lock","zip-lock","zipper","frosted","pouch","the bag","bag size","storage bag","20x25","20 x 25"],w:3,
- a:function(){return"Every pair arrives in a reusable frosted ziplock pouch that measures 20 \u00d7 25 cm (about 7.9 \u00d7 9.8 in). \u2728 It keeps your grips clean, dry and protected, and it makes your gym bag look as organized as your training. Think of it as part of the premium experience: unbox it, store it, and your grips stay ready for every session."},b:function(){return live()?[buy()]:["signup","box"]}},
+ a:function(){return"Each pair comes in a reusable frosted ziplock pouch, 20 × 25 cm (about 7.9 × 9.8 in)."},b:[]},
 {k:["material","made of","made from","made out","made with","what are they made","what is it made","what's it made","what are the grips made","fabric","rubber","stainless","construction","built from","composition","what's inside","whats inside"],w:2.6,
- a:function(){return"Every material in Vanta Grips was chosen to do one job exceptionally well: \ud83c\udfc6\n\n\u2022 Elite-grade rubber grips: a secure, confident hold on the bar for your heaviest pulls.\n\u2022 Premium 7mm neoprene wrist cuffs: the same neoprene found in high-end cable cuffs, with the metal hardware sunk deep inside the padding so it never touches your wrist.\n\u2022 Seamless stainless steel ring: no weak seams, so it won\u2019t bend or break under heavy cable loads.\n\u2022 Heavy-duty fabric with double box X-stitching: locks the ring in place and helps prevent tearing, set after set.\n\u2022 Reusable frosted ziplock pouch (20 \u00d7 25 cm): keeps the pair clean and protected in your gym bag.\n\nNothing here is filler. It\u2019s gear built to outlast your training, not just survive it. \ud83d\udcaa"},b:function(){return live()?[buy()]:["signup","box"]}},
+ a:function(){return"Elite-grade rubber palm grips, 7mm neoprene wrist cuffs, a seamless stainless steel ring, heavy-duty fabric with double box X-stitching, and a reusable frosted ziplock pouch."},b:[]},
 {k:["durab","last|","tear","steel","ring","stitch","quality","material","made of","made from","heavy duty","heavy-duty","strong","wear"],w:1.5,
- a:function(){return"Each ring is seamless stainless steel, so it won\u2019t bend or break under heavy cable loads. It\u2019s sewn onto heavy-duty fabric with double box X-stitching to prevent tearing, and the wrist padding is 7mm thick neoprene."},b:["faq"]},
+ a:function(){return"The ring is seamless stainless steel, sewn on with double box X-stitching, and the wrist padding is 7mm neoprene."},b:[]},
 {k:["what is","what are","vanta","grips","product","tell me about","2-in-1","feature","how does it work","how do they work","how do i use","how to use","use them","wrist support","pull","deadlift","lat pulldown","cable","row|","gym"],w:1,
- a:function(){return"Vanta Grips are elite-grade, 2-in-1 rubber lifting grips with built-in wrist support, made for pulling and cable exercises. They\u2019re designed and tested by athletes, and a user guide comes in the box."},b:["box","size"]},
+ a:function(){return"Vanta Grips are 2-in-1 rubber lifting grips with built-in wrist support, made for pulling and cable exercises."},b:[]},
 {k:["waitlist","wait list","sign up","signup","notify","notified","remind","newsletter","subscribe","email list","join","discount","deal","coupon","offer"],w:1.5,
- a:function(){return live()?"Vanta Grips are already live on Amazon. You can still sign up for our newsletter for deals, restock updates and new releases.":"Join the waitlist and we\u2019ll email you the moment Vanta Grips go live on Amazon. Our first release is limited, so it\u2019s the best way to secure a pair."},b:["signup"]},
+ a:function(){return live()?"They’re live on Amazon. You can still join the newsletter for deals and restock updates.":"Join the waitlist and we’ll email you when Vanta Grips go live on Amazon."},b:["signup"]},
 {k:["privacy","personal information","cookie","tracking","gdpr","secure","consent"],w:1.5,
  a:function(){return"We don\u2019t collect payment details (purchases happen on Amazon), we don\u2019t sell your information, and we don\u2019t use advertising or tracking cookies. The full policy has the details."},b:["privacy"]},
 {k:["terms","conditions","legal","age|","16|","policy","policies"],w:1.5,
- a:function(){return"You must be at least 16 to use this site or sign up. The Terms of Service cover how the site works, purchases on Amazon, and safe use of the grips."},b:["terms","privacy"]},
+ a:function(){return"You must be at least 16 to use this site. The Terms of Service cover the site, Amazon purchases and safe use of the grips."},b:["terms"]},
 {k:["review","testimonial","rating","feedback","opinion","what do people say"],w:1.5,
  a:function(){var r=document.getElementById("reviews");return r&&!r.hidden?"You\u2019ll find feedback from gym members in the reviews section on this page.":"Member reviews aren\u2019t up yet. Join the waitlist and you\u2019ll hear from us at launch."},
  b:function(){var r=document.getElementById("reviews");return r&&!r.hidden?["rev"]:["signup"]}},
 {k:["instagram","tiktok","youtube","facebook","twitter","x.com","social","follow","linktree","video"],w:1.5,
  a:function(){return"You can find us on Instagram, TikTok, YouTube, Facebook and X as @GearCertified. Our Linktree has all of them in one place."},b:["social"]},
 {k:["about","who are you","company","brand","story","founder","who makes","who is gearcertified","where are you","based","located"],w:1,
- a:function(){return"GearCertified is operated from Canada and sells lifting grips designed and tested by athletes. You can read more on the About page."},b:["about","social"]},
+ a:function(){return"GearCertified is run from Canada and sells lifting grips designed and tested by athletes."},b:["about"]},
 {k:["accessib","screen reader","font size","contrast","text size","motion","animation"],w:1.5,
  a:function(){return"There\u2019s an accessibility button on the left edge of the screen with options like larger text, high contrast, reduced motion, a dyslexia-friendly font and read aloud."},b:[]},
 {k:["faq","frequently","common questions"],w:1.5,
- a:function(){return"The FAQ covers the launch, international shipping, whether you still need straps or cable cuffs, comfort and durability."},b:["faq"]},
+ a:function(){return"The FAQ covers the launch, shipping, straps vs cuffs, comfort and durability."},b:["faq"]},
 {k:["home","scroll up","main page","go to top","back to top"],w:1,a:function(){return"Taking you back to the top."},b:["top"]}
 ];
 function norm(t){return" "+String(t).toLowerCase().replace(/[\u2019\u2018]/g,"'").replace(/[^a-z0-9.'\- ]+/g," ").replace(/\s+/g," ").trim()+" "}
@@ -2318,15 +2338,15 @@ function hit(n,k){k=k.replace(/[\u2019]/g,"'");if(k.slice(-1)==="|")return n.ind
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 var ST=[
 {re:/^ (how are you|how are u|how r u|how r you|how're you|how you doing|how ya doing|how are you doing|how are you doing today|how are you today|how's it going|hows it going|how is it going|how's your day|hows your day|how is your day|how have you been|how've you been|you good|you ok|you okay|are you ok|are you okay|how do you do) $/,
- a:["I\u2019m doing great, thanks for asking! 😊 How about you? What can I help with today?","Doing wonderful, thanks! 😄 What can I help you with?","All good here, and happy to see you! What would you like to know?"]},
+ a:["I\u2019m doing great, thanks for asking! How about you? What can I help with today?","Doing wonderful, thanks! What can I help you with?","All good here, and happy to see you! What would you like to know?"]},
 {re:/^ (what's up|whats up|wassup|wazzup|sup|what up|what's new|whats new|what's going on|what are you up to|what you up to) $/,
- a:["Not much, just here and happy to chat! 😊 How can I help you today?","Just hanging out and waiting for a good question. What\u2019s on your mind?"]},
+ a:["Not much, just here and happy to chat! How can I help you today?","Just hanging out and waiting for a good question. What\u2019s on your mind?"]},
 {re:/^ (what's your name|whats your name|what is your name|your name|what do i call you|what should i call you|what are you called|who are you|who r u|who are you exactly|tell me about yourself|introduce yourself|about yourself) $/,
- a:["I\u2019m GearCertified\u2019s friendly virtual assistant! 🤖 I don\u2019t have a fancy name, but I love to chat, tell jokes, solve quick math and answer questions about Vanta Grips."],b:["size","faq","contact"]},
+ a:["I’m GearCertified’s automated assistant. I can answer questions about Vanta Grips."]},
 {re:/^ (what can you do|what do you do|what can i ask you|what can i ask|what are you for|what can you help with|what can you help me with|how can you help|how can you help me|how do you work) $/,
- a:["Lots of things! 😊 I can answer questions about Vanta Grips (sizing, price, shipping, what\u2019s in the box, how they hold up), tell you a joke, solve quick math like \u201c15% of 80\u201d, share a fun fact, or just chat. For anything else, I\u2019ll connect you with our team."],b:["size","box","faq","contact"]},
+ a:["I can answer questions about Vanta Grips, like sizing, price, shipping and what’s in the box. For anything else, our team can help."],b:[]},
 {re:/^ (can you help|can you help me|could you help|could you help me|will you help me|help|help me|help please|please help|please help me|i need help|i want help|i need some help|i have a question|i got a question|can i ask a question|can i ask you something|can i ask you a question|got a question|quick question)( please)? $/,
- a:["Of course, I\u2019d love to help! 😊 Go ahead and ask. I can cover sizing, price, shipping, what\u2019s in the box and more."],b:["size","box","faq"]},
+ a:["Of course, I\u2019d love to help! Go ahead and ask. I can cover sizing, price, shipping, what\u2019s in the box and more."],b:[]},
 {re:/ (are you single|will you marry me|do you love me|i love you|love you) $/,
  a:["That\u2019s kind of you! I\u2019m just a virtual assistant, but I\u2019m glad you\u2019re here. Anything I can help with?"]},
 {re:/ (weather|weather today|is it nice out|what's the weather|whats the weather|how's the weather|hows the weather|is it raining|is it sunny|what is the weather)/,
@@ -2338,7 +2358,7 @@ var ST=[
 {re:/ (how old are you|when were you born|what's your age|whats your age|your age|when is your birthday) $/,
  a:["I\u2019m a virtual assistant, so no birthday for me, but I never skip leg day. Well, I never have legs."]},
 {re:/ (where are you from|where do you live|where are you|where do you come from) $/,
- a:["I live right here on the GearCertified website. The company itself is run from Canada."],b:["about"]},
+ a:["I live right here on the GearCertified website. The company itself is run from Canada."]},
 {re:/ (do you (lift|workout|work out|train|go to the gym|have a favorite exercise|have a favourite exercise)|what's your favorite exercise|whats your favorite exercise|what's your favourite exercise) $/,
  a:["I\u2019d love to, but I\u2019m all software and no biceps. I can tell you all about the grips that help with pulling and cable work, though!"]},
 {re:/ (do you speak|can you speak|what languages|which languages|speak spanish|speak french|in spanish|in french) $/,
@@ -2348,7 +2368,7 @@ var ST=[
 {re:/ (nice to meet you|pleased to meet you|good to meet you|pleasure to meet you) $/,
  a:["Nice to meet you too! What can I help you with today?"]},
 {re:/^ (i'm|im|i am|i'm doing|im doing|i am doing|doing|feeling|i'm feeling|im feeling|i am feeling)? ?(good|fine|great|well|ok|okay|alright|not bad|pretty good|doing good|doing well|doing great|doing fine|all good|awesome|amazing|fantastic)( thanks| thank you| and you| how about you)? $/,
- a:["Glad to hear it! 😊 What can I help you with today?","Awesome, great to hear! Let me know if you have any questions."]},
+ a:["Glad to hear it! What can I help you with today?","Awesome, great to hear! Let me know if you have any questions."]},
 {re:/^ (i'm|im|i am|i'm feeling|im feeling|i am feeling|feeling) (tired|bored|sad|stressed|exhausted|sore|meh|down|anxious) $/,
  a:["Sorry to hear that. I hope your day gets better! If it helps, I\u2019m happy to answer any questions while you\u2019re here."]},
 {re:/^ (you're|youre|you are|ur|u r|that's|thats|that is|this is|this site is)( (so|really|very|pretty|quite|super))? (great|awesome|amazing|cool|nice|good|smart|helpful|funny|the best|fantastic|wonderful|clever|sweet|neat) $/,
@@ -2356,26 +2376,26 @@ var ST=[
 {re:/^ (good bot|good job|nice job|nice one|well done|great job|nice work|good work|great answer|good answer|nice answer|love it|love this|nice bot|cool bot) $/,
  a:["Thanks, glad that helped! Anything else?","Appreciate it! Let me know if you need anything else."]},
 {re:/ (stupid|useless|dumb|idiot|garbage|worthless|trash|terrible bot|bad bot|you suck|this sucks|not helpful|you're wrong|youre wrong|that's wrong|thats wrong|wrong answer) $/,
- a:["I\u2019m really sorry about that, and thanks for your patience. I\u2019m only a basic assistant and don\u2019t always get it right. Our team can help properly through the contact page. 🙏"],b:["contact","email"]},
+ a:["I\u2019m really sorry about that, and thanks for your patience. I\u2019m only a basic assistant and don\u2019t always get it right. Our team can help properly through the contact page."],b:["contact","email"]},
 {re:/^ (sorry|my bad|oops|whoops|excuse me|pardon|pardon me|apologies) $/,
- a:["No worries at all! 😊 What can I help you with?"]},
+ a:["No worries at all! What can I help you with?"]},
 {re:/^ (lol|lmao|haha|hahaha|hehe|rofl|lmfao|ha|ha ha) $/,
  a:["Glad I could bring a smile! Anything else I can help with?"]},
 {re:/^ (ok|okay|k|kk|cool|nice|great|awesome|got it|gotcha|sounds good|alright|all right|perfect|sweet|understood|i see|i get it|makes sense|fair enough|right|interesting|wow|oh|ohh|ah|ahh|hmm|hm|true|fine|good|neat|noted|cool cool|ok cool|okay cool|ok thanks|okay thanks|ok great|okay great) $/,
- a:["Awesome! 😊 Let me know if there\u2019s anything else you\u2019d like to know.","Sounds good! I\u2019m here if you have any other questions."]},
+ a:["Awesome! Let me know if there\u2019s anything else you\u2019d like to know.","Sounds good! I\u2019m here if you have any other questions."]},
 {re:/^ (yes|yeah|yep|yup|ya|yea|sure|of course|please|yes please|yeah sure|sure thing|why not) $/,
- a:["Sure thing! 😊 What would you like to know?","Happy to help! What\u2019s your question?"]},
+ a:["Sure thing! What would you like to know?","Happy to help! What\u2019s your question?"]},
 {re:/^ (no|nope|nah|not really|nothing|nothing else|nope thanks|no thank you|i'm good|im good|i'm fine|im fine|all good|that's it|thats it|that is all) $/,
- a:["No problem at all! 😊 If anything comes up, I\u2019m right here."]},
+ a:["No problem at all! If anything comes up, I\u2019m right here."]},
 {re:/^ (why|really|what|huh|wait|what do you mean|what does that mean|how come|seriously|are you sure) $/,
- a:["Could you tell me a bit more about what you\u2019d like to know? I can help with sizing, price, shipping, what\u2019s in the box and more."],b:["size","box","faq"]}
+ a:["What would you like to know? I can help with sizing, price, shipping and what’s in the box."]}
 ];
 function smallTalk(n,words){if(words.length>9)return null;
 n=n.replace(/( (bot|there|buddy|friend|mate|bro|man|dude|please|pls|today|again|now|tho|though))+ $/," ");
 var again=jokeMode&&/^ (another|another one|another joke|one more|one more joke|more|more jokes|again|go on|next|next one|yes|yeah|yep|yup|sure|please|yes please|ok|okay|hit me|go ahead|bring it|i want another|got another|any more|got any more|why not) $/.test(n);
 var wantJoke=/ (joke|jokes|pun|puns|make me laugh|cheer me up|something funny|tell me something funny)( |$)/.test(n);
-if(wantJoke||again){jokeMode=1;return{a:pick(["Here\u2019s one for you: ","Okay, get ready: ","Ha, you asked for it: ","This one always works: "])+nextFrom(JOKES,jokeQ)+pick(["\n\nWant another? 😄","\n\nWant to hear another one?","\n\nHa! Want another?"]),b:[]}}
-if(jokeMode&&/^ (lol|haha|hahaha|hehe|lmao|ha|ha ha|ha ha ha|good one|funny|so funny|nice one|nice|good|that was good|that was funny|love it|rofl|lmfao) $/.test(n))return{a:"Glad that got a laugh! 😄 Want to hear another one?",b:[]};
+if(wantJoke||again){jokeMode=1;return{a:pick(["Here\u2019s one for you: ","Okay, get ready: ","Ha, you asked for it: ","This one always works: "])+nextFrom(JOKES,jokeQ)+pick(["\n\nWant another?","\n\nWant to hear another one?","\n\nHa! Want another?"]),b:[]}}
+if(jokeMode&&/^ (lol|haha|hahaha|hehe|lmao|ha|ha ha|ha ha ha|good one|funny|so funny|nice one|nice|good|that was good|that was funny|love it|rofl|lmfao) $/.test(n))return{a:"Glad that got a laugh! Want to hear another one?",b:[]};
 jokeMode=0;
 if(/ (fun fact|random fact|tell me a fact|some fact|interesting fact|something interesting|tell me something interesting|did you know|teach me something)( |$)/.test(n))return{a:pick(["Fun fact: ","Here\u2019s a fun one: ","Did you know? "])+nextFrom(FACTS,factQ),b:[]};
 for(var i=0;i<ST.length;i++){var e=ST[i];if(e.re.test(n)){var a=typeof e.a==="function"?e.a():pick(e.a);return{a:a,b:e.b||[]}}}return null}
@@ -2444,95 +2464,72 @@ if(!/^[0-9+\-*\/^().%\s]+$/.test(chk)||!/\d/.test(chk))return null;
 if(!(/(\d|\))\s*[+\-*\/^]\s*[\d(.\-+]/.test(chk)||/sqrt|cbrt/.test(t)||/\d\s*%/.test(t)))return null;
 if(/^24\s*\/\s*7$/.test(t))return null;
 var v;try{v=calc(t)}catch(e){return null}
-if(typeof v!=="number"||isNaN(v)||!isFinite(v))return"Hmm, that one doesn\u2019t have a real answer. Dividing by zero is a no-go, even for strong lifters! 😅";
+if(typeof v!=="number"||isNaN(v)||!isFinite(v))return"Hmm, that one doesn\u2019t have a real answer. Dividing by zero is a no-go, even for strong lifters!";
 var pe=prettyExpr(t),ans=fmt(v);
-return pick(["Easy one! "+pe+" = "+ans+" 🧮","That\u2019s "+ans+"! ("+pe+")","Quick maths: "+pe+" = "+ans+" \u2705","Got it! "+pe+" = "+ans+" 😊"])+pick([" Anything else?"," Want to try another one?"," Hit me with another!"])}
+var r=pick(["Easy one! "+pe+" = "+ans,"That\u2019s "+ans+" ("+pe+")","Quick maths: "+pe+" = "+ans,"Got it: "+pe+" = "+ans]);return r+"."+pick([" Anything else?"," Want to try another one?"])}
 function slangReply(text,n){
-if(/^\s*(6[\s,.\-\u2013]?7|six[\s-]?seven)(\s*(lol|lmao|haha|!+|\?+|\.+|\ud83d[\ude00-\ude4f]))*\s*$/i.test(text))return{a:pick(["Ha, 6-7! 😄 What can I help you with?","6-7! 😂 Okay okay. How can I help you today?","Ha! You got me. 😄 What can I do for you?"]),b:[]};
-if(/ (skibidi|rizz|sigma|gyat|gyatt|ohio|fanum|brainrot|aura|mewing|looksmax|griddy|npc|delulu|ratio|ate|ate that|no way)( |$)/.test(n)&&n.trim().split(" ").length<=5)return{a:pick(["Ha, love the energy! 😄 How can I help you today?","😂 Okay, you got me. What can I do for you?","Ha! Okay. What can I help you with?"]),b:[]};
-if(/^ (what are you doing|what you doing|what are you up to) $/.test(n))return{a:pick(["Just here helping out! 😊 What can I do for you?","Hanging out and ready to help! What\u2019s up?"]),b:[]};
-if(/^ (how about you|and you|what about you|you) $/.test(n))return{a:pick(["Doing great, thanks! 😊 How can I help you today?","All good here! What can I do for you?"]),b:[]};
-if(/^ (love you|ily|love u) $/.test(n))return{a:pick(["Aw, thank you! 😊 How can I help you today?","That\u2019s sweet! 💛 What can I do for you?"]),b:[]};
-if(/^ (you're welcome) $/.test(n))return{a:"😊 Anything else I can help with?",b:[]};
+if(/^\s*(6[\s,.\-\u2013]?7|six[\s-]?seven)(\s*(lol|lmao|haha|!+|\?+|\.+|\ud83d[\ude00-\ude4f]))*\s*$/i.test(text))return{a:pick(["Ha, 6-7! What can I help you with?","6-7! Okay okay. How can I help you today?","Ha! You got me. What can I do for you?"]),b:[]};
+if(/ (skibidi|rizz|sigma|gyat|gyatt|ohio|fanum|brainrot|aura|mewing|looksmax|griddy|npc|delulu|ratio|ate|ate that|no way)( |$)/.test(n)&&n.trim().split(" ").length<=5)return{a:pick(["Ha, love the energy! How can I help you today?"," Okay, you got me. What can I do for you?","Ha! Okay. What can I help you with?"]),b:[]};
+if(/^ (what are you doing|what you doing|what are you up to) $/.test(n))return{a:pick(["Just here helping out! What can I do for you?","Hanging out and ready to help! What\u2019s up?"]),b:[]};
+if(/^ (how about you|and you|what about you|you) $/.test(n))return{a:pick(["Doing great, thanks! How can I help you today?","All good here! What can I do for you?"]),b:[]};
+if(/^ (love you|ily|love u) $/.test(n))return{a:pick(["Aw, thank you! How can I help you today?","That\u2019s sweet! What can I do for you?"]),b:[]};
+if(/^ (you're welcome) $/.test(n))return{a:"Anything else I can help with?",b:[]};
 return null}
+var CTX={last:null,seen:[]},PAIRS=[["bump","neck","both"]];
 function local(text){
+var prev=CTX;CTX={last:null,seen:[]};
 var sr0=slangReply(text,fixTypos(text));if(sr0&&/^\s*(6|six)/i.test(text))return sr0;
 var mr=mathReply(text);if(mr)return{a:mr,b:[]};
 var n=fixTypos(text),words=n.trim().split(" ");
-if(words.length<=4&&/^ (hi|hello|hey|hiya|heya|hola|yo|howdy|greetings|good (morning|afternoon|evening)|hey there|hi there|hello there)( |$)/.test(n))return{a:pick(["Hi there! 👋 How can I help you today?","Hey! 👋 Great to see you. What can I do for you?","Hello! 😊 How can I help you today?"]),b:[]};
-if(/ (thank|thanks|thx|appreciate|cheers)/.test(n)&&words.length<=6)return{a:pick(["You\u2019re very welcome! 😊 Anything else I can help with?","Anytime! 😊 Let me know if you need anything else.","My pleasure! Happy to help with anything else."]),b:[]};
-if((/^ (bye|goodbye|good bye|see you|see ya|cya|later|take care|good night|goodnight|have a good (day|one|night)|that'?s all|no thanks)/.test(n)||/ (bye|goodbye|see ya|cya|that('?s| is) (it|all|everything)|thats it|i'?m (done|good|all set|leaving|out|off|gone|heading out)|im (done|good|all set|leaving|out|off|gone)|i (am|will be) (leaving|done|good)|i('?m| am| have to| gotta| got to| need to| should) (go|leave|run)|gotta (go|run|leave)|nothing (else|more)|that will be all|that'?ll be all|all set|all good|no more questions|nope|no i'?m (good|fine)|no thank)/.test(n))&&words.length<=7)return{a:pick(["Thanks for stopping by! 👋 Reach out any time.","Take care, and happy lifting! 💪","Bye for now! I\u2019m here whenever you need me. 😊"]),b:[]};
+if(words.length<=4&&/^ (hi|hello|hey|hiya|heya|hola|yo|howdy|greetings|good (morning|afternoon|evening)|hey there|hi there|hello there)( |$)/.test(n))return{a:pick(["Hi there! How can I help you today?","Hey! Great to see you. What can I do for you?","Hello! How can I help you today?"]),b:[]};
+if(/ (thank|thanks|thx|appreciate|cheers)/.test(n)&&words.length<=6)return{a:pick(["You\u2019re very welcome! Anything else I can help with?","Anytime! Let me know if you need anything else.","My pleasure! Happy to help with anything else."]),b:[]};
+if((/^ (bye|goodbye|good bye|see you|see ya|cya|later|take care|good night|goodnight|have a good (day|one|night)|that'?s all|no thanks)/.test(n)||/ (bye|goodbye|see ya|cya|that('?s| is) (it|all|everything)|thats it|i'?m (done|good|all set|leaving|out|off|gone|heading out)|im (done|good|all set|leaving|out|off|gone)|i (am|will be) (leaving|done|good)|i('?m| am| have to| gotta| got to| need to| should) (go|leave|run)|gotta (go|run|leave)|nothing (else|more)|that will be all|that'?ll be all|all set|all good|no more questions|nope|no i'?m (good|fine)|no thank)/.test(n))&&words.length<=7)return{a:pick(["Thanks for stopping by! Reach out any time.","Take care, and happy lifting!","Bye for now! I\u2019m here whenever you need me."]),b:[]};
 var sr=slangReply(text,n);if(sr)return sr;
 var st=smallTalk(n,words);if(st)return st;
+if(prev.last&&words.length<=9&&/ (other|another|second|remaining|rest|else|more) /.test(n)&&!/ (joke|fact|question|price|ship|size) /.test(n)){var grp=null;PAIRS.forEach(function(g){if(g.indexOf(prev.last)>-1)grp=g});
+if(grp){var left=grp.filter(function(x){return x!=="both"&&prev.seen.indexOf(x)<0});
+if(left.length){var e2=KB.filter(function(x){return x.id===left[0]})[0];CTX={last:left[0],seen:prev.seen.concat(left[0])};return{a:e2.a(),b:[]}}
+CTX={last:prev.last,seen:prev.seen};return{a:"That\u2019s everything on that: the bump on top is finger padding and grip, and the hourglass neck is padded for rigid support.",b:[]}}}
+if(/^ (and |so )?(what about |how about |whats |what's |what is )?(the |an )?(other|another|second|last|remaining)( one| ones| thing| part)?( for| do| is)? $/.test(n))return{a:"Which one do you mean? Tell me what you\u2019d like to know about and I\u2019ll help.",b:[]};
 var best=null,bs=0;
 KB.forEach(function(e){var s=0;e.k.forEach(function(k){if(hit(n,k))s+=Math.min(k.length,8)});s*=e.w;if(s>bs){bs=s;best=e}});
-if(best&&bs>=4){var b=typeof best.b==="function"?best.b():best.b,ans=best.a();
-if(best.w<2){if(Math.random()<.6)ans=pick(["Great question! ","Happy to help! ","Sure thing! ","Good one! "])+ans;if(Math.random()<.5)ans+=pick([" Anything else I can help with? 😊"," Let me know if you have more questions!"," Happy to help with anything else."])}
+if(best&&bs>=4){var b=typeof best.b==="function"?best.b():best.b,ans=best.a();if(best.id){var g2=null;PAIRS.forEach(function(g){if(g.indexOf(best.id)>-1)g2=g});CTX={last:best.id,seen:best.id==="both"?["bump","neck","both"]:(prev.last&&g2&&g2.indexOf(prev.last)>-1&&prev.seen.indexOf(best.id)<0?prev.seen.concat(best.id):[best.id])}}
 return{a:ans,b:b}}
-return{a:"I\u2019m not sure about that one, and I want to get it exactly right for you, so I won\u2019t guess! \ud83d\ude0a Our support team will be happy to help, so please reach out through the contact page or email "+EMAIL+".",b:["contact","email"],miss:1}}
+return{a:"I’m not sure about that one. Our team can help through the contact page or at "+EMAIL+".",b:["contact","email"],miss:1}}
 function legalReply(text){var n=fixTypos(text);
-if(/ (lawyers?|attorneys?|lawsuits?|sue|sued|suing|court|liable|liability|settlement|class action|subpoena|legal (problems?|issues?|action|trouble|claims?|advice|matters?|disputes?|cases?|threats?|help|rights)|legally|my rights|press charges|small claims)( |$)/.test(n))return{a:"I\u2019m sorry, but I can\u2019t answer questions about legal matters or give legal advice. Please reach out to our team directly so the right person can help. \ud83d\ude4f",b:["contact","email"]};return null}
+if(/ (lawyers?|attorneys?|lawsuits?|sue|sued|suing|court|liable|liability|settlement|class action|subpoena|legal (problems?|issues?|action|trouble|claims?|advice|matters?|disputes?|cases?|threats?|help|rights)|legally|my rights|press charges|small claims)( |$)/.test(n))return{a:"I\u2019m sorry, but I can\u2019t answer questions about legal matters or give legal advice. Please reach out to our team directly so the right person can help.",b:["contact","email"]};return null}
 function ask(text){
 var lg=legalReply(text);if(lg)return Promise.resolve(lg);
 if(!ENDPOINT)return fallback(text);
 hist.push({role:"user",content:text});var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},9000);
 return fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-10)}),signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||!d.reply)throw 0;hist.push({role:"assistant",content:d.reply});return{a:String(d.reply),b:d.handoff?["contact","email"]:[]}}).catch(function(){clearTimeout(t);return fallback(text)})}
-/* ---- web answers: only used when the built-in knowledge has no answer.
-   Keyless public APIs that allow browser requests: TheMealDB (recipes) and Wikipedia (general questions).
-   The visitor's question text is sent to those services (disclosed in the Privacy Policy). ---- */
-var WEB_SKIP=/(injur|pain|doctor|medic|symptom|diagnos|dosage|\bdose\b|prescri|surgery|suicid|self.?harm|overdose|porn|\bsex|nude|weapon|\bbomb|explosive|\bhack)/i;
-function jget(url){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},6000);return fetch(url,{signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()},function(e){clearTimeout(t);throw e})}
-function cleanQ(t){var q=String(t).toLowerCase().replace(/[?!.,"]/g," ");
-q=q.replace(/\b(hey|hi|hello|please|pls|can you|could you|would you|tell me|show me|give me|i want to know|i wanna know|i need to know)\b/g," ");
-q=q.replace(/\b(how (do|can|should|would|to) (i|you|we|u)?|how to|what is|what's|whats|what are|who is|who was|who are|where is|define|explain|a recipe for|recipe for|recipe)\b/g," ");
-q=q.replace(/\b(make|making|bake|baking|cook|cooking|prepare|preparing|a|an|the|some|of|about|for|me|my|do|does|is|are)\b/g," ");
-return q.replace(/\s+/g," ").trim()}
-function mealReply(q){var words=q.split(" "),last=words[words.length-1];
-function tryTerm(x){return jget("https://www.themealdb.com/api/json/v1/1/search.php?s="+encodeURIComponent(x)).then(function(d){return d&&d.meals&&d.meals.length?d.meals:null})}
-return tryTerm(q).then(function(m){return m||(words.length>1?tryTerm(last):null)}).then(function(ms){if(!ms)return null;
-var hit2=ms.filter(function(m){return String(m.strMeal).toLowerCase().indexOf(last)>-1});if(hit2.length)ms=hit2;
-ms.sort(function(a,b){return a.strMeal.length-b.strMeal.length});var m=ms[0],ing=[];
-for(var i=1;i<=20;i++){var n=String(m["strIngredient"+i]||"").trim();if(n){var q2=String(m["strMeasure"+i]||"").trim();ing.push("\u2022 "+(q2?q2+" ":"")+n)}}
-var steps=String(m.strInstructions||"").replace(/\r/g,"").replace(/\n{2,}/g,"\n").trim();
-if(steps.length>650){steps=steps.slice(0,650);var p=Math.max(steps.lastIndexOf(". "),steps.lastIndexOf("\n"));if(p>300)steps=steps.slice(0,p+1);steps+=" \u2026"}
-var link=/^https:\/\//.test(m.strSource||"")?m.strSource:"https://www.themealdb.com/meal/"+m.idMeal;
-return{a:"Here\u2019s a recipe I found: "+m.strMeal+" \ud83c\udf7d\ufe0f\n\nIngredients:\n"+ing.join("\n")+"\n\nMethod:\n"+steps+"\n\nSource: TheMealDB (community recipes).",b:[{l:"See the full recipe",h:link,x:1,p:1}]}})}
-function wikiReply(q){
-return jget("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch="+encodeURIComponent(q)+"&prop=extracts%7Cinfo&exintro=1&explaintext=1&exsentences=3&inprop=url&redirects=1").then(function(d){
-var pg=d&&d.query&&d.query.pages;if(!pg)return null;pg=pg[Object.keys(pg)[0]];if(!pg||!pg.extract)return null;
-var ex=String(pg.extract).trim(),hay=(pg.title+" "+ex).toLowerCase(),ws=q.toLowerCase().split(" ").filter(function(w){return w.length>2});
-if(!ex||/may (also )?refer to/i.test(ex.slice(0,250)))return null;
-if(ws.length&&!ws.some(function(w){return hay.indexOf(w)>-1}))return null;
-var b=/^https:\/\/en\.wikipedia\.org\//.test(pg.fullurl||"")?[{l:"Read more on Wikipedia",h:pg.fullurl,x:1}]:[];
-return{a:ex+"\n\nSource: Wikipedia ("+pg.title+").",b:b}})}
-function web(text){var n=String(text);if(n.length>140||WEB_SKIP.test(n)||/@|\d{6,}/.test(n))return Promise.resolve(null);
-var q=cleanQ(n);if(q.length<2)return Promise.resolve(null);
-var rec=/\b(recipe|bake|baking|cook|cooking|ingredients?)\b|\bhow (do|can|to|should)\b.*\b(make|bake|cook|prepare)\b/i.test(n);
-var p=rec?mealReply(q).catch(function(){return null}).then(function(r){return r||wikiReply(q)}):wikiReply(q);
-return p.catch(function(){return null})}
-function fallback(text){var r=local(text);if(!r.miss)return Promise.resolve(r);return web(text).then(function(w){return w||r})}
+function fallback(text){return Promise.resolve(local(text))}
 /* ---- interface ---- */
-var btn=document.createElement("button");btn.type="button";btn.id="gcChatBtn";btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","gcChat");btn.setAttribute("aria-label","Chat with support");
-btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/></svg><span>Support</span>';
+var btn=document.createElement("button");btn.type="button";btn.id="gcChatBtn";btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","gcChat");btn.setAttribute("aria-label","Chat with support, online");
+btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19v1a2 2 0 0 1-2 2h-3"/><rect x="10" y="20.5" width="4" height="3" rx="1.5" fill="currentColor"/></svg><i class="gcc-on" aria-hidden="true"></i>';btn.setAttribute("title","Chat with us \u2013 we\u2019re online");
 var box=document.createElement("div");box.id="gcChat";box.setAttribute("role","dialog");box.setAttribute("aria-label","GearCertified support assistant");
-box.innerHTML='<div class="gcc-hd"><div><b>GearCertified Support</b><span>Automated assistant</span></div><button type="button" class="gcc-x" aria-label="Close chat">\u00d7</button></div><div class="gcc-log" role="log" aria-live="polite" aria-relevant="additions"></div><div class="gcc-in"><input type="text" maxlength="300" placeholder="Ask a question" aria-label="Type your question" autocomplete="off" enterkeyhint="send"><button type="button" class="gcc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="gcc-note">Automated assistant. Please don\u2019t share personal or payment details.</div>';
+box.innerHTML='<div class="gcc-hd"><div><b>GearCertified Support</b><span><i class="gcc-dot" aria-hidden="true"></i>Online</span></div><button type="button" class="gcc-x" aria-label="Close chat">\u00d7</button></div><div class="gcc-log" role="log" aria-live="polite" aria-relevant="additions"></div><div class="gcc-in"><input type="text" maxlength="300" placeholder="Ask a question" aria-label="Type your question" autocomplete="off" enterkeyhint="send"><button type="button" class="gcc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="gcc-note">Automated assistant. Please don\u2019t share personal or payment details.</div>';
 document.body.appendChild(box);document.body.appendChild(btn);
 var log=box.querySelector(".gcc-log"),inp=box.querySelector("input"),started=false,busy=false;
 function bottom(){log.scrollTop=log.scrollHeight}
 function msg(t,who){var m=document.createElement("div");m.className="gcc-m "+who;m.textContent=t;log.appendChild(m);bottom();return m}
-function close(f){box.classList.remove("open");btn.setAttribute("aria-expanded","false");if(f!==false)btn.focus()}
+var MQ=window.matchMedia?window.matchMedia("(max-width:700px)"):{matches:false};
+function fit(){var vv=window.visualViewport,on=MQ.matches&&box.classList.contains("open");document.documentElement.classList.toggle("gc-chat-open",on);if(on){document.documentElement.style.overflow="hidden";if(vv){box.style.height=vv.height+"px";box.style.top=vv.offsetTop+"px"}bottom()}else{document.documentElement.style.overflow="";box.style.height="";box.style.top=""}}
+if(window.visualViewport){window.visualViewport.addEventListener("resize",fit);window.visualViewport.addEventListener("scroll",fit)}
+if(MQ.addEventListener)MQ.addEventListener("change",fit);
+function close(f){box.classList.remove("open");fit();btn.setAttribute("aria-expanded","false");if(f!==false)btn.focus()}
 function acts(list){list=(list||[]).map(function(x){return typeof x==="string"?A[x]:x}).filter(Boolean);if(!list.length)return;
 var w=document.createElement("div");w.className="gcc-acts";
 list.forEach(function(a){var e;if(a.h){e=document.createElement("a");e.href=a.h;if(a.x){e.target="_blank";e.rel="noopener noreferrer"}}else{e=document.createElement("button");e.type="button";e.addEventListener("click",function(){close(false);a.f()})}
 e.className="gcc-a"+(a.p?" pri":"");e.textContent=a.l;w.appendChild(e)});log.appendChild(w);bottom()}
-function chips(){var w=document.createElement("div");w.className="gcc-acts";
-["When do they launch?","How do I find my size?","Shipping","What\u2019s Amazon Prime?","What\u2019s in the box?","Tell me a joke","What\u2019s 15% of 80?","Contact support"].forEach(function(q){var e=document.createElement("button");e.type="button";e.className="gcc-a";e.textContent=q;e.addEventListener("click",function(){send(q)});w.appendChild(e)});log.appendChild(w);bottom()}
+function chips(){var w=document.createElement("div");w.className="gcc-acts";w.dataset.chips="1";
+["What\u2019s the price?","When do they launch?","How do I find my size?","What\u2019s in the box?","Shipping info"].forEach(function(q){var e=document.createElement("button");e.type="button";e.className="gcc-a";e.textContent=q;e.addEventListener("click",function(){send(q)});w.appendChild(e)});log.appendChild(w);bottom()}
 function send(text){text=(text||inp.value).trim();if(!text||busy)return;inp.value="";
 Array.prototype.forEach.call(log.querySelectorAll(".gcc-acts"),function(x){if(x.dataset.chips)x.remove()});
 msg(text,"me");busy=true;var d=document.createElement("div");d.className="gcc-dots";d.innerHTML="<i></i><i></i><i></i>";log.appendChild(d);bottom();
 var t0=Date.now();ask(text).then(function(r){var wait=Math.max(0,500-(Date.now()-t0));setTimeout(function(){d.remove();msg(r.a,"bot");acts(r.b);busy=false;bottom()},wait)})}
-function open(){box.classList.add("open");btn.setAttribute("aria-expanded","true");
-if(!started){started=true;msg("Hi there! 👋 I\u2019m GearCertified\u2019s support AI. How can I help you today?","bot")}
+function open(){box.classList.add("open");fit();btn.setAttribute("aria-expanded","true");
+if(!started){started=true;msg("Hi there! I\u2019m GearCertified\u2019s assistant. How can I help you today?","bot");chips()}
 setTimeout(function(){inp.focus()},50)}
 btn.addEventListener("click",function(){box.classList.contains("open")?close():open()});
 box.querySelector(".gcc-x").addEventListener("click",function(){close()});
