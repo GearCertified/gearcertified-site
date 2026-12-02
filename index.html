@@ -31,18 +31,18 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gearcertified.com/#org","name":"GearCertified","alternateName":["Gear Certified","GearCertified Grips"],"url":"https://gearcertified.com/","logo":{"@type":"ImageObject","url":"https://gearcertified.com/icon-512.png","width":512,"height":512},"image":"https://gearcertified.com/share.jpg","email":"support@gearcertified.com"},{"@type":"WebSite","@id":"https://gearcertified.com/#site","url":"https://gearcertified.com/","name":"GEARCERTIFIED","alternateName":["GearCertified","Gear Certified","gearcertified.com"],"publisher":{"@id":"https://gearcertified.com/#org"},"description":"Explore gym gear designed with zero compromise. Premium fitness accessories built to last and engineered to perform better."},{"@type":"SiteNavigationElement","name":"ABOUT","url":"https://gearcertified.com/about.html"},{"@type":"SiteNavigationElement","name":"FAQ","url":"https://gearcertified.com/#faq"},{"@type":"SiteNavigationElement","name":"CONTACT US","url":"https://gearcertified.com/contact.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112.5,500..800&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.className+=" js";
 /* light mode is the default; only an explicit "dark" choice from the visitor switches it on */
 var gcT=null;try{if(/[?&]reset(=|&|$)/.test(location.search))localStorage.removeItem("gc_theme");gcT=localStorage.getItem("gc_theme")}catch(e){}
 try{localStorage.removeItem("gc_theme")}catch(e){}
-/* dark charcoal theme is the default */document.documentElement.setAttribute("data-theme","dark");</script>
+/* high-contrast black and white theme is the default */document.documentElement.setAttribute("data-theme","light");</script>
 <style>
 :root{--white:#fff;--paper:#f5f5f5;--line:#e5e5e5;--ink:#111;--muted:#5f5f5f;--green:#000;--check:#000;--green-2:#2b2b2b;--gold:#000;--gold-soft:#ededed;--radius:14px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(122px + env(safe-area-inset-top,0px))}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;line-height:1;letter-spacing:.02em}h3{font-weight:600;line-height:1.1;letter-spacing:.03em}
+h1,h2,h3{font-family:Archivo,"Arial Black",system-ui,sans-serif;font-stretch:112.5%;font-weight:700;line-height:1;letter-spacing:.02em}h3{font-weight:600;line-height:1.1;letter-spacing:.03em}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
@@ -451,7 +451,7 @@ header .bar.wrap{max-width:none;padding-left:16px;padding-right:16px}
 .about .uses{margin:0 0 32px}
 .about p{color:var(--muted);font-size:1.08rem;margin-bottom:18px}
 .about h2{font-size:clamp(1.5rem,2.6vw,1.9rem);margin:44px 0 14px}
-.about .about-end{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;color:var(--ink);font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;margin:64px 0 0}
+.about .about-end{font-family:Archivo,"Arial Black",system-ui,sans-serif;font-stretch:112.5%;font-weight:700;color:var(--ink);font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;margin:64px 0 0}
 body.on-about .promo,body.on-about .notice,body.on-about .ann-wrap{display:none!important}
 @media (max-width:480px){.nav-menu{top:60px}.logo img{width:120px;max-width:34vw}.burger{width:36px;height:36px}}
 .as-lede{color:var(--muted);margin:-18px 0 28px}
@@ -1698,16 +1698,240 @@ html .nav-menu:not([hidden])>:nth-child(6){animation-delay:.22s}
 @media (max-width:700px) and (prefers-reduced-motion:reduce){html header .nav-menu,html header .nav-menu[hidden],html header .nav-menu:not([hidden]),.nav-scrim{transition:none}html .nav-menu:not([hidden])>*{animation:none}}
 </style>
 <style id="gc-font-theme">
-/* ===== Font theme: athletic condensed display (Barlow Condensed) + clean Inter body/labels ===== */
-h1,h2,h3{text-transform:uppercase;font-stretch:100%}
+/* ===== Font theme: Archivo Semi-Expanded headlines + Barlow Condensed accents + clean Inter body/labels ===== */
+h1,h2,h3{text-transform:uppercase;font-stretch:112.5%}
 .legal h1,.legal h2,.legal h3,#drawer h1,#drawer h2,#drawer h3,.wm h2,.wm h3,dialog h2,dialog h3,#shSheet h2,#shSheet h3,.pk-i h3{text-transform:none}
 .launch-price,.launch-u b,.size b{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:600;letter-spacing:.01em}
 .launch-price{font-size:2.3rem}
 .lede{font-size:1.05rem;line-height:1.6}
+/* ===== Sentence text: easier to read, calmer rhythm ===== */
+:root{--muted:#4a4a4a}
+body{font-size:1.0625rem;font-optical-sizing:auto;text-rendering:optimizeLegibility;font-kerning:normal}
+p,li,summary{text-wrap:pretty;hanging-punctuation:first}
+h1,h2,h3{text-wrap:balance}
+.lede{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.65;letter-spacing:-.005em;max-width:34em}
+.split p,.about p,.feature p,.contact p,.sec-head p{line-height:1.7;letter-spacing:-.003em}
+.split p,.about p{font-size:1.1rem;max-width:62ch}
+.feature p{font-size:1rem}
+details p{line-height:1.7;font-size:1.04rem;max-width:68ch}
+details summary{line-height:1.4}
+.sec-head p{font-size:1.08rem;max-width:56ch}
+.final p{line-height:1.65}
+/* ===== Navigation (all devices): Archivo Semi-Expanded labels ===== */
+html header .nav-menu a,html header .nav-menu a:last-child,html header .nav-menu a[data-coupon],html header .nav-menu a[data-coupon]:last-child,.nav-menu .nav-act,.nav-close,.nav-soc-t{font-family:Archivo,"Arial Black",system-ui,sans-serif;font-stretch:112.5%;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+html header .nav-menu a,html header .nav-menu a:last-child{font-weight:600;font-size:.8rem;letter-spacing:.1em}
+html header .nav-menu .nav-act,html header .nav-menu .nav-close,.nav-close{font-weight:600;letter-spacing:.14em}
+header .nav-menu a[data-coupon],header .nav-menu a[data-coupon]:last-child{font-weight:700;letter-spacing:.08em}
+@media (max-width:1100px){html header .nav-menu a,html header .nav-menu a:last-child{letter-spacing:.07em}}
 /* Accessibility button: bottom-left corner, mirroring the chat button at bottom-right (standard placement), same 44px size */
 html,html[data-a11y-size]{--a11y-d:44px;--a11y-b:calc(8px + 28px - var(--a11y-d)*var(--ws)/2)}
 #a11yBtn{left:max(8px,env(safe-area-inset-left,0px))}
 #a11yPanel{left:max(8px,env(safe-area-inset-left,0px))!important}
+</style>
+<style id="gc-ann-type">
+/* Announcement bar: readable Archivo Semi-Expanded caps (was ~10px Inter) */
+html html .ann-wrap,html html .ann-wrap .ann-slide,html html .ann-wrap .ann-link,html html .ann-wrap .ann-link span{font-family:Archivo,"Arial Black",system-ui,sans-serif!important;font-stretch:112.5%!important;font-optical-sizing:auto;font-size:clamp(.72rem,.68rem + .22vw,.84rem)!important;font-weight:600!important;letter-spacing:.09em!important;text-transform:uppercase!important;line-height:1.3!important;color:#fff!important}
+html html .ann-wrap .ann-slide{padding:11px 44px!important;text-align:center}
+html html .ann-wrap .ann-link{text-wrap:balance}
+@media (max-width:380px){html html .ann-wrap,html html .ann-wrap .ann-slide,html html .ann-wrap .ann-link,html html .ann-wrap .ann-link span{font-size:.68rem!important;letter-spacing:.06em!important}html html .ann-wrap .ann-slide{padding:10px 40px!important}}
+</style>
+<style id="gc-bw">
+/* ===== Black & white: black header / announcement / footer, crisp white sections, buttons flip per background ===== */
+:root{--white:#ffffff;--paper:#f4f4f4;--line:#e4e4e4;--ink:#111111;--muted:#555555;--green:#0b0b0b;--green-2:#2a2a2a;--check:#0b0b0b;--gold:#0b0b0b;--gold-soft:#ececec;--gc-accent:#fff}
+html,body{background:#ffffff;color:#111111}
+header,html header{background:#0b0b0b;border-bottom:1px solid rgba(255,255,255,.14)}
+footer,html footer{background:#0b0b0b;border-top:1px solid rgba(255,255,255,.14)}
+/* announcement bar: warm black, matches the header */
+html html .ann-wrap,html html .ann-wrap .ann-slide,html html .ann-wrap .ann-link,html html .ann-wrap .ann-link span{color:#000!important}
+.ann-wrap .ann-nav,.ann-wrap .ann-pp{color:#000!important}
+/* hero is white like the rest of the product area */
+.hero{background:linear-gradient(to bottom,#ffffff calc(100% - 140px),#f4f4f4)!important;color:#111111}
+.hero h1,.hero h2{color:#111111}
+.hero .lede{color:#555555}
+.hero .spec{background:#0b0b0b;color:#fff}
+/* white sections */
+#details,#faq,.tone,#box.alt,section.alt{background:#ffffff}
+#details{background:#ffffff}
+.tone,#box.alt{background:#f4f4f4}
+#faq{background:#ffffff}
+section+section::before{background:linear-gradient(90deg,transparent,#d6d6d6 22%,#d6d6d6 78%,transparent)}
+.feature{background:#ffffff;border:1px solid #e4e4e4;box-shadow:none}
+.feature:hover{border-color:#000;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+/* buttons on white */
+.btn-primary,.launch-cta{background:#0b0b0b;color:#fff;box-shadow:none}
+.btn-primary:hover,.launch-cta:hover{background:#2a2a2a;color:#fff}
+.arrow:hover,.share:hover{background:#0b0b0b;color:#fff}
+/* black statement panels */
+.size,.final{background:#0b0b0b;color:#fff;box-shadow:none}
+.final .btn{background:#fff;color:#000}
+.final .btn:hover{background:#e6e6e6;color:#000}
+.spec{background:#0b0b0b;color:#fff}
+.slides,.slide img{background:#fff}
+::selection{background:#0b0b0b;color:#fff}
+:focus-visible{outline-color:#000}
+.size :focus-visible,.final :focus-visible,header :focus-visible,footer :focus-visible{outline-color:#fff}
+/* nav + menus: black with white type, white underline */
+html header .nav-menu,html header .nav-menu[hidden],html header .nav-menu:not([hidden]),.nav-menu{background:#0b0b0b}
+html header .nav-menu a::after{background:#fff}
+html header .nav-menu a:hover,html header .nav-menu a:focus-visible{color:#fff}
+/* chat button: black with a white ring so it reads on black and white areas */
+#gcChatBtn{background:#0b0b0b;color:#fff;box-shadow:0 0 0 1.5px #fff,0 8px 22px -8px rgba(0,0,0,.5)}
+#gcChat .gcc-hd{background:#0b0b0b;color:#fff}
+#gcChat .gcc-m.me{background:#0b0b0b;color:#fff}
+.notice{border-left-color:#000}
+.drawer-bg:not(.dd){background:rgba(0,0,0,.82)!important}
+.tk-top{background:#0b0b0b}
+#dDone .tk-top{background:#0b0b0b!important;box-shadow:none}
+#dDone .tk-top::before{border-color:rgba(255,255,255,.35)!important}
+#dDone .tk-top .tagline{color:#fff!important}
+</style>
+<style id="gc-polish">
+/* ===== Premium polish: depth, rhythm and refined controls (colours unchanged) ===== */
+body{font-feature-settings:"cv11","ss01","calt";text-rendering:optimizeLegibility}
+@media (min-width:900px){section{padding:120px 0}.hero{padding-top:88px}}
+.hero h1{font-size:clamp(2.3rem,4.3vw,3.6rem);letter-spacing:.015em;line-height:1;white-space:nowrap}
+.hero .lede{margin-top:10px;margin-bottom:6px}
+.hero .slides{box-shadow:0 1px 0 rgba(0,0,0,.05),0 40px 70px -40px rgba(0,0,0,.45),0 14px 28px -18px rgba(0,0,0,.18)}
+.hero .thumb{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:box-shadow .25s,transform .25s}
+.hero .thumb:hover{transform:translateY(-2px)}
+.cta-row .launch{background:#ffffff;border:1px solid #e4e4e4;border-radius:22px;box-shadow:inset 0 1px 0 #fff,0 28px 50px -34px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.04)}
+.cta-row .launch-grid{border-color:#e4e4e4}
+.btn,.launch-cta{letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;font-weight:700}
+.btn-primary,.launch-cta{background:linear-gradient(180deg,#2a2a2a 0%,#0b0b0b 100%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 26px -14px rgba(0,0,0,.6);transition:transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s,background .25s}
+.btn-primary:hover,.launch-cta:hover{background:linear-gradient(180deg,#3a3a3a 0%,#111111 100%);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 34px -16px rgba(0,0,0,.65)}
+.btn-primary:active,.launch-cta:active{transform:translateY(0)}
+.final .btn{background:#ffffff;color:#000;box-shadow:0 14px 30px -14px rgba(255,255,255,.35)}
+.final .btn:hover{background:#fff;transform:translateY(-2px)}
+.sec-head h2,.head h2,section>.wrap>h2{letter-spacing:.03em}
+.feature,.rev,.pk-i{border-radius:20px;transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s,border-color .35s}
+.feature{box-shadow:0 1px 0 #fff inset,0 20px 40px -32px rgba(0,0,0,.35)}
+.feature:hover{transform:translateY(-4px);box-shadow:0 1px 0 #fff inset,0 34px 54px -30px rgba(0,0,0,.45)}
+.rev{background:#ffffff;border:1px solid #e4e4e4;box-shadow:0 18px 36px -30px rgba(0,0,0,.4)}
+.size,.final{background:radial-gradient(120% 150% at 50% 0%,#262626 0%,#0b0b0b 62%,#0b0b0b 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.16),0 40px 70px -44px rgba(0,0,0,.7);border-radius:28px}
+header{box-shadow:0 1px 0 rgba(255,255,255,.08),0 18px 30px -24px rgba(0,0,0,.5)}
+footer{background:linear-gradient(180deg,#0f0f0f 0%,#050505 60%)}
+footer .fmain .fsub-t{white-space:normal;max-width:34em;line-height:1.5;text-wrap:balance}
+details{transition:background .25s}
+details summary{transition:color .2s}
+details summary:hover{color:#000}
+a{transition:color .2s,opacity .2s}
+.slides{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){.feature,.rev,.btn,.launch-cta,.thumb{transition:none!important}.feature:hover,.btn-primary:hover,.launch-cta:hover{transform:none!important}}
+</style>
+<style id="gc-colour-refine">
+/* ===== Premium colour refinement: warm stone neutrals + deep warm black, one quiet taupe accent for small details ===== */
+:root{--taupe:#8a8a8a;--taupe-d:#666666}
+html,body{background:#ffffff}
+header,html header,footer,html footer{background-color:#0b0b0b}
+.spec{background:#0b0b0b;color:#ffffff;letter-spacing:.08em}
+.cta-row .launch-chip::before{background:var(--taupe-d)}
+.cta-row .launch-u{border-left-color:#e4e4e4}
+.hero .lede,.sec-head p,.feature p,.about p,details p{color:#555555}
+.rev [class*="star"],.rev .stars,.stars{color:var(--taupe-d)}
+.hero .by-ath,.shot-meta p{color:#111111}
+.size-link,.hero a.size-link{color:#3f3c37}
+section+section::before{background:linear-gradient(90deg,transparent,#d6d6d6 22%,#d6d6d6 78%,transparent)}
+.hero{background:linear-gradient(to bottom,#ffffff 0%,#ffffff 70%,#f4f4f4 100%)!important}
+#box.alt,.tone{background:linear-gradient(to bottom,#f4f4f4,#f4f4f4)}
+#faq{background:linear-gradient(to bottom,#ffffff,#f6f6f6)}
+/* announcement bar: warm black, matches the header */
+footer .fsub-btn{background:#ffffff;color:#0b0b0b}
+footer,footer a,footer p{color:rgba(255,255,255,.9)}
+#gcChatBtn{background:#0b0b0b;box-shadow:0 0 0 1.5px #ffffff,0 8px 22px -8px rgba(0,0,0,.5)}
+</style>
+<style id="gc-ann-colour">
+/* announcement bar: warm stone strip with near-black type, contrasts with the black header */
+html:not(#a):not(#b) .ann-wrap{background:#ffffff!important;border-bottom:1px solid #e4e4e4!important}
+html:not(#a):not(#b) .ann-wrap,html:not(#a):not(#b) .ann-wrap .ann-slide,html:not(#a):not(#b) .ann-wrap .ann-link,html:not(#a):not(#b) .ann-wrap .ann-link span,html:not(#a):not(#b) .ann-wrap .ann-nav,html:not(#a):not(#b) .ann-wrap .ann-pp{color:#111111!important}
+html:not(#a):not(#b) .ann-wrap .ann-pp:hover,html:not(#a):not(#b) .ann-wrap .ann-pp:focus-visible{background:rgba(0,0,0,.08)!important}
+html:not(#a):not(#b) .ann-wrap :focus-visible{outline-color:#111111!important}
+</style>
+<style id="gc-menu">
+/* ===== Menu: warm black panel, Archivo type, hairlines, proper chevrons ===== */
+:root{--gcf:Archivo,"Arial Black",system-ui,sans-serif}
+@media (max-width:700px){
+ html header .nav-menu,html header .nav-menu[hidden],html header .nav-menu:not([hidden]){background:linear-gradient(180deg,#1a1a1a 0%,#0b0b0b 100%);color:#ffffff;border-right:1px solid rgba(255,255,255,.1);box-shadow:40px 0 90px -30px rgba(0,0,0,.7)}
+ html header .nav-menu>a,html header .nav-menu>a:last-child{display:flex;align-items:center;justify-content:space-between;color:#ffffff;font-family:var(--gcf);font-stretch:112.5%;font-size:1.2rem;font-weight:700;letter-spacing:.05em;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+ html header .nav-menu>a::after{content:"";display:block;position:static;flex:none;width:8px;height:14px;transform:none;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14' fill='none' stroke='%23ffffff' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .35s cubic-bezier(.32,.72,0,1),opacity .25s}
+ html header .nav-menu>a:hover::after,html header .nav-menu>a:focus-visible::after{opacity:1;transform:translateX(4px)}
+ html header .nav-menu>a:hover{color:#fff}
+ html header .nav-menu .nav-close,html header .nav-menu .nav-close span{color:rgba(255,255,255,.6);font-family:var(--gcf);font-stretch:112.5%;font-weight:600;letter-spacing:.16em}
+ html header .nav-menu .nav-close svg{color:#ffffff}
+ html header .nav-menu .nav-close{border-bottom:1px solid rgba(255,255,255,.12)}
+ html header .nav-menu .nav-soc{border-top:1px solid rgba(255,255,255,.12)}
+ html header .nav-menu .nav-soc-t{color:rgba(255,255,255,.55);font-family:var(--gcf);font-stretch:112.5%;font-weight:600;letter-spacing:.16em}
+ html header .nav-menu .nav-soc-r{gap:8px}
+ html header .nav-menu .nav-soc-r a,html header .nav-menu .nav-soc-r a:last-child{color:#ffffff;border:1px solid rgba(255,255,255,.28);border-radius:50%;width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;background:transparent;transition:background .25s,color .25s,border-color .25s}
+ html header .nav-menu .nav-soc-r a:hover,html header .nav-menu .nav-soc-r a:last-child:hover{background:#ffffff;color:#0b0b0b;border-color:#ffffff}
+ html header .nav-menu .nav-soc-r a::after{display:none}
+ .nav-scrim{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+}
+</style>
+<style id="gc-type-system">
+/* ===== Type system: Archivo Semi-Expanded = display voice (headlines, nav, numbers, labels, buttons); Inter = reading voice ===== */
+:root{--f-display:Archivo,"Arial Black",system-ui,sans-serif;--f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font-family:inherit}
+body{font-family:var(--f-body)}
+/* announcement bar (beats the older high-specificity rules) */
+html:not(#a):not(#b) .ann-wrap,html:not(#a):not(#b) .ann-wrap .ann-slide,html:not(#a):not(#b) .ann-wrap .ann-link,html:not(#a):not(#b) .ann-wrap .ann-link span{font-family:var(--f-display)!important;font-stretch:112.5%!important;font-size:clamp(.72rem,.68rem + .22vw,.84rem)!important;font-weight:600!important;letter-spacing:.09em!important;text-transform:uppercase!important;line-height:1.3!important}
+/* price + countdown numerals: same family as the headlines, tabular so digits never jitter */
+.launch-price,.launch-price small,.launch-u b{font-family:var(--f-display);font-stretch:112.5%;font-weight:700;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.01em}
+.launch-price{font-size:1.8rem;line-height:1}
+.launch-price small{font-size:.62rem;letter-spacing:.14em;font-weight:600;margin-left:6px;opacity:.7}
+.launch-u b{font-size:clamp(1.7rem,2.2vw,2.1rem);line-height:1}
+html:not(#a):not(#b) .launch-price{font-size:1.65rem}
+html:not(#a):not(#b) .launch-u b{font-size:clamp(1.7rem,2.1vw,2rem)}
+html:not(#a):not(#b) .launch-chip{font-size:.62rem;letter-spacing:.1em}
+html:not(#a):not(#b) .launch-u span{font-size:.64rem}
+html:not(#a):not(#b) .by-ath{font-weight:700}
+.launch-top{flex-wrap:wrap;gap:6px 14px}
+/* small uppercase labels */
+.launch-chip,.launch-u span,.fcol-t,.fsub-e,.wm-n,.nav-soc-t,.size-link,.buy-note{font-family:var(--f-display);font-stretch:112.5%}
+.launch-chip,.launch-u span,.fcol-t,.fsub-e,.wm-n{font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.launch-chip{font-size:.66rem}
+.launch-u span{font-size:.62rem}
+.fcol-t,.fsub-e{font-size:.68rem}
+.size-link,.buy-note{font-weight:500;font-size:.8rem;letter-spacing:.02em}
+.by-ath{font-family:var(--f-display);font-stretch:112.5%;font-weight:700;font-size:.92rem;letter-spacing:.07em}
+/* buttons */
+.btn,.btn span,.launch-cta,.launch-cta span,footer form button,footer form button span,.fl .btn{font-family:var(--f-display)!important;font-stretch:112.5%;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.btn,.launch-cta,footer form button{font-size:.78rem}
+.launch-cta span{font-size:.78rem}
+/* questions + legal headings */
+details summary{font-family:var(--f-display);font-stretch:112.5%;font-weight:600;font-size:.98rem;letter-spacing:.02em}
+.doc-body h3{font-family:var(--f-display);font-stretch:112.5%;font-weight:700;font-size:1.02rem;letter-spacing:.02em}
+.doc-body h2,.doc-body h1{font-family:var(--f-display);font-stretch:112.5%}
+/* footer newsletter sentence reads as body copy */
+footer .fmain .fsub-t{font-family:var(--f-body);font-stretch:100%;font-weight:400;text-transform:none;letter-spacing:0;font-size:.88rem;line-height:1.55;color:rgba(255,255,255,.72)}
+/* quiet UI glyphs keep a clean sans */
+.drawer-close,.notice-x,.lb-btn,.lb-zb{font-family:var(--f-body)}
+</style>
+<style id="gc-a11y-pos">
+/* Accessibility button sits higher so it clears the page edge and footer */
+html:not(#a):not(#b),html:not(#a):not(#b) body{--a11y-b:clamp(84px,12vh,120px)}
+</style>
+<style id="gc-faq">
+/* ===== FAQ: minimal hover. Hairline draws across, thin plus turns to a cross, nothing shifts ===== */
+details{border-bottom:1px solid #e4e4e4;transition:border-color .5s}
+details::after{height:1px;background:#111;transition:width .7s cubic-bezier(.22,.61,.36,1)}
+details:hover::after,details[open]::after{width:100%}
+html:not(#a):not(#b) summary,html:not(#a):not(#b) summary:hover{padding-left:0}
+summary{align-items:center;transition:opacity .3s}
+summary::after{content:"";flex:none;width:14px;height:14px;font-size:0;opacity:.4;background:linear-gradient(#111,#111) center/100% 1.5px no-repeat,linear-gradient(#111,#111) center/1.5px 100% no-repeat;transition:transform .6s cubic-bezier(.22,.61,.36,1),opacity .35s}
+summary:hover::after,details:hover summary::after{transform:none;opacity:1}
+details[open] summary::after,details[open] summary:hover::after{transform:rotate(45deg);opacity:1}
+details[open] p{animation:gcFaqIn .6s cubic-bezier(.22,.61,.36,1)}
+@keyframes gcFaqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+summary:focus-visible{outline:1px solid #111;outline-offset:6px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){details::after,summary::after{transition:none}details[open] p{animation:none}}
+</style>
+<style id="gc-ann-fade">
+/* Announcement bar: pure opacity, no movement, no blur. The old line fades fully out, then the next fades in. Calm and premium. */
+html:not(#a):not(#b) .ann-wrap .ann-slide{opacity:0!important;visibility:hidden;transform:none!important;transition:opacity .7s cubic-bezier(.4,0,.6,1),visibility 0s .7s!important}
+html:not(#a):not(#b) .ann-wrap .ann-slide.out{opacity:0!important;visibility:visible;transform:none!important;transition:opacity .7s cubic-bezier(.4,0,.6,1),visibility 0s .7s!important}
+html:not(#a):not(#b) .ann-wrap .ann-slide.on{opacity:1!important;visibility:visible;transform:none!important;transition:opacity 1.1s cubic-bezier(.22,.61,.36,1) .8s,visibility 0s!important}
+html:not(#a):not(#b) .ann-wrap .ann-slide.no-t{transition:none!important}
+html:not(#a):not(#b) .ann-wrap .ann-link span{filter:none!important;letter-spacing:.09em!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -2077,7 +2301,7 @@ function ttShare(ev){copyLink("Message copied. Paste it in TikTok.",SH_TEXT+" "+
 var POLICY_VERSION="2026-11-09.2";
 function recordConsent(email,method,proof){var rec={email:email,consentedAt:new Date().toISOString(),consentText:(document.getElementById("dConsent").checked?document.getElementById("dLegal").textContent:"No marketing consent given (box not ticked). Signed up for the discount code only."),policyVersion:POLICY_VERSION,source:"discount-signup",method:method||"email",marketingBoxTicked:document.getElementById("dConsent").checked,marketingConsent:document.getElementById("dConsent").checked?"yes":"no",list:document.getElementById("dConsent").checked?"Marketing opt-in":"Code only"};if(proof)rec.proof=proof;try{localStorage.setItem("gc_consent",JSON.stringify({consentedAt:rec.consentedAt,consentText:rec.consentText,policyVersion:rec.policyVersion}))}catch(x){}/* send the signup (email, timestamp, consent wording, policy version) to the Google Sheet; text/plain + no-cors avoids a browser preflight */try{fetch("https://script.google.com/macros/s/AKfycbwEy5-ogZTP4uPhXJqv4s1Bi1IOxr2p2etEd0pQaxd6_SewuBGo_IbeO5rufsD_oXx4Dg/exec",{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)}).catch(function(){})}catch(x){}return rec}
 (function(){
-var wrap=document.getElementById("ann"),slides=wrap.querySelectorAll(".ann-slide"),i=0,timer=null,DELAY=6500,paused=false,touchUntil=0,root=document.documentElement;
+var wrap=document.getElementById("ann"),slides=wrap.querySelectorAll(".ann-slide"),i=0,timer=null,DELAY=4000,paused=false,touchUntil=0,root=document.documentElement;
 function show(n){var prev=i,nx=(n+slides.length)%slides.length;if(nx===prev)return;i=nx;var inc=slides[nx],cur=slides[prev];for(var k=0;k<slides.length;k++){if(k!==nx&&k!==prev){slides[k].classList.remove("on","out")}slides[k].setAttribute("aria-hidden",k===nx?"false":"true");var lk=slides[k].querySelector("a,button");if(lk)lk.tabIndex=k===nx?0:-1}/* park the incoming message off to the right with no transition, then slide it in while the current one slides out to the left */inc.classList.add("no-t");inc.classList.remove("on","out");void inc.offsetWidth;inc.classList.remove("no-t");inc.classList.add("on");cur.classList.remove("on");cur.classList.add("out")}
 /* rotation holds while paused with the button, while the bar has keyboard focus, for a few seconds after a touch, in a hidden tab, and whenever the Accessibility menu has motion switched off */
 function stopped(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return true;return /(^|\s)a11y-(anim|seizure|adhd|cognitive)(\s|$)/.test(root.className)}
@@ -2297,7 +2521,7 @@ window.close();setTimeout(function(){if(!window.closed)location.href=location.pa
 .wm-link:hover{text-decoration-thickness:2px}
 dialog.wm{margin:auto;border:0;border-radius:20px;padding:28px 28px 24px;width:min(600px,calc(100vw - 32px));max-height:min(90vh,100% - 32px);overflow-y:auto;background:var(--white);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5);font-family:inherit}
 dialog.wm::backdrop{background:rgba(0,0,0,.55)}
-.wm h2{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:1.6rem;line-height:1.15;margin:0 40px 4px 0;color:var(--ink)}
+.wm h2{font-family:Archivo,"Arial Black",system-ui,sans-serif;font-stretch:112.5%;font-size:1.6rem;line-height:1.15;margin:0 40px 4px 0;color:var(--ink)}
 .wm-sub{margin:0 0 18px;color:var(--muted)}
 .wm-x{position:absolute;top:14px;right:14px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}
 .wm-x:hover{background:var(--paper)}
@@ -2541,14 +2765,17 @@ addEventListener("resize",function(){if(away)root.style.setProperty("--annh",bar
 #gcChatBtn:hover{transform:translateY(-2px)}
 #gcChatBtn svg{width:26px;height:26px;flex:none}
 #gcChatBtn:focus-visible,#gcChat button:focus-visible,#gcChat input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-#gcChat{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:59;width:min(380px,calc(100vw - 32px));height:min(580px,calc(100vh - 120px));height:min(580px,calc(100dvh - 120px));display:none;flex-direction:column;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 26px 60px -20px rgba(0,0,0,.5);overflow:hidden;font-family:Inter,system-ui,sans-serif}
-#gcChat.open{display:flex}
-#gcChat .gcc-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:var(--ink);color:var(--white)}
+#gcChat{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:59;width:min(400px,calc(100vw - 32px));height:min(580px,calc(100vh - 120px));height:min(580px,calc(100dvh - 120px));display:none;flex-direction:column;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 26px 60px -20px rgba(0,0,0,.5);overflow:visible;container-type:inline-size;font-family:Inter,system-ui,sans-serif}
+#gcChat::after{content:"";position:absolute;right:12px;bottom:-8px;width:16px;height:16px;background:var(--white);border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0 0 3px 0;transform:rotate(45deg);pointer-events:none}
+html[data-theme="dark"] #gcChat::after{background:#1a1d26}
+#gcChat.open{display:flex;transform-origin:calc(100% - 20px) calc(100% + 44px);animation:gccPop .24s cubic-bezier(.2,.9,.3,1.05) both}
+@keyframes gccPop{from{opacity:0;transform:scale(.25)}to{opacity:1;transform:none}}
+#gcChat .gcc-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:var(--ink);color:var(--white);border-radius:17px 17px 0 0}
 #gcChat .gcc-hd b{display:block;font-size:.98rem;font-weight:800}
 #gcChat .gcc-hd span{display:block;font-size:.76rem;opacity:.75;margin-top:2px}
 #gcChat .gcc-hd span{display:flex;align-items:center;gap:6px}#gcChat .gcc-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex:none}
 #gcChat .gcc-x{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
-#gcChat .gcc-btns{display:flex;align-items:center;gap:6px}#gcChat .gcc-clr{padding:7px 12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:inherit;font:600 .75rem/1 Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}#gcChat .gcc-clr:hover{background:rgba(255,255,255,.15);border-color:#fff}#gcChat .gcc-clr:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#gcChat .gcc-btns{display:flex;align-items:center;gap:6px}#gcChat .gcc-clr{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.88);font:600 .74rem/1 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s}#gcChat .gcc-clr svg{width:12px;height:12px;flex:none}#gcChat .gcc-clr:hover{background:#fff;color:#0b0b0b;border-color:#fff}#gcChat .gcc-clr:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #gcChat .gcc-x:hover{background:rgba(128,128,128,.3)}
 #gcChat .gcc-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;background:var(--white)}
 #gcChat .gcc-m{max-width:86%;padding:10px 13px;border-radius:14px;font-size:.92rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -2556,7 +2783,9 @@ addEventListener("resize",function(){if(away)root.style.setProperty("--annh",bar
 #gcChat .gcc-m.me{align-self:flex-end;background:var(--ink);color:var(--white);border-bottom-right-radius:4px}
 #gcChat .gcc-acts{align-self:flex-start;display:flex;flex-wrap:wrap;gap:7px;max-width:100%}
 #gcChat .gcc-a{display:inline-flex;align-items:center;padding:8px 13px;border:1px solid var(--ink);border-radius:999px;background:var(--white);color:var(--ink);font:600 .82rem/1.2 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-@media (max-width:700px){#gcChat .gcc-acts[data-chips]{align-self:center;justify-content:center}}
+#gcChat .gcc-acts[data-chips]{gap:6px}
+#gcChat .gcc-acts[data-chips] .gcc-a{padding:6px 11px;font-size:.76rem;line-height:1.2;min-height:32px}
+@media (max-width:700px){#gcChat .gcc-acts[data-chips]{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}}
 #gcChat .gcc-a:hover{background:var(--ink);color:var(--white)}
 #gcChat .gcc-a.pri{background:var(--ink);color:var(--white)}
 #gcChat .gcc-a.pri:hover{opacity:.85}
@@ -2565,25 +2794,37 @@ addEventListener("resize",function(){if(away)root.style.setProperty("--annh",bar
 #gcChat .gcc-dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:gccDot 1s ease-in-out infinite}
 #gcChat .gcc-dots i:nth-child(2){animation-delay:.15s}#gcChat .gcc-dots i:nth-child(3){animation-delay:.3s}
 @keyframes gccDot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+/* speech-bubble tails: Nova on the left (tail points left), visitor on the right (tail points right) */
+#gcChat .gcc-m,#gcChat .gcc-dots{position:relative}
+#gcChat .gcc-m.bot,#gcChat .gcc-dots{align-self:flex-start;border-bottom-left-radius:0}
+#gcChat .gcc-m.bot::before,#gcChat .gcc-dots::before{content:"";position:absolute;left:-8px;bottom:-1px;width:8px;height:10px;background:var(--line);clip-path:path("M8 0 C8 5 5 8.6 1 9.4 C.3 9.55 .3 10 1 10 L8 10 Z")}
+#gcChat .gcc-m.bot::after,#gcChat .gcc-dots::after{content:"";position:absolute;left:-7px;bottom:-1px;width:9px;height:10px;background:var(--paper);clip-path:path("M8 0 C8 5.5 4.2 8.8 3.3 9 L8 9 Z")}
+#gcChat .gcc-m.me{align-self:flex-end;border-bottom-right-radius:0}
+#gcChat .gcc-m.me::after{content:"";position:absolute;right:-7px;bottom:0;width:8px;height:10px;background:#0b0b0b;clip-path:path("M0 0 C0 5 3 8.6 7 9.4 C7.7 9.55 7.7 10 7 10 L0 10 Z")}
 #gcChat .gcc-in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--white)}
 #gcChat .gcc-in input{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:500 16px/1.2 Inter,system-ui,sans-serif}
 #gcChat .gcc-send{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--ink);color:var(--white);cursor:pointer}
 #gcChat .gcc-send svg{width:19px;height:19px}
-#gcChat .gcc-note{padding:0 8px 10px;font-size:clamp(.625rem,2.75vw,.7rem);letter-spacing:0;color:var(--muted);text-align:center;background:var(--white);text-wrap:balance}
+#gcChat .gcc-note{padding:0 6px 10px;font-size:clamp(.56rem,2.5cqw,.68rem);letter-spacing:0;color:var(--muted);text-align:center;background:var(--white);white-space:nowrap;border-radius:0 0 17px 17px}
+@media (max-width:340px){#gcChat .gcc-note{white-space:normal;text-wrap:balance}}
 @media (max-width:700px){
-#gcChat{left:0;right:0;top:0;bottom:auto;width:auto;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}
+#gcChat{left:12px;right:12px;top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:auto;height:min(560px,calc(100vh - 40px));height:min(560px,calc(100dvh - 40px));max-width:440px;margin:0 0 0 auto;border:1px solid var(--line);border-radius:18px;box-shadow:0 26px 60px -12px rgba(0,0,0,.55)}
+#gcChat::after{right:16px}
 #gcChat.open~#gcChatBtn{display:none}
+#gcChat.open{transform-origin:calc(100% - 24px) calc(100% + 12px)}
 html.gc-chat-open #a11yBtn,html.gc-chat-open #a11yPanel{display:none!important}
-#gcChat .gcc-hd{padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px 16px}
+#gcChat .gcc-hd{padding:12px 10px 12px 16px}
 #gcChat .gcc-x{width:44px;height:44px;font-size:1.8rem}
+#gcChat .gcc-clr{min-height:32px}
 #gcChat .gcc-log{padding:14px 14px 8px;gap:10px;-webkit-overflow-scrolling:touch}
 #gcChat .gcc-m{max-width:90%;font-size:1rem;line-height:1.45}
 #gcChat .gcc-a{padding:11px 15px;font-size:.9rem;min-height:44px}
+#gcChat .gcc-acts[data-chips] .gcc-a{padding:6px 8px;font-size:.75rem;min-height:34px;justify-content:center;text-align:center}
 #gcChat .gcc-in{padding:10px 12px 6px}
 #gcChat .gcc-in input{padding:13px 16px}
-#gcChat .gcc-note{padding:2px 8px calc(10px + env(safe-area-inset-bottom,0px))}
+#gcChat .gcc-note{padding:2px 6px 10px}
 }
-@media (prefers-reduced-motion:reduce){#gcChat .gcc-dots i{animation:none;opacity:.6}}
+@media (prefers-reduced-motion:reduce){#gcChat .gcc-dots i{animation:none;opacity:.6}#gcChat.open{animation:none}}
 </style>
 <script id="gc-chat-js">
 (function(){
@@ -2613,6 +2854,54 @@ social:{l:"Our socials",h:"https://linktr.ee/GearCertified",x:1},
 top:{l:"Back to top",f:function(){scrollTo({top:0,behavior:"smooth"})}}
 };
 function buy(){var u=amz();return u?{l:"Buy on Amazon",h:u,x:1,p:1}:null}
+/* ---- exercises: give the basics first, then offer more. The full list only comes when the visitor asks for it or says yes to the offer ---- */
+var EXOFF=["\n\nWant me to share more exercises they work well for?","\n\nWould you like a few more exercise ideas?","\n\nThere\u2019s plenty more where that came from. Want to hear more exercises they\u2019re great for?"];
+var EXYES=/^ (yes|yeah|yep|yup|ya|sure|ok|okay|please|pls|absolutely|definitely|go ahead|go on|why not|alright|of course|i do|i would|i'd|id|show me|list|give me|hit me|go for it|sounds good|that'd be great|thatd be great|more|tell me|do it|bring it|lets hear|let's hear)/;
+function exPending(){return !!(MEM.topic&&MEM.topic.id==="ex"&&MEM.lastBot&&/exercise/i.test(MEM.lastBot)&&/\?\s*$/.test(MEM.lastBot))}
+function exQ(){return fixTypos(MEM.lastQ||"")}
+/* ---- "is the grip good?": work out what they mean (grippiness, quality, comfort, a use) and answer that; ask only when it is unclear ---- */
+var GQ_G=/ (grippy|grippyness|grippiness|gripiness|slip|slips|slippery|slick|sweat|sweaty|stick|sticks|sticky|tacky|traction|hold|holds|holding|secure|chalk|wet|(good|great|strong|firm|best|nice) grip)/,GQ_Q=/ (quality|durable|durability|last|lasts|lasting|built|build|made|sturdy|tough|premium|solid|flimsy|cheap|well made|well-made)/,GQ_C=/ (comfort|comfy|comfortable|padding|padded|soft|hurt|dig|digs|pinch|neoprene|feel|feels)/,GQ_X=/ (pull|pulls|pulling|pullup|pullups|pull-up|pull-ups|row|rows|rowing|deadlift|deadlifts|chin|curl|curls|cable|cables|pushdown|pushdowns|fly|flys|flies|shrug|shrugs|hang|hangs|carry|carries|machine|machines|barbell|bar|bars|lifting|lift|lifts|workout|workouts|exercise|exercises|gym)( |$)/;
+function gqKind(q,force){
+if(!force&&/ (micro)?textur/.test(q))return"texture";
+var hu=/ holds? up /.test(q),g=force==="grip"||force==="both"||GQ_G.test(q.replace(/ holds? up /g," ")),k=force==="both"||force==="quality"||hu||GQ_Q.test(q),c=GQ_C.test(q);
+if(g&&k)return"both";if(g)return"grip";if(k)return"quality";if(c)return"comfort";
+if(/ (for|with|on|during|while|when|if|to) /.test(q)){if(GQ_X.test(q))return"ex";if(/ (wrist|wrists|hand|hands|small|big|large|size|sizes) /.test(q))return"fit";return"for"}
+return"ask"}
+function gqReply(q,force){var kd=gqKind(q,force);
+if(kd==="both")return vary("gqB",["The grip is microtextured synthetic rubber with an inner mesh fabric. The rubber sticks to just about any surface, even slippery bars, and the mesh makes it durable, so it holds up as well as it holds on.","So you get both: the microtextured synthetic rubber sticks to nearly any surface, slick bars included, and the inner mesh fabric keeps it durable for the long run."]);
+if(kd==="texture")return vary("gqT",["The rubber is microtextured, with a fine texture across the pad instead of a smooth finish, which helps it stick to nearly any surface, even slippery bars.","Microtextured means the rubber has a very fine surface texture. It\u2019s synthetic rubber that sticks to just about any surface, slick bars included.","The synthetic rubber is microtextured, so the pad isn\u2019t smooth. That fine texture helps it hold onto almost any surface, even slippery bars."]);
+if(kd==="grip")return vary("gqG",["Yes, they\u2019re made to hold on. The grip is microtextured synthetic rubber that sticks to just about any surface, even slippery bars.","Very grippy. The microtextured synthetic rubber clings to nearly any surface, including slick bars, so your hands stay put.","They hold on really well. The pad is microtextured synthetic rubber, which sticks to almost any surface, slippery bars included."]);
+if(kd==="quality")return vary("gqQ",["They\u2019re built to last. The grip is microtextured synthetic rubber over an inner mesh fabric, which makes it durable, and the ring is seamless stainless steel with double box X-stitching.","Solid build: microtextured synthetic rubber with an inner mesh fabric for durability, 7mm neoprene wrist cuffs and a seamless steel ring.","Quality is the focus. The inner mesh fabric under the synthetic rubber keeps the grip durable, and the ring is stitched on with double box X-stitching."]);
+if(kd==="comfort")return vary("gqC",["The wrist cuffs are 7mm neoprene, with the metal hardware sunk deep inside the padding so it never touches your wrist.","Comfort is built in: 7mm neoprene around the wrist, and the raised bump on top cushions your fingers."]);
+if(kd==="ex")return exReply(q,false);
+if(kd==="fit")return"\uD83D\uDCCF They fit wrists from 5.9 to 8.1 in (15.0 to 20.6 cm), so most lifters are covered. Not sure about your size? I can walk you through measuring.";
+if(kd==="for")return vary("gqF",["Good for what, exactly? Tell me what you\u2019re planning to use them for and I\u2019ll tell you how they\u2019d do.","Happy to say! What do you have in mind: heavy pulling, cable work, or something else?"]);
+return vary("gqA",["Glad you asked! Do you mean how grippy they are, or the overall quality and durability?","Happy to tell you. Are you curious about the grip itself, like how well it sticks, or how well they\u2019re built?","Good question! Which part: how well it holds onto the bar, or how well it\u2019s made and how long it lasts?","I can speak to that. Do you mean the grip on the bar, or the quality of the materials?"])}
+function gqChips(){return[{l:"How grippy are they?",k:1,f:function(){send("How grippy are they?")}},{l:"How durable are they?",k:1,f:function(){send("How durable are they?")}}]}
+function gqPending(){return !!(MEM.topic&&MEM.topic.id==="gq"&&MEM.lastBot&&/\?\s*$/.test(MEM.lastBot))}
+function exReply(q,full){
+var pullRe=[[/pull[- ]?ups?/,"pull-ups"],[/chin[- ]?ups?/,"chin-ups"],[/deadlifts?|rdl|romanian/,"deadlifts"],[/lat pull ?downs?|pull ?downs?/,"lat pulldowns"],[/shrugs?/,"shrugs"],[/hangs?/,"hangs"],[/farmer|carr(y|ies)/,"farmer\u2019s carries"],[/rows?|rowing/,"rows"]],
+cabRe=[[/cable rows?/,"cable rows"],[/face pulls?/,"face pulls"],[/push ?downs?|tricep/,"tricep pushdowns"],[/kickbacks?/,"glute kickbacks"],[/leg (curls?|extensions?)/,"leg curls"],[/fl(y|ys|ies)( |$)/,"cable flys"],[/lateral/,"lateral raises"],[/bicep|curls?/,"bicep curls"]],
+c=null,p=null,i;
+for(i=0;i<cabRe.length&&!c;i++)if(cabRe[i][0].test(q))c=cabRe[i][1];
+for(i=0;i<pullRe.length&&!p;i++)if(pullRe[i][0].test(q)&&!(pullRe[i][1]==="rows"&&c==="cable rows"))p=pullRe[i][1];
+var how=/ (how (do|to|can|should|would) | steps | instructions | attach | wrap | twist | slack | set ?up )/.test(q),genQ=/ (what|which) /.test(q),
+PULL="pull-ups, chin-ups, deadlifts, barbell rows, lat pulldowns, seated rows and shrugs",
+CAB="tricep pushdowns, pec flys, glute kickbacks, bicep curls, face pulls and lateral raises",
+pm=how?" Just use Maximum Grip: wrap the rubber pad under the bar and twist inward to take out the slack.":"",
+cm=how?" Just attach the cable handle to the triangle D-ring, close your hand around the rubber pad and pull with control.":"";
+/* a specific exercise: just confirm it */
+if(p&&!c&&!genQ)return"Yes, "+p+" are a great fit for these."+pm;
+if(c&&!p&&!genQ)return"Yes, "+c+" work great with these."+cm;
+var wantPull=/ (pull|pulls|pulling|row|rows|rowing|deadlift|deadlifts|rdl|romanian|shrug|shrugs|chin|pulldown|pulldowns|barbell|barbells|machine|machines|bar|bars|hang|hangs|farmer|carry|carries)( |$)/.test(q),
+wantCable=/ (cable|cables|ring|triangle|pushdown|pushdowns|tricep|triceps|fly|flys|flies|kickback|kickbacks|face pull|face pulls|lateral|laterals|curl|curls)( |$)/.test(q),
+offer=pick(EXOFF);
+if(wantPull&&!wantCable)return full?"Here\u2019s the full list for pulling on bars and machines: "+PULL+", plus hangs and farmer\u2019s carries."+pm:"Plenty! For pulling on a bar or machine, think deadlifts, rows and pull-ups."+pm+offer;
+if(wantCable&&!wantPull)return full?"Here\u2019s the full list for cables: "+CAB+", plus ankle work like leg curls."+cm:"They work great on the cable stack too, with things like tricep pushdowns, pec flys and bicep curls."+cm+offer;
+var sw=how?"\n\nJust switch between Maximum Grip for pulling and the triangle D-ring for cables. \uD83D\uDCAA":"";
+if(full)return"Here\u2019s the full rundown, since they cover two styles of training. For pulling on bars and machines: "+PULL+", plus hangs and farmer\u2019s carries. For cables: "+CAB+", plus ankle work like leg curls."+sw;
+return"They\u2019re built for two styles of training: pulling on bars and machines (think deadlifts, rows and pull-ups) and cable work (think tricep pushdowns and pec flys)."+sw+offer}
+
 /* knowledge: k = keywords (prefix match; a trailing | means whole word), w = weight, a = answer, b = buttons */
 var KB=[
 {k:["human","real person","representative","speak to","talk to","customer service","customer support","support team","phone","call|","contact","reach you","reach out","get in touch","message you","email you","live chat"],w:2,
@@ -2639,14 +2928,16 @@ var KB=[
  a:function(){return"Vanta Grips are $32.95 and work as both lifting straps and cable cuffs. Which product are you comparing against?"},b:[]},
 {k:["ankle cuff","ankle cuffs","ankle strap","ankle straps","ankle","kickback","kickbacks","glute kickback","leg extension","leg curl","hip abduction","hip adduction","leg exercise","leg exercises"],w:6,
  a:function(){return"Yes. The steel ring clips onto a cable machine, so they work for ankle exercises like kickbacks and leg curls."},b:[]},
-{k:["exercise","exercises","can i do","can i use","can you do","what can i do","what can i use","which lifts","which exercises","what lifts","what movements","workout","workouts","row","rows","rowing","deadlift","deadlifts","pull up","pull ups","pull-up","pullup","pullups","chin up","chin ups","lat pulldown","pulldown","pulldowns","shrug","shrugs","curl","curls","face pull","face pulls","pushdown","pushdowns","tricep","triceps","bicep","biceps","cable fly","cable flys","cable row","cable rows","rdl","romanian","hang","hangs","farmer","carry","carries"],w:5,
- a:function(){var q=QN,pullRe=[[/pull[- ]?ups?/,"pull-ups"],[/chin[- ]?ups?/,"chin-ups"],[/deadlifts?|rdl|romanian/,"deadlifts"],[/lat pull ?downs?|pull ?downs?/,"lat pulldowns"],[/shrugs?/,"shrugs"],[/hangs?/,"hangs"],[/farmer|carr(y|ies)/,"farmer’s carries"],[/rows?|rowing/,"rows"]],cabRe=[[/cable rows?/,"cable rows"],[/face pulls?/,"face pulls"],[/push ?downs?|tricep/,"tricep pushdowns"],[/kickbacks?/,"glute kickbacks"],[/leg (curls?|extensions?)/,"leg curls"],[/fl(y|ys|ies)( |$)/,"cable flys"],[/lateral/,"lateral raises"],[/bicep|curls?/,"bicep curls"]],c=null,p=null,i;for(i=0;i<cabRe.length&&!c;i++)if(cabRe[i][0].test(q))c=cabRe[i][1];for(i=0;i<pullRe.length&&!p;i++)if(pullRe[i][0].test(q)&&!(pullRe[i][1]==="rows"&&c==="cable rows"))p=pullRe[i][1];var how=/ (how (do|to|can|should|would) | steps | instructions | attach | wrap | twist | slack | set ?up )/.test(q),genQ=/ (what|which) /.test(q),PULL="pull-ups, chin-ups, deadlifts, barbell rows, lat pulldowns, seated rows and shrugs",CAB="tricep pushdowns, pec flys, glute kickbacks, bicep curls, face pulls and lateral raises",pm=how?" Just use Maximum Grip: wrap the rubber pad under the bar and twist inward to take out the slack.":"",cm=how?" Just attach the cable handle to the triangle D-ring, close your hand around the rubber pad and pull with control.":"";if(p&&!c&&!genQ)return"Yes, "+p+" are a great fit for these."+pm;if(c&&!p&&!genQ)return"Yes, "+c+" work great with these."+cm;var wantPull=/ (pull|pulls|pulling|row|rows|rowing|deadlift|deadlifts|rdl|romanian|shrug|shrugs|chin|pulldown|pulldowns|barbell|barbells|machine|machines|bar|bars|hang|hangs|farmer|carry|carries)( |$)/.test(q),wantCable=/ (cable|cables|ring|triangle|pushdown|pushdowns|tricep|triceps|fly|flys|flies|kickback|kickbacks|face pull|face pulls|lateral|laterals|curl|curls)( |$)/.test(q);if(wantPull&&!wantCable)return"Plenty! For pulling on a bar or machine, think "+PULL+", plus hangs and farmer’s carries."+pm;if(wantCable&&!wantPull)return"Plenty on the cable stack too: "+CAB+", and even ankle work like leg curls."+cm;return"Quite a lot, since they cover two styles of training. For pulling on bars and machines: "+PULL+", plus hangs and farmer’s carries. For cables: "+CAB+", plus ankle work like leg curls."+(how?"\n\nJust switch between Maximum Grip for pulling and the triangle D-ring for cables. 💪":"")},b:[]},
+{id:"ex",k:["exercise","exercises","can i do","can i use","can you do","what can i do","what can i use","which lifts","which exercises","what lifts","what movements","workout","workouts","row","rows","rowing","deadlift","deadlifts","pull up","pull ups","pull-up","pullup","pullups","chin up","chin ups","lat pulldown","pulldown","pulldowns","shrug","shrugs","curl","curls","face pull","face pulls","pushdown","pushdowns","tricep","triceps","bicep","biceps","cable fly","cable flys","cable row","cable rows","rdl","romanian","hang","hangs","farmer","carry","carries"],w:5,
+ a:function(){return exReply(QN,/ (all|every|everything|full|complete|entire|list|more|other|others|else|another|rest|additional|extra) /.test(QN))},b:[]},
 {k:["cable cuff","cable cuffs","cable wrist","wrist cuff","wrist cuffs","cable attachment","cable handle","cable handles","cuffs vs","vs cuff","vs cuffs","versus cuff","than cuffs","than cuff"],w:5,
  a:function(){return"They replace cable cuffs. The steel ring clips onto the cable, and the same pair works as lifting straps on bars."},b:[]},
 {k:["lifting strap","lifting straps","regular straps","normal straps","traditional strap","traditional straps","versus strap","vs strap","vs straps","strap or","straps or","straps vs","straps versus","straps instead","better than straps","than straps","than strap"],w:5,
  a:function(){return"Regular straps need wrapping between sets and don’t work on cables. Vanta Grips have a palm flap for a quick one-motion wrap, built-in wrist support and a steel ring for cables."},b:[]},
 {k:["chalk","bare hand","barehand","hook","hooks","gloves","glove","wrist wrap","wrist wraps","figure 8","figure-8","figure eight","than chalk","than hooks"],w:4,
  a:function(){return"Those give no wrist support or cable attachment. Vanta Grips add both, plus a rubber grip."},b:[]},
+{id:"gq",k:["textur","microtextur","is the grip good","is the grips good","are the grips good","are the grip good","is the grip any good","are the grips any good","is the grip decent","are the grips decent","is it good","are they good","is this good","are these good","are they any good","is it any good","how good is the grip","how good are the grips","how good are they","how good is it","quality","durable","durability","grippy","grippyness","grippiness","gripiness","slip","slippery","slick","sticky","sticks","stick to","tacky","traction","good grip","great grip","strong grip","firm grip","how well do they hold","how well does it hold","how's the grip","how is the grip","how are the grips","how grippy","grip quality","build quality","well made","well-made","sturdy","tough","hold onto","hold on to","holds onto"],w:8,
+ a:function(){return gqReply(QN)},b:function(){return gqKind(QN)==="ask"?gqChips():[]}},
 {id:"bump",k:["bump","hump","raised","nub","finger padding","finger pad","finger pads","finger cushion","top of the grip","top of the flap","top of the palm","top padding","knuckle","knuckles"],w:6,
  a:function(){return"The raised bump at the top of the grip is extra finger padding. It cushions your fingers and helps you hold the bar more securely."},b:[]},
 {id:"neck",k:["hourglass","hour glass","neck","narrow part","narrow section","waist","flop","flops","floppy","flopping","flop over","rigid","rigidity","stiff","stiffness","falls over","fold over","folds over","keeps its shape","hold its shape","holds its shape","stay upright","stays upright"],w:6,
@@ -2717,9 +3008,9 @@ var KB=[
 {k:["ziplock","zip lock","zip-lock","zipper","frosted","pouch","the bag","bag size","storage bag","20x25","20 x 25"],w:3,
  a:function(){return"Each pair comes in a reusable frosted ziplock pouch, 20 × 25 cm (about 7.9 × 9.8 in)."},b:[]},
 {k:["material","made of","made from","made out","made with","what are they made","what is it made","what's it made","what are the grips made","fabric","rubber","stainless","construction","built from","composition","what's inside","whats inside"],w:2.6,
- a:function(){return"Elite-grade rubber palm grips, 7mm neoprene wrist cuffs, a seamless stainless steel ring, heavy-duty fabric with double box X-stitching, and a reusable frosted ziplock pouch."},b:[]},
+ a:function(){return"Elite-grade microtextured synthetic rubber palm grips with an inner mesh fabric, 7mm neoprene wrist cuffs, a seamless stainless steel ring, heavy-duty fabric with double box X-stitching, and a reusable frosted ziplock pouch."},b:[]},
 {k:["durab","last|","tear","steel","ring","stitch","quality","material","made of","made from","heavy duty","heavy-duty","strong","wear"],w:1.5,
- a:function(){return"The ring is seamless stainless steel, sewn on with double box X-stitching, and the wrist padding is 7mm neoprene."},b:[]},
+ a:function(){return"The grip is microtextured synthetic rubber over an inner mesh fabric, which keeps it durable. The ring is seamless stainless steel, sewn on with double box X-stitching, and the wrist padding is 7mm neoprene."},b:[]},
 {k:["what is","what are","vanta","grips","product","tell me about","2-in-1","feature","how does it work","how do they work","how do i use","how to use","use them","wrist support","pull","deadlift","lat pulldown","cable","row|","gym"],w:1,
  a:function(){return"Vanta Grips are 2-in-1 rubber lifting grips with built-in wrist support, made for pulling and cable exercises."},b:[]},
 {k:["discount","coupon","promo","promo code","discount code","deal","deals","cheaper","offer","offers","% off","percent off","save money","savings","bargain"],w:2.2,
@@ -3058,7 +3349,7 @@ var greet=/ (merry|happy|joyous|blessed|wish|wishing|wishes|greetings|have a|hop
 var near=greet||w.length<=4||/ (it's|its|it is|today is|today's|todays|tomorrow is|tomorrow's) /.test(r);
 for(var i=0;i<H.length;i++){var h=H[i];if(h[0].test(r)&&(h[2]?greet:near)){jokeMode=0;return{a:pick(h[1]),b:[]}}}
 return null}
-function local(text){
+function local0(text){
 var prev=CTX;CTX={last:null,seen:[]};
 var hr=humanReply(text);if(hr)return hr;
 var gr=griefReply(text);if(gr)return gr;
@@ -3078,10 +3369,133 @@ if(left.length){var e2=KB.filter(function(x){return x.id===left[0]})[0];CTX={las
 CTX={last:prev.last,seen:prev.seen};return{a:"That\u2019s everything on that: the bump on top is finger padding and grip, and the hourglass neck is padded for rigid support.",b:[]}}}
 if(/^ (and |so )?(what about |how about |whats |what's |what is )?(the |an )?(other|another|second|last|remaining)( one| ones| thing| part)?( for| do| is)? $/.test(n))return{a:"Which one do you mean? Tell me what you\u2019d like to know about and I\u2019ll help.",b:[]};
 var best=null,bs=0;
-KB.forEach(function(e){var s=0;e.k.forEach(function(k){if(hit(n,k))s+=Math.min(k.length,8)});s*=e.w;if(s>bs){bs=s;best=e}});
-if(best&&bs>=4){var b=typeof best.b==="function"?best.b():best.b,ans=best.a();if(best.id){var g2=null;PAIRS.forEach(function(g){if(g.indexOf(best.id)>-1)g2=g});CTX={last:best.id,seen:best.id==="both"?["bump","neck","both"]:(prev.last&&g2&&g2.indexOf(prev.last)>-1&&prev.seen.indexOf(best.id)<0?prev.seen.concat(best.id):[best.id])}}
+KB.forEach(function(e){var s=0;e.k.forEach(function(k){if(hit(n,k))s+=Math.min(k.length,8)});s*=e.w;if(s>0&&CB&&e.cat===CB)s+=CBV;if(s>bs){bs=s;best=e}});
+if(best&&bs>=4){LASTBEST=best;var b=typeof best.b==="function"?best.b():best.b,ans=best.a();if(best.id){var g2=null;PAIRS.forEach(function(g){if(g.indexOf(best.id)>-1)g2=g});CTX={last:best.id,seen:best.id==="both"?["bump","neck","both"]:(prev.last&&g2&&g2.indexOf(prev.last)>-1&&prev.seen.indexOf(best.id)<0?prev.seen.concat(best.id):[best.id])}}
 return{a:ans,b:b}}
 return{a:"🤔 I’m not sure about that one, but our team will be happy to help. Please email us at "+EMAIL+" or use the contact page, where you can email us directly.",b:["email","contact"],miss:1}}
+/* ---- conversation memory: topic carry-over, "tell me more", yes/no to offers, corrections, repeats, multi-part questions, smarter fallbacks ---- */
+var MEM={topic:null,seen:[],lastBot:"",lastQ:"",missN:0,compN:0},LASTBEST=null,CB=null,CBV=0,CATS=0;
+function memReset(){MEM={topic:null,seen:[],lastBot:"",lastQ:"",missN:0,compN:0};LASTBEST=null;CB=null;CBV=0}
+var CATQ={buy:["When do they launch?","What\u2019s the price?","How does shipping work?"],fit:["How do I measure my wrist?","What\u2019s in the box?","Will they dig into my wrists?"],use:["How do I put them on?","Which exercises work?","Can I use them on cables?"],care:["How do I clean them?","How should I store them?","Can I put them in the washing machine?"],build:["What are they made of?","How durable are they?","Will they pinch my wrists?"],misc:["What\u2019s the price?","When do they launch?","Will they fit me?"]};
+var CATN={buy:"buying and shipping",fit:"sizing",use:"using them",care:"care and cleaning",build:"how they\u2019re built",misc:"the grips"};
+function initCats(){if(CATS)return;CATS=1;KB.forEach(function(e){var j=e.k.join(" ");e.cat=/machine wash|deep clean|dry them|care instructions|after every use|wipe/.test(j)?"care":/how to wear|maximum grip|cable exercise|ankle cuff|how do i use|user manual|exercises/.test(j)?"use":/launch|price|ship|prime|discount|waitlist|payment method|your orders|what is amazon/.test(j)?"buy":/sizing|small wrist|circumference/.test(j)?"fit":/material|durab|neoprene|stainless|stitch|ziplock|pinch|bump|hourglass|in the box|palm flap/.test(j)?"build":"misc"})}
+function bestOf(n){var best=null,bs=0;KB.forEach(function(e){var s=0;e.k.forEach(function(k){if(hit(n,k))s+=Math.min(k.length,8)});s*=e.w;if(s>bs){bs=s;best=e}});return{e:best,s:bs}}
+function ansOf(e,n){QN=n||" ";return{a:e.a(),b:typeof e.b==="function"?e.b():(e.b||[])}}
+function seenAdd(e){if(e&&MEM.seen.indexOf(e)<0)MEM.seen.push(e)}
+function chipsFor(cat,max){var qs=CATQ[cat]||CATQ.misc,out=[];qs.forEach(function(q){if(out.length>=max)return;var r=bestOf(fixTypos(q));if(r.e&&(r.e===MEM.topic||MEM.seen.indexOf(r.e)>-1))return;out.push({l:q,k:1,f:function(){send(q)}})});if(!out.length)CATQ.misc.slice(0,max).forEach(function(q){out.push({l:q,k:1,f:function(){send(q)}})});return out}
+function topicCat(){return MEM.topic&&MEM.topic.cat?MEM.topic.cat:"misc"}
+function moreReply(){var t=MEM.topic;
+if(!t)return{a:"Sure! What would you like to know about Vanta Grips? Here are a few popular questions.",b:chipsFor("misc",3)};
+var pool=t.cat==="misc"?[]:KB.filter(function(e){return e.cat===t.cat&&e!==t&&MEM.seen.indexOf(e)<0&&e.w>=1.5});
+var pick2=[];pool.forEach(function(e){if(pick2.length>=2)return;var r=ansOf(e," ");if(r.a.length<330&&!/\?\s*$/.test(r.a))pick2.push({e:e,r:r})});
+if(!pick2.length)return{a:"That\u2019s everything I have on that one. \uD83D\uDE0A Ask me about something else, or our team can go deeper at "+EMAIL+".",b:chipsFor("misc",3).concat(["email"])};
+var lead=pick(["Sure, here\u2019s a bit more. ","Happy to go deeper. ","Of course. "]);
+pick2.forEach(function(x){seenAdd(x.e)});MEM.topic=pick2[pick2.length-1].e;
+return{a:lead+pick2.map(function(x){return x.r.a}).join("\n\n"),b:chipsFor(t.cat,3)}}
+var REPEAT1=/^ (?:(?:can|could|would) you )?(?:please )?(?:repeat|say) (?:that|it|this)(?: again| one more time)?(?: please)? $/,REPEAT2=/^ (?:huh|pardon|come again|say again|what was that|what did you say|sorry what|say that again|again please|one more time|sorry i missed that|i missed that) $/;
+var COMPLAIN=/^ (?:(?:no|nope|hmm|ugh|um) )*(?:that'?s not what i (?:asked|meant|said)|that is not what i (?:asked|meant|said)|that doesn'?t (?:answer|help)|that did not answer|you didn'?t (?:answer|understand)|you don'?t understand|you'?re not (?:understanding|listening)|not helpful|wrong answer|that'?s wrong|that'?s not right|that'?s incorrect|doesn'?t make sense|that makes no sense)/;
+var CORR=/^ (?:(?:no|nope|nah|wrong|actually|sorry|oops|oh)(?: no)?[ ,]+)?(?:i meant|i mean|i was asking about|i was asking|i'?m asking about|im asking about|i'?m asking|im asking|i asked about|i asked|what i meant was|what i meant is|i meant to ask|my question was|i said|not that,? i meant|not that one,? i meant) +/;
+var MORE=/^ (?:(?:and|so|ok|okay|hmm|wait|um|well) )*(?:tell me more|more|more info|more information|more details?|go on|elaborate|expand|explain|explain that|explain more|explain further|explain it|what do you mean|what does that mean|why|why is that|how so|how come|in what way|can you explain|can you explain that|can you elaborate|could you elaborate|could you explain|can you tell me more|tell me more about that|more about that|more about it|more on that|anything else|anything else on that|what else|what else is there|is that all|is there more|like what|such as|for example|for instance|give me an example|example) (?:please |pls )?$/;
+var AFFIRM=/^ (?:yes|yeah|yep|yup|sure|ok|okay|please|yes please|sure thing|go ahead|do it|absolutely|definitely|why not|sounds good|alright|yes pls|yeah sure|sure why not|of course) $/;
+/* "I signed up" / "where's my email" / "why no email": understands slang (y, u, yru, ur), typos and rough grammar */
+var SU_MAP={y:["why"],wy:["why"],wyy:["why"],whyy:["why"],yru:["why","are","you"],ru:["are","you"],u:["you"],yu:["you"],ya:["you"],ur:["your"],yur:["your"],r:["are"],wher:["where"],whre:["where"],wehre:["where"],wheer:["where"],whr:["where"],wheres:["where"],whers:["where"],wen:["when"],whn:["when"],whenn:["when"],inbox:["email"],gmail:["email"],mailbox:["email"],mail:["email"],mails:["email"],mial:["email"],mials:["email"],confirmation:["email"],confirmations:["email"],notification:["email"],notifications:["email"],notif:["email"],notifs:["email"],signed:["SIGNED"],signd:["SIGNED"],sined:["SIGNED"],joined:["SIGNED"],joind:["SIGNED"],subscribed:["SIGNED"],subscribd:["SIGNED"],subbed:["SIGNED"],registered:["SIGNED"],registerd:["SIGNED"],regestered:["SIGNED"],waitin:["waiting"],watin:["waiting"],waiten:["waiting"]};
+var SU_NEGP=/^(?:didn't|didnt|dint|dident|havent|haven't|havnt|hvnt|hasnt|hasn't|wasnt|wasn't|never|nvr|nothing|no|not|nope|nada|zero)$/;
+var SU_NEGN=/^(?:dont|don't|cant|can't|wont|won't|aint|ain't|couldnt|couldn't|cannot)$/;
+var SU_GET=/^(?:get|gets|got|gotten|gotn|getting|rec[ei]+v[a-z]*|see|seen|saw|find|found|come|came|arrive|arrived|show|showed|reach|reached|send|sent|sending|sends|recvd)$/;
+var SU_GETN=/^(?:get|gets|got|gotten|gotn|getting|rec[ei]+v[a-z]*|see|seen|saw|find|found|come|came|arrive|arrived|show|showed)$/;
+var SU_EXC=/ (?:unsubscribe|unsub|stop|delete|remove|opt out|cancel|privacy|collect|sell|share|wrong|change|different|mistake|typo|contact|support|reach|human|person|team|address|customer|your email|send you|email you|email us|need my|want my|require|use my|store my|amazon|prime|gym|class|course|school|account|instagram|tiktok|youtube|app) /;
+function osa(a,b){var d=[],i,j,c;for(i=0;i<=a.length;i++)d[i]=[i];for(j=1;j<=b.length;j++)d[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++){c=a.charAt(i-1)===b.charAt(j-1)?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a.charAt(i-1)===b.charAt(j-2)&&a.charAt(i-2)===b.charAt(j-1))d[i][j]=Math.min(d[i][j],d[i-2][j-2]+c)}return d[a.length][b.length]}
+function suTok(t){var s=String(t).toLowerCase().replace(/[\u2019\u2018]/g,"'").replace(/e[\s-]?mail/g,"email").replace(/sign[\s-]*up/g,"signup").replace(/wait[\s-]*list/g,"waitlist").replace(/[^a-z0-9' ]+/g," ").replace(/(.)\1{2,}/g,"$1$1"),out=[];
+s.split(/\s+/).forEach(function(w){if(!w)return;var m=SU_MAP[w];if(m){out.push.apply(out,m);return}
+if(w==="email"||(w.length>=4&&osa(w,"email")<=1)){out.push("email");return}
+if(w.length>=4&&w.charAt(0)==="w"&&w!=="were"&&w!=="what"&&w!=="when"&&w!=="with"&&osa(w,"where")<=1){out.push("where");return}
+out.push(w)});return out}
+function suIntent(t){var tk=suTok(t),j=" "+tk.join(" ")+" ",ei=[],wi=[],k,x;if(tk.length>32||SU_EXC.test(j))return null;
+tk.forEach(function(w,i){if(w==="email")ei.push(i);if(w==="where")wi.push(i)});
+var hasE=ei.length>0;function nearE(i,d){return ei.some(function(e){return Math.abs(e-i)<=d})}
+var it={where:false,notrecv:false,when:false,why:false,done:false,unsure:false};
+wi.forEach(function(i){if(nearE(i,4))it.where=true});
+tk.forEach(function(w,i){var look=0;
+if(SU_NEGP.test(w)||SU_NEGN.test(w)){for(k=1;k<=(SU_NEGP.test(w)?5:3);k++){if((SU_NEGP.test(w)?SU_GET:SU_GETN).test(tk[i+k]||"")){look=1;break}}
+if(look&&nearE(i,8))it.notrecv=true;
+if(/^(?:no|nothing|nope|nada|zero)$/.test(w)&&nearE(i,3)&&ei.some(function(e){return e>i}))it.notrecv=true}
+if(/^(?:waiting|waited|wait)$/.test(w)&&nearE(i,5)&&w!=="wait")it.notrecv=true;
+if(w==="when"&&nearE(i,6)){for(k=1;k<=6;k++)if(SU_GET.test(tk[i+k]||"")){it.when=true;break}}
+if(w==="why"&&(hasE||(/ launch /.test(j)&&/ (?:only|just|wait|until) /.test(j))))it.why=true});
+var signedAlt=/ (?:put|entered|gave|submitted|left|typed|added|inserted) (?:in |on |down )?(?:my |the |our )?email /.test(j),sg=tk.indexOf("SIGNED")>-1;
+if((sg&&(/ SIGNED up /.test(j)||hasE||tk.length<=3||/ (?:waitlist|list|newsletter|notified|notify|launch|early|access|updates|alerts?|restock|deals?|drop|site|website) /.test(j)))||signedAlt)it.done=true;
+if(/ did i (?:sign|signup|join|subscribe|register) /.test(j)||(it.done&&/ (?:not sure|unsure|don't know|dont know) (?:if|whether) /.test(j)))it.unsure=true;
+return(it.where||it.notrecv||it.when||it.why||it.done||it.unsure)?it:null}
+function signedReply(text,n){var it=suIntent(text);if(!it)return null;
+if(live())return{a:"They\u2019re live now! \uD83C\uDF89 If you joined the waitlist, check your inbox and spam folder. If you still can\u2019t find it, our team can help at "+EMAIL+".",b:["email"]};
+var upset=/!|\bstill\b|\bugh\b|annoy|frustrat|ridiculous|nothing|never/i.test(text),a,b=[];
+if(it.why){a=(upset?"I get why that\u2019s frustrating! ":pick(["Fair question! ","Good question! "]))+"The waitlist email is our \u201Cthey\u2019re live\u201D notification, so it\u2019s only sent the day Vanta Grips launch on Amazon (January 15, 2027), not before. Nothing has gone out yet, so you haven\u2019t missed anything."}
+else if(it.unsure){a="Good question! I can\u2019t look up individual signups from the chat, but it\u2019s quick to make sure: join the waitlist again with your email below, or our team can check for you at "+EMAIL+". Either way, the email goes out the day we launch (January 15, 2027).";b=["signup"]}
+else if(it.where||it.when||it.notrecv){a=(upset?"I hear you, sorry for the wait! ":pick(["Totally fair question! ","Good question! "]))+"The email only goes out the day we launch (January 15, 2027), so nothing will land in your inbox before then. Check your spam folder that day just in case."}
+else{a=pick(["Awesome, thanks for signing up! \uD83C\uDF89","Love it, welcome to the list! \uD83D\uDE4C"])+" You\u2019ll get an email the day we launch (January 15, 2027), so there\u2019s nothing else you need to do."}
+/* if they asked something else in the same message (price, sizing, shipping...), answer that too */
+var extras=0;String(text).split(/[.?!;,\n]+|\s+(?:but|and|also|plus)\s+/i).forEach(function(p){if(extras>=2||p.trim().split(/\s+/).length<2)return;if(suIntent(p)||suTok(p).indexOf("email")>-1)return;var pn=fixTypos(p),r=bestOf(pn);if(r.e&&r.s>=4){a+="\n\n"+ansOf(r.e,pn).a;seenAdd(r.e);MEM.topic=r.e;extras++}});
+return{a:a,b:b}}
+/* "idk", "i don't know", "no idea", "not sure": instead of a dead end, say what Nova can help with and offer tappable questions */
+var IDK=/^ (?:(?:hmm+|um+|uh+|ugh|well|honestly|ok|okay|lol|haha|i guess|i|im|i'm|just|really|still|yeah|nah|no) )*(?:don't know|do not know|have no idea|no idea|not sure|unsure|dk)(?: (?:what to (?:ask|say|do|pick|get)|what i want|man|bro|dude|honestly|really|lol|haha|tbh|yet|rn|right now|nova|sorry|anything|much|at all|about it|about that))* $/;
+var IDKQ=["What\u2019s in the box?","Which exercises work?","How do I clean them?","Will they fit me?","How does shipping work?","What\u2019s the price?"],idkI=0;
+function idkReply(){var out=[],k;for(k=0;k<3;k++){(function(q){out.push({l:q,k:1,f:function(){send(q)}})})(IDKQ[(idkI+k)%IDKQ.length])}idkI=(idkI+3)%IDKQ.length;
+return{a:pick(["No worries, here are a few things I can help with: sizing, price, shipping, the launch date, what\u2019s in the box, which exercises the grips work for, and how to clean them. Tap one below or ask me anything.","All good! I can help with sizing, price, shipping, launch details, what\u2019s in the box, how to wear and clean the grips, and which exercises they\u2019re built for. Want to start with one of these?"]),b:out}}
+function convo(text,n){var w=n.trim().split(" ");if(!n.trim()||w.length>12)return null;
+if(IDK.test(n))return idkReply();
+if(MEM.lastBot&&(REPEAT1.test(n)||REPEAT2.test(n)))return{a:"Of course. "+MEM.lastBot,b:[]};
+if(COMPLAIN.test(n)){MEM.compN=(MEM.compN||0)+1;var ca=vary("comp",["Sorry about that, let me try again! \uD83D\uDE4F Tell me a bit more about what you\u2019d like to know, or pick one below.","My mistake, thanks for flagging it. What are you hoping to find out? A few more details will help me get it right.","Apologies, I missed the mark there. Could you rephrase your question, or tap one of these?"]);if(MEM.compN>=2)ca+=" If I\u2019m still off, our team can help at "+EMAIL+".";return{a:ca,b:chipsFor(topicCat(),3).concat(MEM.compN>=2?["email"]:[])}}
+if(CORR.test(n)){var rem=n.replace(CORR," ").trim();if(rem){var rr=core(rem," "+rem+" ");if(rr&&!rr.miss){rr.a="Got it! "+rr.a;return rr}}}
+if(gqPending()&&w.length<=5){var gf=/^ (both|all|all of them|everything|either|both of those|a bit of both|bit of both|each|both please)( |$)/.test(n)?"both":/^ (the )?(grip|grip itself|grip on the bar|how it holds|how well it holds|holding|hold|grippiness|stickiness)( |$)/.test(n)?"grip":/^ (the )?(quality|build|build quality|materials?|durability)( |$)/.test(n)?"quality":null;if(gf)return{a:gqReply(" ",gf),b:[]}}
+if(exPending()&&MORE.test(n)&&/ (more|else|go on|like what|such as|example|instance|elaborate|expand)( |$)/.test(n))return{a:exReply(exQ(),true),b:[]};
+if(exPending()&&w.length<=4&&EXYES.test(n)){var xr=bestOf(n);if(!(xr.e&&xr.s>=4&&xr.e.id!=="ex"))return{a:exReply(exQ(),true),b:[]}}
+if(MORE.test(n))return moreReply();
+if(MEM.lastBot&&/\?\s*$/.test(MEM.lastBot)&&!jokeMode&&AFFIRM.test(n)){var lb=MEM.lastBot;
+if(/size guide|measure/i.test(lb))return{a:"Here\u2019s the sizing guide. \uD83D\uDCCF",b:["size"]};
+if(/waitlist|notif|email you/i.test(lb))return{a:"Great! Tap below to join the waitlist. \uD83D\uDD14",b:["signup"]};
+if(/walk you through|tell you more|more details|go through|explain/i.test(lb))return moreReply();
+if(/which product|compar/i.test(lb))return{a:"Which one would you like to compare with? For example Versa Gripps, Battalion or TitanGoat.",b:[]};
+return{a:"Great! What would you like to know?",b:chipsFor(topicCat(),3)}}
+return null}
+/* the single-turn engine, plus topic carry-over: short follow-ups like "what about for the cable?" lean toward the topic we were just on */
+function core(text,n){LASTBEST=null;CB=null;CBV=0;var w=n.trim().split(" ").length;
+if(MEM.topic&&w<=6&&(/^ (?:and |so |then |ok |okay |also |but )*(?:what about|how about|what if|does that|does it|do they|is that|is it|are they|are those|can i|can they|can it|will it|will they|would it|same for|how come|what's with|whats with) /.test(n)||(w<=5&&/ (?:it|they|them|that|this|those|these) /.test(n)))){CB=MEM.topic.cat;CBV=3.5}
+var res=local0(text);if(LASTBEST){MEM.topic=LASTBEST;seenAdd(LASTBEST)}return res}
+/* questions with two or three parts: "what's the price and when do they launch?" gets every part answered */
+function multi(text){var raw=String(text);if(raw.length<12||raw.length>220)return null;
+var parts=raw.split(/\?+\s+|\s+(?:and also|and|also|plus|as well as)\s+|\s*[,;&]\s+/i).map(function(x){return x.replace(/[?!.]+$/,"").trim()}).filter(Boolean);
+if(parts.length<2||parts.length>3)return null;var found=[];
+for(var i=0;i<parts.length;i++){var n=fixTypos(parts[i]),r=bestOf(n);if(!r.e||r.s<4)return null;if(found.some(function(f){return f.e===r.e}))continue;found.push({e:r.e,n:n})}
+if(found.length<2)return null;
+var outA=[],btns=[],labs={};found.forEach(function(f){var r=ansOf(f.e,f.n);outA.push(r.a);(r.b||[]).forEach(function(b){var k=typeof b==="string"?b:b&&b.l;if(k&&!labs[k]&&btns.length<3){labs[k]=1;btns.push(b)}});seenAdd(f.e)});
+MEM.topic=found[found.length-1].e;return{a:outA.join("\n\n"),b:btns}}
+var LV={};
+function vary(k,arr){var i=pickNR(arr,LV[k]===undefined?-1:LV[k]);LV[k]=i;return arr[i]}
+var OFFTOP=/ (politic\w*|election\w*|president|stocks?|crypto\w*|bitcoin|recipes?|cook\w*|movies?|songs?|music|football|soccer|nba|nfl|homework|essay|coding|python|javascript|translate|poems?|stories|news|celebrit\w*|minecraft|fortnite|roblox|horoscope|astrology|lottery|dating|capital of|who won) /;
+var HINTS=[
+{cat:"care",re:/ (clean|dirty|wet|smell|smelly|dry|wash|washed|store|storing|stain|stains|worn|rinse|sweaty|sweat|hygiene) /,qs:["Happy to help with care! Are you asking how to clean them, how to dry and store them, or what to avoid?","Is that about cleaning them, storing them, or making them last longer? Tell me a little more and I\u2019ll point you the right way.","I can help with care. Which part do you mean: everyday wiping, a deeper clean, or storage?"]},
+{cat:"fit",re:/ (hand|hands|wrist|wrists|arm|arms|small|large|big|bigger|smaller|tight|loose|fit|fits|fitting|wide|narrow|thin|thick) /,qs:["Are you asking whether they\u2019d fit your wrist, or about the overall size range? I can walk you through measuring too.","Is this about how they\u2019d fit you? Tell me if you mean wrist size, the strap, or the palm pad and I\u2019ll help.","Sizing questions I can do. Do you want the size range, or how to measure your wrist?"]},
+{cat:"buy",re:/ (get|order|ordering|available|where|when|cost|pay|paying|ship|shipping|deliver|delivery|send|country|arrive|arrives|stock|checkout|cart) /,qs:["Is that about buying them, shipping, or the launch date? Let me know which and I\u2019ll help.","Happy to help with that. Are you asking where to buy, what it costs, or how delivery works?","Which part do you mean: the launch date, the price, or shipping?"]},
+{cat:"build",re:/ (made|material|materials|rubber|steel|strap|straps|quality|strong|break|breaks|rip|tear|tears|heavy|weight|light|lightweight|color|colour|colors|colours|black|look|looks|design|stitching|durable|last) /,qs:["Are you asking about what they\u2019re made of, how durable they are, or how they feel on your wrist?","Is this about the materials, the build quality, or how they look? A bit more detail and I can be specific.","Happy to dig into the build. Do you mean the rubber pad, the wrist cuff, or the steel ring?"]},
+{cat:"use",re:/ (use|using|used|work|works|working|workout|training|lift|lifting|wear|wearing|attach|put|grip|gripping|hold|holding|slip|slipping|pull|pulling) /,qs:["Are you asking how to put them on, how to use them for pulling, or how to use them on cables?","Happy to help. Is this about getting them on, using them on a bar, or using them on a cable machine?","Which part would you like help with: wearing them, pulling on a bar, or cable work?"]},
+{cat:"use",re:/ (better|best|good|worth|recommend|should i|which one|need|help me choose|suit|suitable) /,qs:["Happy to help you decide! What do you mainly want them for: heavy pulling, cable work, or both?","Good question. What does your training look like, mostly pulling on bars, cables, or a mix? That\u2019ll help me point you right.","I can help with that. Tell me what you\u2019re hoping to do with them and I\u2019ll go from there."]}
+];
+function smartMiss(r,text,n){
+var cat=MEM.topic?topicCat():null,toks=n.trim().split(" ").filter(Boolean),cnt=toks.length,m=(MEM.missN=(MEM.missN||0)+1),a=null,hc=null,i,h;
+if(OFFTOP.test(n)){MEM.missN=Math.max(0,m-1);return{a:vary("off",["That one\u2019s a bit outside my lane. I stick to Vanta Grips, but I\u2019m happy to help with sizing, price, exercises, care and more.","Ha, I wish I could help with that! I\u2019m only set up for Vanta Grips questions. Want to ask about the grips instead?","I\u2019m not the right assistant for that one, since I focus on Vanta Grips. Anything about the grips I can help with?"]),b:chipsFor(cat||"misc",3),miss:1}}
+if(m>=3)return{a:vary("esc",["I don\u2019t want to keep guessing and give you the wrong answer. Our team can help with this one at "+EMAIL+".","Sorry, I\u2019m still not getting it. For something this specific, our team can sort it out directly at "+EMAIL+" or through the contact page.","This one\u2019s beyond what I can answer well. Please reach out to our team at "+EMAIL+" so you get a proper answer."]),b:["email","contact"],miss:1};
+for(i=0;i<HINTS.length;i++){h=HINTS[i];if(h.re.test(n)){a=vary("h"+i,h.qs);hc=h.cat;break}}
+if(!a){
+var V=vocab(),unk=toks.filter(function(t){return t.length>=3&&!V[t]&&!/[0-9]/.test(t)}).length,known=toks.filter(function(t){return t.length>=3}).length;
+if(cnt<=3&&known>0&&unk===known)a=vary("gib",["Hmm, I didn\u2019t quite catch that. Could you rephrase it? You can ask about sizing, price, exercises, care and more.","\uD83E\uDD14 I\u2019m not sure what you mean there. Try asking it another way, or tap one of these."]);
+else if(cnt<=2)a=vary("short",["Could you give me a little more detail? A full question helps me find the right answer.","I\u2019d love to help, but I need a bit more to go on. What would you like to know about the grips?","\uD83E\uDD14 Can you tell me a little more about what you\u2019re after?"]);
+else if(cnt>=16)a=vary("long",["That\u2019s a lot to take in! What\u2019s the main thing you\u2019d like to know? I can take it one question at a time.","Could you narrow that down to the main thing you\u2019re after? I\u2019ll answer it, then we can tackle the rest."]);
+else if(cat)a=vary("topic",["Are you asking something more about "+CATN[cat]+"? Tell me a bit more and I\u2019ll dig in.","Since we were just on "+CATN[cat]+", is that what you mean? If not, point me to what you\u2019d like to know.","\uD83E\uDD14 Not sure I follow. Is this still about "+CATN[cat]+", or something new?"]);
+else a=vary("gen",["\uD83E\uDD14 I want to get this right, but I\u2019m not sure what you\u2019re after. Could you say a bit more, or ask it another way?","Hmm, I\u2019m not quite sure what you mean. Which part are you curious about: the grips themselves, ordering, or how to use them?","I might be missing something. Could you give me a little more detail about what you\u2019re trying to find out?","\uD83E\uDD14 That one isn\u2019t clicking for me yet. Can you rephrase it, or tell me what you\u2019re hoping to do with the grips?"])}
+var b=chipsFor(hc||cat||"misc",3);
+if(m===2){a+=" "+vary("soft",["If it\u2019s easier, you can also ask our team at "+EMAIL+".","And if I\u2019m still not hitting the mark, our team is happy to help at "+EMAIL+"."]);b=b.concat(["email"])}
+return{a:a,b:b,miss:1}}
+function local(text){initCats();var n=fixTypos(text);var r=signedReply(text,n)||convo(text,n);if(!r)r=multi(text);if(!r){r=core(text,n);if(r&&r.miss)r=smartMiss(r,text,n)}if(!r.miss)MEM.missN=0;MEM.lastBot=r.a;MEM.lastQ=text;return r}
 function legalReply(text){var n=fixTypos(text);
 if(/ (lawyers?|attorneys?|lawsuits?|sue|sued|suing|court|liable|liability|settlement|class action|subpoena|legal (problems?|issues?|action|trouble|claims?|advice|matters?|disputes?|cases?|threats?|help|rights)|legally|my rights|press charges|small claims)( |$)/.test(n))return{a:"I\u2019m sorry, but I can\u2019t answer questions about legal matters or give legal advice. Please reach out to our team directly so the right person can help.",b:["contact","email"]};return null}
 function careReply(text){var n=" "+String(text).toLowerCase().replace(/[\u2019\u2018]/g,"'").replace(/[^a-z0-9' ]/g," ").replace(/ +/g," ").trim()+" ";
@@ -3099,36 +3513,38 @@ function fallback(text){return Promise.resolve(local(text))}
 var btn=document.createElement("button");btn.type="button";btn.id="gcChatBtn";btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","gcChat");btn.setAttribute("aria-label","Chat with Nova, our AI assistant, online");
 btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19v1a2 2 0 0 1-2 2h-3"/><rect x="10" y="20.5" width="4" height="3" rx="1.5" fill="currentColor"/></svg><i class="gcc-on" aria-hidden="true"></i>';btn.setAttribute("title","Chat with us \u2013 we\u2019re online");
 var box=document.createElement("div");box.id="gcChat";box.setAttribute("role","dialog");box.setAttribute("aria-label","GearCertified support assistant");
-box.innerHTML='<div class="gcc-hd"><div><b>Nova</b><span><i class="gcc-dot" aria-hidden="true"></i>GearCertified AI \u00b7 Online</span></div><div class="gcc-btns"><button type="button" class="gcc-clr" aria-label="Clear chat">Clear chat</button><button type="button" class="gcc-x" aria-label="Close chat">\u00d7</button></div></div><div class="gcc-log" role="log" aria-live="polite" aria-relevant="additions"></div><div class="gcc-in"><input type="text" maxlength="300" placeholder="Ask a question" aria-label="Type your question" autocomplete="off" enterkeyhint="send"><button type="button" class="gcc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="gcc-note">Don\u2019t share personal information. Nova is AI and can make mistakes.</div>';
+box.innerHTML='<div class="gcc-hd"><div><b>Nova</b><span><i class="gcc-dot" aria-hidden="true"></i>GearCertified AI \u00b7 Online</span></div><div class="gcc-btns"><button type="button" class="gcc-clr" aria-label="Start a new chat (clears this conversation)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>New chat</button><button type="button" class="gcc-x" aria-label="Close chat">\u00d7</button></div></div><div class="gcc-log" role="log" aria-live="polite" aria-relevant="additions"></div><div class="gcc-in"><input type="text" maxlength="300" placeholder="Ask a question" aria-label="Type your question" autocomplete="off" enterkeyhint="send"><button type="button" class="gcc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="gcc-note">Don\u2019t share personal information. Nova is AI and can make mistakes.</div>';
 document.body.appendChild(box);document.body.appendChild(btn);
 var log=box.querySelector(".gcc-log"),inp=box.querySelector("input"),started=false,busy=false;
 function bottom(){log.scrollTop=log.scrollHeight}
 function msg(t,who){var m=document.createElement("div");m.className="gcc-m "+who;m.textContent=t;log.appendChild(m);bottom();return m}
 var MQ=window.matchMedia?window.matchMedia("(max-width:700px)"):{matches:false};
-function fit(){var vv=window.visualViewport,on=MQ.matches&&box.classList.contains("open");document.documentElement.classList.toggle("gc-chat-open",on);if(on){document.documentElement.style.overflow="hidden";if(vv){box.style.height=vv.height+"px";box.style.top=vv.offsetTop+"px"}bottom()}else{document.documentElement.style.overflow="";box.style.height="";box.style.top=""}}
+function fit(){var vv=window.visualViewport,on=MQ.matches&&box.classList.contains("open");document.documentElement.classList.toggle("gc-chat-open",on);if(on){document.documentElement.style.overflow="hidden";if(vv){var h=Math.min(560,vv.height-40);box.style.height=h+"px";box.style.bottom="auto";box.style.top=(vv.offsetTop+vv.height-h-24)+"px"}bottom()}else{document.documentElement.style.overflow="";box.style.height="";box.style.top="";box.style.bottom=""}}
 if(window.visualViewport){window.visualViewport.addEventListener("resize",fit);window.visualViewport.addEventListener("scroll",fit)}
 if(MQ.addEventListener)MQ.addEventListener("change",fit);
 function close(f){box.classList.remove("open");fit();btn.setAttribute("aria-expanded","false");if(f!==false)btn.focus()}
 function acts(list){list=(list||[]).map(function(x){return typeof x==="string"?A[x]:x}).filter(Boolean);if(!list.length)return;
 var w=document.createElement("div");w.className="gcc-acts";
-list.forEach(function(a){var e;if(a.c){e=document.createElement("button");e.type="button";e.addEventListener("click",function(){var el=e;if(el.dataset.busy)return;var lab=el.innerHTML,al=el.getAttribute("aria-label");el.dataset.busy="1";function done(){el.textContent="Copied \u2713";el.setAttribute("aria-label","Copied "+a.c);setTimeout(function(){el.innerHTML=lab;el.setAttribute("aria-label",al);delete el.dataset.busy},2000)}function fb(){var t=document.createElement("textarea");t.value=a.c;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(x){}t.remove();done()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a.c).then(done,fb)}else fb()})}else if(a.h){e=document.createElement("a");e.href=a.h;if(a.x){e.target="_blank";e.rel="noopener noreferrer"}}else{e=document.createElement("button");e.type="button";e.addEventListener("click",function(){close(false);a.f()})}
+list.forEach(function(a){var e;if(a.c){e=document.createElement("button");e.type="button";e.addEventListener("click",function(){var el=e;if(el.dataset.busy)return;var lab=el.innerHTML,al=el.getAttribute("aria-label");el.dataset.busy="1";function done(){el.textContent="Copied \u2713";el.setAttribute("aria-label","Copied "+a.c);setTimeout(function(){el.innerHTML=lab;el.setAttribute("aria-label",al);delete el.dataset.busy},2000)}function fb(){var t=document.createElement("textarea");t.value=a.c;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(x){}t.remove();done()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a.c).then(done,fb)}else fb()})}else if(a.h){e=document.createElement("a");e.href=a.h;if(a.x){e.target="_blank";e.rel="noopener noreferrer"}}else{e=document.createElement("button");e.type="button";e.addEventListener("click",function(){if(!a.k)close(false);a.f()})}
 e.className="gcc-a"+(a.p?" pri":"");if(a.c){e.className+=" gcc-copy";e.setAttribute("aria-label","Copy "+a.c+" to clipboard");e.innerHTML='<span></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';e.firstChild.textContent=a.c}else e.textContent=a.l;w.appendChild(e)});log.appendChild(w);bottom()}
 function chips(){var w=document.createElement("div");w.className="gcc-acts";w.dataset.chips="1";
-["What\u2019s the price?","When do they launch?","What\u2019s in the box?","Will they fit me?","Tell me a joke"].forEach(function(q){var e=document.createElement("button");e.type="button";e.className="gcc-a";e.textContent=q;e.addEventListener("click",function(){send(q)});w.appendChild(e)});log.appendChild(w);bottom()}
+["What\u2019s the price?","When do they launch?","What\u2019s in the box?","Will they fit me?"].forEach(function(q){var e=document.createElement("button");e.type="button";e.className="gcc-a";e.textContent=q;e.addEventListener("click",function(){send(q)});w.appendChild(e)});log.appendChild(w);bottom()}
 function send(text){text=(text||inp.value).trim();if(!text||busy)return;inp.value="";
 Array.prototype.forEach.call(log.querySelectorAll(".gcc-acts"),function(x){if(x.dataset.chips)x.remove()});
 msg(text,"me");busy=true;var d=document.createElement("div");d.className="gcc-dots";d.innerHTML="<i></i><i></i><i></i>";log.appendChild(d);bottom();
 var t0=Date.now();ask(text).then(function(r){var wait=Math.max(0,500-(Date.now()-t0));setTimeout(function(){d.remove();msg(r.a,"bot");acts(r.b);busy=false;bottom()},wait)})}
 function open(){box.classList.add("open");fit();btn.setAttribute("aria-expanded","true");
-if(!started){started=true;msg("👋 Hi there! I\u2019m Nova, GearCertified\u2019s AI assistant. How can I help you today?","bot");chips()}
+if(!started){started=true;msg("👋 Hi there! I\u2019m Nova, your AI virtual assistant. How can I help you today?","bot");chips()}
 setTimeout(function(){inp.focus()},50)}
 btn.addEventListener("click",function(){box.classList.contains("open")?close():open()});
-function clearChat(){log.innerHTML="";hist.length=0;jokeMode=0;sadJ=0;jokeQ.length=0;lastJE="";expN=0;jc=0;CTX={last:null,seen:[]};busy=false;inp.value="";msg("👋 Hi there! I\u2019m Nova, GearCertified\u2019s AI assistant. How can I help you today?","bot");chips();inp.focus()}
+function clearChat(){log.innerHTML="";hist.length=0;jokeMode=0;sadJ=0;jokeQ.length=0;lastJE="";expN=0;jc=0;CTX={last:null,seen:[]};memReset();busy=false;inp.value="";msg("👋 Hi there! I\u2019m Nova, your AI virtual assistant. How can I help you today?","bot");chips();inp.focus()}
 box.querySelector(".gcc-clr").addEventListener("click",clearChat);
 box.querySelector(".gcc-x").addEventListener("click",function(){close()});
 box.querySelector(".gcc-send").addEventListener("click",function(){send()});
 inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();send()}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("open"))close()});
+/* mobile: tapping anywhere outside the chat card closes it (the tap only dismisses, it does not click through to the page) */
+document.addEventListener("click",function(e){if(!MQ.matches||!box.classList.contains("open"))return;if(box.contains(e.target)||btn.contains(e.target))return;e.preventDefault();e.stopPropagation();close(false)},true);
 })();
 </script>
 
