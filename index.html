@@ -1662,7 +1662,7 @@ html header .nav-menu::before{display:none}
 .nav-scrim{display:block;position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .26s ease,visibility 0s linear .26s}
 body:has(#navMenu:not([hidden])) .nav-scrim{opacity:1;visibility:visible;transition:opacity .32s ease,visibility 0s}
 body:has(#navMenu:not([hidden])){overflow:hidden}
-body:has(#navMenu:not([hidden])) #a11yBtn,body:has(#navMenu:not([hidden])) #a11yPanel,body:has(#navMenu:not([hidden])) #gcChatBtn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+body:has(#navMenu:not([hidden])) #a11yBtn,body:has(#navMenu:not([hidden])) #a11yPanel,body:has(#navMenu:not([hidden])) #a11yScrim,body:has(#navMenu:not([hidden])) #gcChatBtn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 /* drawer top row */
 .nav-close{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;margin:0 0 8px;padding:0;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font:500 .68rem/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nav-close span{opacity:.55}
@@ -1732,7 +1732,7 @@ html,html[data-a11y-size]{--a11y-d:44px;--a11y-b:calc(8px + 28px - var(--a11y-d)
 /* Announcement bar: readable Archivo Semi-Expanded caps (was ~10px Inter) */
 html html .ann-wrap,html html .ann-wrap .ann-slide,html html .ann-wrap .ann-link,html html .ann-wrap .ann-link span{font-family:Archivo,"Arial Black",system-ui,sans-serif!important;font-stretch:112.5%!important;font-optical-sizing:auto;font-size:clamp(.72rem,.68rem + .22vw,.84rem)!important;font-weight:600!important;letter-spacing:.09em!important;text-transform:uppercase!important;line-height:1.3!important;color:#fff!important}
 html html .ann-wrap .ann-slide{padding:11px 44px!important;text-align:center}
-html html .ann-wrap .ann-link{text-wrap:balance}
+html html .ann-wrap .ann-link,html html .ann-wrap .ann-link span{white-space:nowrap!important;text-wrap:nowrap}
 @media (max-width:380px){html html .ann-wrap,html html .ann-wrap .ann-slide,html html .ann-wrap .ann-link,html html .ann-wrap .ann-link span{font-size:.68rem!important;letter-spacing:.06em!important}html html .ann-wrap .ann-slide{padding:10px 40px!important}}
 </style>
 <style id="gc-bw">
@@ -1910,6 +1910,78 @@ footer .fmain .fsub-t{font-family:var(--f-body);font-stretch:100%;font-weight:40
 /* Accessibility button sits higher so it clears the page edge and footer */
 html:not(#a):not(#b),html:not(#a):not(#b) body{--a11y-b:clamp(84px,12vh,120px)}
 </style>
+<style id="gc-a11y-mobile">
+/* ===== Accessibility menu, mobile: bottom sheet with thumb-sized controls ===== */
+#a11yScrim{display:none}
+@media (max-width:700px){
+/* floating button: never smaller than a 44px touch target, whatever the widget-size setting */
+#a11yBtn{width:max(44px,calc(var(--a11y-d)*var(--ws)));height:max(44px,calc(var(--a11y-d)*var(--ws)));touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* dim the page behind the sheet; tapping it closes the menu */
+#a11yScrim:not([hidden]){display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+/* the sheet */
+html #a11yPanel{left:0!important;right:0;bottom:0;top:auto;width:100%;max-width:none;box-sizing:border-box;max-height:86vh;max-height:86dvh;z-index:61;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-radius:20px 20px 0 0;border-width:1px 0 0;box-shadow:0 -14px 40px rgba(0,0,0,.35);font-size:max(15px,calc(15px*var(--ws)));-webkit-text-size-adjust:100%;touch-action:pan-y;animation:a11ySheetIn .26s cubic-bezier(.2,.8,.3,1) both}
+#a11yPanel[hidden]{animation:none}
+@keyframes a11ySheetIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){html #a11yPanel{animation:none}}
+/* title row stays visible while the options scroll */
+#a11yPanel section{margin:0 0 1em;padding:0 0 1em}
+#a11yPanel h3{margin:0 0 .6em;font-size:.76em}
+/* 44px+ touch targets everywhere */
+#a11yPanel button{min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#a11yPanel .a11y-seg button{min-height:48px;padding:.6em .3em}
+#a11yPanel .a11y-grid{gap:.5em}
+#a11yPanel .a11y-grid button{min-height:84px;padding:.65em;gap:.4em}
+#a11yPanel .a11y-grid .a11y-t b{font-size:.95em}
+#a11yPanel .a11y-ic{width:2.4em;height:2.4em}
+#a11yPanel .a11y-step{padding:.35em .4em .35em .85em;min-height:52px}
+#a11yPanel .a11y-sc{gap:.3em}
+#a11yPanel .a11y-sc button{width:44px;height:44px;min-height:44px;font-size:1.25em}
+#a11yPanel .a11y-sc output{min-width:4.8em}
+#a11yPanel .a11y-t small{font-size:.84em}
+#a11yPanel .a11y-note{font-size:.86em}
+#a11yPanel .a11y-reset{min-height:52px;margin-top:.2em}
+}
+/* very narrow phones: keep two-up tiles from squeezing their labels */
+@media (max-width:340px){#a11yPanel .a11y-sc output{min-width:3.6em;font-size:.82em}#a11yPanel .a11y-grid button{padding:.55em}}
+/* landscape phones: the sheet is short, so go compact and put the tiles three across */
+@media (max-width:900px) and (max-height:500px) and (orientation:landscape){
+html #a11yPanel{max-height:94vh;max-height:94dvh}
+#a11yPanel .a11y-grid{grid-template-columns:repeat(3,1fr)}
+#a11yPanel .a11y-grid button{min-height:72px}
+}
+</style>
+<style id="gc-a11y-bar">
+/* ===== Accessibility menu: black sticky title bar (all devices), shortcut hint (PC), move / hide widget ===== */
+#a11yPanel{--a11y-pl:1.1em;--a11y-pr:1.1em;padding:0 var(--a11y-pr) 1.1em var(--a11y-pl)}
+#a11yPanel .a11y-hd{position:sticky;top:0;z-index:3;margin:0 calc(-1*var(--a11y-pr)) .9em calc(-1*var(--a11y-pl));padding:.8em var(--a11y-pr) .8em var(--a11y-pl);background:#000;color:#fff;border-bottom:1px solid #2a2a2a}
+#a11yPanel .a11y-ttl{display:flex;align-items:center;gap:.8em;min-width:0}
+#a11yPanel .a11y-hd h2{color:#fff}
+#a11yPanel .a11y-kbd{flex:none;font:600 .78em/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:.4em .65em;border:1px solid rgba(255,255,255,.4);border-radius:6px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);white-space:nowrap}
+#a11yPanel .a11y-hd .a11y-x{flex:none;width:2em;height:2em;margin:0 -.3em 0 0;border-radius:50%;color:#fff;background:transparent}
+#a11yPanel .a11y-hd .a11y-x:hover{background:rgba(255,255,255,.16)}
+#a11yPanel .a11y-hd .a11y-x:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+@media (max-width:700px),(hover:none){#a11yPanel .a11y-kbd{display:none}}
+@media (max-width:700px){
+html #a11yPanel{--a11y-pl:max(16px,env(safe-area-inset-left,0px));--a11y-pr:max(16px,env(safe-area-inset-right,0px))}
+#a11yPanel .a11y-hd{margin-bottom:.5em;padding-top:.9em;padding-bottom:.75em}
+#a11yPanel .a11y-hd h2{font-size:.85em}
+#a11yPanel .a11y-hd .a11y-x{width:44px;height:44px;min-height:44px;margin:-6px -8px -6px 0;font-size:1.7em}
+}
+/* move the widget to the other side of the screen */
+html[data-a11y-pos="right"] #a11yBtn{left:auto;right:max(8px,env(safe-area-inset-right,0px))}
+@media (min-width:701px){html[data-a11y-pos="right"] #a11yPanel{left:auto!important;right:max(8px,env(safe-area-inset-right,0px))}}
+#a11yPanel .a11y-seg button svg{width:1.15em;height:1.15em;flex:none}
+#a11yPanel .a11y-seg button{gap:.45em}
+/* hide the widget completely (until the page is refreshed) */
+html.a11y-removed #a11yBtn,html.a11y-removed #a11yPanel,html.a11y-removed #a11yScrim{display:none!important}
+#a11yPanel .a11y-remove{justify-content:center;margin:.7em 0 0;font-weight:700;color:#c81e1e;background:#fff;border:1.5px solid #c81e1e}
+#a11yPanel .a11y-remove:hover{background:#fdecec}
+#a11yPanel .a11y-remove.solid{margin:0;color:#fff;background:#c81e1e}
+#a11yPanel .a11y-remove.solid:hover{background:#a51818}
+#a11yPanel .a11y-warn{margin:.7em 0 0;padding:.85em;border:1.5px solid #c81e1e;border-radius:10px;background:#fff5f5}
+#a11yPanel .a11y-warn b{display:block;margin:0 0 .3em;color:#a51818}
+#a11yPanel .a11y-warn p{margin:0 0 .8em;font-size:.9em;line-height:1.45;color:#333}
+</style>
 <style id="gc-faq">
 /* ===== FAQ: minimal hover. Hairline draws across, thin plus turns to a cross, nothing shifts ===== */
 details{border-bottom:1px solid #e4e4e4;transition:border-color .5s}
@@ -1933,6 +2005,89 @@ html:not(#a):not(#b) .ann-wrap .ann-slide.on{opacity:1!important;visibility:visi
 html:not(#a):not(#b) .ann-wrap .ann-slide.no-t{transition:none!important}
 html:not(#a):not(#b) .ann-wrap .ann-link span{filter:none!important;letter-spacing:.09em!important;transition:none!important}
 </style>
+<style id="gc-ann-oneline">
+/* Announcement bar: every message stays on one line; on phones the text shrinks with the screen width */
+html:not(#a):not(#b) .ann-wrap .ann-slide,html:not(#a):not(#b) .ann-wrap .ann-link,html:not(#a):not(#b) .ann-wrap .ann-link span{white-space:nowrap!important;text-wrap:nowrap}
+/* weight + colour: bold Archivo caps in pure black, matching the site's buttons and labels */
+html:not(#a):not(#b) .ann-wrap,html:not(#a):not(#b) .ann-wrap .ann-slide,html:not(#a):not(#b) .ann-wrap .ann-link,html:not(#a):not(#b) .ann-wrap .ann-link span{color:#000!important;font-weight:700!important;letter-spacing:.12em!important;font-size:clamp(.74rem,.7rem + .24vw,.88rem)!important}
+@media (max-width:440px){
+html:not(#a):not(#b) .ann-wrap,html:not(#a):not(#b) .ann-wrap .ann-slide,html:not(#a):not(#b) .ann-wrap .ann-link,html:not(#a):not(#b) .ann-wrap .ann-link span{font-size:clamp(.55rem,calc((100vw - 40px)/29),.74rem)!important;letter-spacing:.06em!important}
+}
+</style>
+<style id="gc-a11y-lang">
+#a11yPanel .a11y-langbox svg.flag,#a11yPanel .a11y-lf svg{display:block;width:24px;height:16px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+#a11yPanel #a11yLangBtn{margin:0;min-height:46px;justify-content:flex-start;gap:.7em;font-weight:600}
+#a11yPanel #a11yLangBtn .a11y-lf{display:flex;flex:none}
+#a11yPanel #a11yLangBtn .a11y-lc{margin-left:auto;flex:none;width:1.1em;height:1.1em;transition:transform .2s}
+#a11yPanel #a11yLangBtn[aria-expanded="true"]{border-color:#111}
+#a11yPanel #a11yLangBtn[aria-expanded="true"] .a11y-lc{transform:rotate(180deg)}
+#a11yPanel .a11y-ll{list-style:none;margin:.45em 0 0;padding:.3em;max-height:min(264px,42vh);overflow:auto;overscroll-behavior:contain;border:1.5px solid #d9d9d9;border-radius:10px;background:#fff}
+#a11yPanel .a11y-ll li{margin:0;padding:0}
+#a11yPanel .a11y-ll button{margin:0;min-height:44px;padding:.45em .6em;gap:.7em;font-weight:600;border:0;border-radius:8px;background:transparent}
+#a11yPanel .a11y-ll button:hover{background:#f0f0f0}
+#a11yPanel .a11y-ll button[aria-selected="true"]{background:#111;color:#fff}
+@media (max-width:700px){#a11yPanel #a11yLangBtn{min-height:48px}#a11yPanel .a11y-ll button{min-height:48px}}
+</style>
+<style id="gc-hero-type">
+/* ===== Hero type, aligned with the rest of the site: headline = Archivo Semi-Expanded 700 caps with the same tracking as every other heading; description = Inter regular like all body copy ===== */
+html:not(#a):not(#b) .hero-text h1{font-family:var(--f-display);font-stretch:112.5%;font-weight:700;text-transform:uppercase;font-size:clamp(2.1rem,1.35rem + 3.4vw,3.6rem);line-height:1.02;letter-spacing:.03em;margin:0 0 16px}
+html:not(#a):not(#b) .hero-text .lede{font-family:var(--f-body);font-weight:400;font-size:clamp(1rem,.95rem + .25vw,1.12rem);line-height:1.65;letter-spacing:-.005em;max-width:33em;margin:0 0 14px;opacity:1;text-wrap:pretty}
+@media (max-width:400px){html:not(#a):not(#b) .hero-text h1{letter-spacing:.02em}}
+</style>
+<style id="gc-box">
+/* ===== What You Get: no cards, no frames - product photos sit straight on the page like the hero image ===== */
+#box .pk{max-width:960px;gap:20px;align-items:start}
+#box .pk-i{background:none;border:0;border-radius:0;box-shadow:none;padding:0;display:block}
+#box .pk-i:hover{transform:none;box-shadow:none;border:0}
+#box .pk-img,#box .pk-img.has{border:0;border-radius:0;background:none;overflow:visible}
+#box .pk-img img{mix-blend-mode:multiply}
+#box .pk-img>span{font-weight:500;opacity:.55}
+#box .pk-i h3{margin:14px 0 0;font-size:1.05rem;line-height:1.2}
+#box .pk-plus{align-self:center;padding:0 0 40px;font-size:1.8rem;font-weight:300;color:var(--muted)}
+@media (max-width:700px){
+#box .pk{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:0 4px;max-width:none}
+#box .pk-img{font-size:.62rem;text-align:center;line-height:1.3}
+#box .pk-i h3{margin:8px 0 0;font-size:.74rem;line-height:1.25;letter-spacing:.02em}
+#box .pk-plus{padding:0 0 28px;font-size:1.3rem}
+}
+@media (max-width:360px){#box .pk-i h3{font-size:.68rem}}
+#box .sec-head p{font-family:Inter,system-ui,sans-serif;font-size:clamp(.95rem,.9rem + .25vw,1.1rem);font-weight:400;line-height:1.6;letter-spacing:0;color:var(--muted);max-width:34em;margin:0 auto;text-wrap:balance}
+/* What You Get: images open in an enlarged viewer */
+#box .pk-img.has{cursor:zoom-in;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#box .pk-img.has img{transition:transform .25s ease}
+@media (hover:hover){#box .pk-img.has:hover img{transform:scale(1.03)}}
+#box .pk-img.has:focus-visible{outline:2px solid var(--ink,#111);outline-offset:4px}
+.pkv{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(0,0,0,.86);overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.pkv.open{opacity:1;visibility:visible;transition:opacity .2s,visibility 0s}
+.pkv-stage{position:relative;width:min(80vw,80vh);aspect-ratio:1/1}
+.pkv-box{width:100%;height:100%;border-radius:16px;background:#fff;overflow:hidden}
+.pkv-box img{width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.pkv-btn{position:absolute;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.62);color:#fff;font-size:1.9rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:background .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pkv-btn:hover{background:#000}
+.pkv-btn:focus-visible{outline:2px solid #fff;outline-offset:0;box-shadow:0 0 0 5px #000}
+.pkv-btn:active{transform:scale(.93)}
+.pkv-close{top:12px;right:12px}
+.pkv-arrow{top:calc(50% - 22px);padding:0;font-size:0}
+.pkv-arrow svg{width:20px;height:20px;display:block;pointer-events:none}
+.pkv-prev{left:12px}.pkv-next{right:12px}
+.pkv-count{position:absolute;left:0;right:0;top:calc(100% + 14px);text-align:center;color:#fff;font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
+.pkv.one .pkv-arrow,.pkv.one .pkv-count{display:none}
+@media (max-width:700px){
+.pkv-stage{width:100vw;height:65vh;height:65dvh;aspect-ratio:auto}
+.pkv-box{border-radius:0}
+.pkv-close{right:max(12px,env(safe-area-inset-right,0px));background:rgba(0,0,0,.6)}
+.pkv-arrow{width:42px;height:42px;top:calc(50% - 21px);background:rgba(0,0,0,.55)}
+.pkv-prev{left:max(10px,env(safe-area-inset-left,0px))}.pkv-next{right:max(10px,env(safe-area-inset-right,0px))}
+.pkv-count{top:auto;bottom:12px;left:50%;right:auto;transform:translateX(-50%);width:auto;padding:5px 14px;border-radius:999px;background:rgba(0,0,0,.6)}
+}
+@media (prefers-reduced-motion:reduce){#box .pk-img.has img,.pkv,.pkv-btn{transition:none}.pkv-btn:active{transform:none}}
+/* mobile menu social icons: centre each icon in its circle (grid track was left-aligned by space-between) */
+html header .nav-menu .nav-soc-r a,html header .nav-menu .nav-soc-r a:last-child{display:flex;align-items:center;justify-content:center;align-content:center;gap:0;box-sizing:border-box}
+html header .nav-menu .nav-soc-r a svg{flex:none;margin:0}
+html header .nav-menu .nav-soc-r a[aria-label="TikTok"] svg{transform:translate(-.8px,1.6px) scale(1.15)}
+html header .nav-menu .nav-soc-r a[aria-label="X"] svg{transform:scale(1.15)}
+html header .nav-menu .nav-soc-r a[aria-label="Facebook"] svg{transform:translateX(1.4px)}
+</style>
 </head>
 <body>
 <header>
@@ -1947,7 +2102,7 @@ html:not(#a):not(#b) .ann-wrap .ann-link span{filter:none!important;letter-spaci
 <main id="top">
 <section class="hero">
 <div class="wrap hero-grid">
-<div class="hero-text reveal"><h1 class="notranslate" translate="no">Vanta Grips</h1><p class="lede">Elite-grade, 2-in-1 rubber lifting grips with built-in wrist support and palm protection, made for pulling or cable exercises.</p></div>
+<div class="hero-text reveal"><h1 class="notranslate" translate="no">Kuro Grips</h1><p class="lede">Elite-grade, 2-in-1 rubber lifting grips with built-in wrist support and palm protection, made for pulling or cable exercises.</p></div>
 <div class="shot reveal" aria-roledescription="carousel" aria-label="Product images">
 <div class="gal"><div class="thumbs" role="group" aria-label="Product image thumbnails"><button type="button" class="tprev" id="tprev" aria-label="Scroll thumbnails up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14.5l6-6 6 6"/></svg></button><div class="thumbs-mid"><div class="thumbs-in" id="thumbsIn"></div><div class="tbar" id="tbar" aria-hidden="true"><b><i></i></b></div></div><button type="button" class="tnext" id="tnext" aria-label="Scroll thumbnails down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></div><div class="slides" tabindex="0" aria-label="Product image slides. Click or press Enter to enlarge.">
 <div class="slide" role="group" aria-roledescription="slide" aria-label="Image 1 of 8"><img alt="GearCertified rubber lifting palm grips with neoprene wrist cuffs and triangle cable ring, view 1" width="560" height="560"></div>
@@ -1970,7 +2125,7 @@ html:not(#a):not(#b) .ann-wrap .ann-link span{filter:none!important;letter-spaci
 </div>
 </section>
 
-<section id="box" class="alt"><div class="wrap"><div class="sec-head reveal"><h2>What’s in the box</h2></div><div class="pk reveal"><div class="pk-i"><figure class="pk-img" data-pk="grips" data-alt="Pair of GearCertified lifting grips, left and right"><span>Image coming soon</span></figure><h3>A Pair of Lifting Grips</h3></div><div class="pk-plus" aria-hidden="true">+</div><div class="pk-i"><figure class="pk-img" data-pk="pouch" data-alt="Reusable frosted ziplock storage pouch"><span>Image coming soon</span></figure><h3>Frosted Ziplock Pouch</h3></div><div class="pk-plus" aria-hidden="true">+</div><div class="pk-i"><figure class="pk-img" data-pk="guide" data-alt="Instructional user guide"><span>Image coming soon</span></figure><h3>Instructional User Guide</h3></div></div></div></section>
+<section id="box" class="alt"><div class="wrap"><div class="sec-head reveal"><h2>Ready to Train Out of the Box</h2><p>Every pair of Kuro Grips includes a storage pouch and a user guide, so you can start lifting the day they arrive.</p></div><div class="pk reveal"><div class="pk-i"><figure class="pk-img" data-pk="grips" data-alt="Pair of GearCertified lifting grips, left and right"><span>Image coming soon</span></figure><h3>A Pair of Lifting Grips</h3></div><div class="pk-plus" aria-hidden="true">+</div><div class="pk-i"><figure class="pk-img" data-pk="pouch" data-alt="Reusable frosted ziplock storage pouch"><span>Image coming soon</span></figure><h3>Frosted Ziplock Pouch</h3></div><div class="pk-plus" aria-hidden="true">+</div><div class="pk-i"><figure class="pk-img" data-pk="guide" data-alt="Instructional user guide"><span>Image coming soon</span></figure><h3>Instructional User Guide</h3></div></div></div></section>
 
 <section class="revs" id="reviews" hidden><div class="wrap"><div class="sec-head"><h2>Gym-Tested. Lifter-Approved.</h2><p>Real and honest feedback from gym members who’ve tried our grips.</p></div><div class="rev-grid" id="revGrid"></div></div></section>
 
@@ -2065,7 +2220,7 @@ html:not(#a):not(#b) .ann-wrap .ann-link span{filter:none!important;letter-spaci
 <button type="button" class="tk-skip">No thanks</button>
 </div>
 </div>
-<div id="dDone" hidden><div class="tk-top"><div class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p class="tagline">You’re on the list</p><h2>See you at launch</h2></div><div class="tk-perf" aria-hidden="true"></div><div class="tk-bot"><p class="dn-email" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span id="dEmailShown"></span></p><p class="note">We’ll email you on launch day, so keep an eye on your inbox!</p><button type="button" class="tk-undo" id="dWrong">Use a different email</button><button type="button" class="tk-skip">Close</button></div></div>
+<div id="dDone" hidden><div class="tk-top"><div class="dn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p class="tagline">You’re on the list</p><h2>See you at launch</h2></div><div class="tk-perf" aria-hidden="true"></div><div class="tk-bot"><p class="dn-email" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span id="dEmailShown" class="notranslate" translate="no"></span></p><p class="note">We’ll email you on launch day, so keep an eye on your inbox!</p><button type="button" class="tk-undo" id="dWrong">Use a different email</button><button type="button" class="tk-skip">Close</button></div></div>
 </div>
 </aside>
 <div class="drawer-bg" id="docBg"></div>
@@ -2079,6 +2234,15 @@ html:not(#a):not(#b) .ann-wrap .ann-link span{filter:none!important;letter-spaci
 <button type="button" class="lb-btn lb-arrow lb-prev" id="lbPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button type="button" class="lb-btn lb-arrow lb-next" id="lbNext" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <div class="lb-count" id="lbCount" aria-live="polite"></div>
+</div>
+</div>
+<div class="pkv" id="pkv" role="dialog" aria-modal="true" aria-label="What you get, enlarged image">
+<div class="pkv-stage">
+<div class="pkv-box"><img id="pkvImg" src="" alt="" draggable="false"></div>
+<button type="button" class="pkv-btn pkv-close" id="pkvClose" aria-label="Close enlarged image">×</button>
+<button type="button" class="pkv-btn pkv-arrow pkv-prev" id="pkvPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" class="pkv-btn pkv-arrow pkv-next" id="pkvNext" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="pkv-count" id="pkvCount" aria-live="polite"></div>
 </div>
 </div>
 <div class="drawer-bg" id="flBg"></div>
@@ -2202,7 +2366,8 @@ function setNotch(){var t=dr.querySelector("#dForm:not([hidden]) .tk-top,#dDone:
 if(window.ResizeObserver){var tkRO=new ResizeObserver(setNotch);dr.querySelectorAll(".tk-top").forEach(function(x){tkRO.observe(x)})}
 window.addEventListener("resize",setNotch);window.addEventListener("load",setNotch);
 dr.querySelectorAll(".tk-skip").forEach(function(b){b.onclick=function(){closeD()}});
-function showPane(p){document.getElementById("dForm").hidden=p!=="form";document.getElementById("dDone").hidden=p!=="coupons";if(p==="coupons"){var ee=document.getElementById("dEmailShown"),em2=saved();if(ee){ee.textContent=em2||"";ee.parentNode.hidden=!em2}}}
+function savedEmail(){try{var v=JSON.parse(localStorage.getItem("gc_signed_up")||"null");return v&&v.email?v.email:null}catch(x){return null}}
+function showPane(p){document.getElementById("dForm").hidden=p!=="form";document.getElementById("dDone").hidden=p!=="coupons";if(p==="coupons"){var ee=document.getElementById("dEmailShown"),em2=savedEmail();if(ee){ee.textContent=em2||"";ee.parentNode.hidden=!em2}}}
 /* "Used the wrong email?": removes the saved email from the Google Sheet, forgets the signup on this device and reopens the form */
 (function(){var b=document.getElementById("dWrong");if(!b)return;var BUSY=false,ENDPOINT="https://script.google.com/macros/s/AKfycbwEy5-ogZTP4uPhXJqv4s1Bi1IOxr2p2etEd0pQaxd6_SewuBGo_IbeO5rufsD_oXx4Dg/exec",LABEL=b.textContent;
 function saved(){try{var v=JSON.parse(localStorage.getItem("gc_signed_up")||"null");return v&&v.email?v.email:null}catch(x){return null}}
@@ -2582,6 +2747,22 @@ if(!GC_VIDEO.src){pb.disabled=true}else{vl.textContent="Watch the video";pb.addE
 trk.addEventListener("scroll",function(){if(vw&&Math.round(trk.scrollLeft/trk.clientWidth)!==vi)stop()},{passive:true});
 if(hb)hb.addEventListener("click",function(){var sh=document.querySelector(".shot");if(sh)sh.scrollIntoView({behavior:"smooth",block:"center"});trk.scrollTo({left:vi*trk.clientWidth,behavior:"smooth"});if(GC_VIDEO.src)setTimeout(play,450)})}
 document.querySelectorAll("[data-pk]").forEach(function(f){var s=GC_BOX[f.getAttribute("data-pk")];if(s){var i=document.createElement("img");i.src=s;i.alt=f.getAttribute("data-alt")||"";i.loading="lazy";f.appendChild(i);f.classList.add("has")}});
+/* What You Get: tap or click an image to see it enlarged */
+(function(){var figs=Array.prototype.slice.call(document.querySelectorAll("#box .pk-img.has")),v=document.getElementById("pkv");if(!v||!figs.length)return;
+var im=document.getElementById("pkvImg"),ct=document.getElementById("pkvCount"),cl=document.getElementById("pkvClose"),pv=document.getElementById("pkvPrev"),nx=document.getElementById("pkvNext"),k=0,last=null,sx=null;
+v.classList.toggle("one",figs.length<2);
+function show(i){k=(i+figs.length)%figs.length;var s=figs[k].querySelector("img");im.src=s.src;im.alt=s.alt;ct.textContent=(k+1)+" / "+figs.length}
+function open(i){last=document.activeElement;show(i);v.classList.add("open");document.body.style.overflow="hidden";cl.focus()}
+function close(){v.classList.remove("open");document.body.style.overflow="";if(last&&last.focus)last.focus()}
+figs.forEach(function(f,i){var s=f.querySelector("img");f.setAttribute("role","button");f.setAttribute("tabindex","0");f.setAttribute("aria-label","Enlarge image: "+(f.getAttribute("data-alt")||(s&&s.alt)||"product"));
+f.addEventListener("click",function(){open(i)});
+f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(i)}})});
+cl.addEventListener("click",close);pv.addEventListener("click",function(){show(k-1)});nx.addEventListener("click",function(){show(k+1)});
+v.addEventListener("click",function(e){if(e.target===v||e.target.classList.contains("pkv-stage"))close()});
+v.addEventListener("touchstart",function(e){sx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+v.addEventListener("touchend",function(e){if(sx===null||figs.length<2)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(dx<-45)show(k+1);else if(dx>45)show(k-1)},{passive:true});
+document.addEventListener("keydown",function(e){if(!v.classList.contains("open"))return;if(e.key==="Escape"){e.stopImmediatePropagation();close()}else if(e.key==="ArrowLeft"&&figs.length>1){e.preventDefault();show(k-1)}else if(e.key==="ArrowRight"&&figs.length>1){e.preventDefault();show(k+1)}else if(e.key==="Tab"){var f=figs.length>1?[cl,pv,nx]:[cl],i=f.indexOf(document.activeElement);e.preventDefault();if(e.shiftKey)f[i<=0?f.length-1:i-1].focus();else f[(i+1)%f.length].focus()}},true);
+})();
 var rs=document.getElementById("reviews"),rg=document.getElementById("revGrid");
 if(rs&&rg&&GC_REVIEWS.length){var revCards=[];GC_REVIEWS.forEach(function(r){var c=document.createElement("article");c.className="rev";
 function a(p,tag,txt,cl){var e=document.createElement(tag);e.textContent=txt;if(cl)e.className=cl;p.appendChild(e);return e}
@@ -2611,7 +2792,8 @@ addEventListener("scroll",function(){if(stkS===true&&Math.abs((window.pageYOffse
 
 
 <button type="button" id="a11yBtn" aria-label="Accessibility options" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11yPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/><path d="M4.8 8.4c4.8 1.3 9.6 1.3 14.4 0"/><path d="M12 9.6v4.6"/><path d="M12 14.2l-3.2 6.2M12 14.2l3.2 6.2"/></svg></button>
-<div id="a11yPanel" role="dialog" aria-label="Accessibility options" hidden><div class="a11y-hd"><h2>Accessibility</h2><button type="button" class="a11y-x" id="a11yClose" aria-label="Close accessibility options">&times;</button></div><section><h3>Widget Size</h3><div class="a11y-seg" role="group" aria-label="Widget size"><button type="button" data-size="s" aria-pressed="false">Small</button><button type="button" data-size="m" aria-pressed="true">Medium</button><button type="button" data-size="l" aria-pressed="false">Large</button></div></section><section><h3>Choose Your Access Needs</h3><button type="button" data-a11y="vision" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="a11y-t"><b>Vision Impaired</b><small>Larger text and high contrast</small></span></button><button type="button" data-a11y="seizure" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/><path d="M3 3l18 18"/></svg></span><span class="a11y-t"><b>Seizure Safe</b><small>Stops animations and motion</small></span></button><button type="button" data-a11y="motor" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l12 6.5-5.2 1.7L10.7 17z"/><path d="M13.5 13.5l4.5 5"/></svg></span><span class="a11y-t"><b>Motor Impaired</b><small>Bigger buttons and clear keyboard focus</small></span></button><button type="button" data-a11y="cognitive" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1 1.4 1 2.4h5.6c0-1 .3-1.8 1-2.4A6 6 0 0 0 12 3z"/></svg></span><span class="a11y-t"><b>Cognitive & Learning</b><small>Underlined links, spacing, no motion</small></span></button><button type="button" data-a11y="dyslexia" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><text x="2.2" y="17.5" font-size="14" font-weight="700" font-family="Georgia,serif" fill="currentColor">Aa</text></svg></span><span class="a11y-t"><b>Dyslexia Friendly</b><small>Easier-to-read font and spacing</small></span></button><button type="button" data-a11y="adhd" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></span><span class="a11y-t"><b>ADHD Friendly</b><small>Reading guide that follows your cursor</small></span></button></section><section><h3>Visual Settings</h3><div class="a11y-step"><span>Text Size</span><div class="a11y-sc"><button type="button" data-step="ts" data-dir="-1" aria-label="Decrease text size">&minus;</button><output data-out="ts" aria-live="polite"></output><button type="button" data-step="ts" data-dir="1" aria-label="Increase text size">+</button></div></div><div class="a11y-grid"><button type="button" data-a11y="contrast" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></span><span class="a11y-t"><b>High Contrast</b></span></button><button type="button" data-a11y="gray" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z"/></svg></span><span class="a11y-t"><b>Grayscale</b></span></button><button type="button" data-a11y="links" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="a11y-t"><b>Highlight Links</b></span></button><button type="button" data-a11y="cursor" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6 1.6L16 20l-2.6 1.2L10.4 14 5 18z"/></svg></span><span class="a11y-t"><b>Big Cursor</b></span></button></div></section><section><h3>Content Settings</h3><div class="a11y-step"><span>Line Spacing</span><div class="a11y-sc"><button type="button" data-step="ls" data-dir="-1" aria-label="Decrease line spacing">&minus;</button><output data-out="ls" aria-live="polite"></output><button type="button" data-step="ls" data-dir="1" aria-label="Increase line spacing">+</button></div></div><div class="a11y-step"><span>Text Spacing</span><div class="a11y-sc"><button type="button" data-step="sp" data-dir="-1" aria-label="Decrease text spacing">&minus;</button><output data-out="sp" aria-live="polite"></output><button type="button" data-step="sp" data-dir="1" aria-label="Increase text spacing">+</button></div></div><div class="a11y-grid"><button type="button" data-a11y="anim" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></span><span class="a11y-t"><b>Pause Animations</b></span></button><button type="button" data-a11y="noimg" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 9"/><path d="M3 3l18 18"/></svg></span><span class="a11y-t"><b>Hide Images</b></span></button><button type="button" data-a11y="font" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g><text x="2.2" y="17.5" font-size="14" font-weight="700" font-family="Georgia,serif" fill="currentColor" stroke="none">Aa</text></g></svg></span><span class="a11y-t"><b>Readable Font</b></span></button></div></section><section><h3>Reading Supports</h3><div class="a11y-grid"><button type="button" data-a11y="ruler" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M3 5h18M3 19h18" opacity=".5"/></svg></span><span class="a11y-t"><b>Reading Guide</b></span></button><button type="button" data-a11y="heads" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M18 5v14M6 12h12"/></svg></span><span class="a11y-t"><b>Highlight Headings</b></span></button><button type="button" id="a11yRead" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span><span class="a11y-t"><b>Read Aloud</b></span></button></div><p class="a11y-note" id="a11yReadNote">Read Aloud reads your selected text, or the page if nothing is selected.</p></section><section><h3>Show / Hide Widget</h3><div class="a11y-seg two" role="group" aria-label="Show or hide widget"><button type="button" data-vis="show" aria-pressed="true">Show</button><button type="button" data-vis="hide" aria-pressed="false">Hide</button></div><p class="a11y-note">Hide shrinks the widget to a small tab on the left edge. Tap the tab to bring this menu back.</p></section><button type="button" class="a11y-reset" id="a11yReset">Reset all settings</button></div>
+<div id="a11yPanel" role="dialog" aria-label="Accessibility options" hidden><div class="a11y-hd"><div class="a11y-ttl"><h2>Accessibility</h2><kbd class="a11y-kbd" id="a11yKbd" title="Keyboard shortcut to open or close this menu"></kbd></div><button type="button" class="a11y-x" id="a11yClose" aria-label="Close accessibility options">&times;</button></div><section><h3>Language</h3><div class="a11y-langbox notranslate" translate="no"><button type="button" id="a11yLangBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="a11yLangList" aria-label="Choose language"><span class="a11y-lf" id="a11yLangFlag" aria-hidden="true"></span><span id="a11yLangLbl">English (US)</span><svg class="a11y-lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="a11y-ll" id="a11yLangList" role="listbox" aria-label="Language" hidden></ul></div></section><section><h3>Widget Size</h3><div class="a11y-seg" role="group" aria-label="Widget size"><button type="button" data-size="s" aria-pressed="false">Small</button><button type="button" data-size="m" aria-pressed="true">Medium</button><button type="button" data-size="l" aria-pressed="false">Large</button></div></section><section><h3>Choose Your Access Needs</h3><button type="button" data-a11y="vision" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="a11y-t"><b>Vision Impaired</b><small>Larger text and high contrast</small></span></button><button type="button" data-a11y="seizure" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/><path d="M3 3l18 18"/></svg></span><span class="a11y-t"><b>Seizure Safe</b><small>Stops animations and motion</small></span></button><button type="button" data-a11y="motor" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l12 6.5-5.2 1.7L10.7 17z"/><path d="M13.5 13.5l4.5 5"/></svg></span><span class="a11y-t"><b>Motor Impaired</b><small>Bigger buttons and clear keyboard focus</small></span></button><button type="button" data-a11y="cognitive" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1 1.4 1 2.4h5.6c0-1 .3-1.8 1-2.4A6 6 0 0 0 12 3z"/></svg></span><span class="a11y-t"><b>Cognitive & Learning</b><small>Underlined links, spacing, no motion</small></span></button><button type="button" data-a11y="dyslexia" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><text x="2.2" y="17.5" font-size="14" font-weight="700" font-family="Georgia,serif" fill="currentColor">Aa</text></svg></span><span class="a11y-t"><b>Dyslexia Friendly</b><small>Easier-to-read font and spacing</small></span></button><button type="button" data-a11y="adhd" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></span><span class="a11y-t"><b>ADHD Friendly</b><small>Reading guide that follows your cursor</small></span></button></section><section><h3>Visual Settings</h3><div class="a11y-step"><span>Text Size</span><div class="a11y-sc"><button type="button" data-step="ts" data-dir="-1" aria-label="Decrease text size">&minus;</button><output data-out="ts" aria-live="polite"></output><button type="button" data-step="ts" data-dir="1" aria-label="Increase text size">+</button></div></div><div class="a11y-grid"><button type="button" data-a11y="contrast" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></span><span class="a11y-t"><b>High Contrast</b></span></button><button type="button" data-a11y="gray" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z"/></svg></span><span class="a11y-t"><b>Grayscale</b></span></button><button type="button" data-a11y="links" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="a11y-t"><b>Highlight Links</b></span></button><button type="button" data-a11y="cursor" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6 1.6L16 20l-2.6 1.2L10.4 14 5 18z"/></svg></span><span class="a11y-t"><b>Big Cursor</b></span></button></div></section><section><h3>Content Settings</h3><div class="a11y-step"><span>Line Spacing</span><div class="a11y-sc"><button type="button" data-step="ls" data-dir="-1" aria-label="Decrease line spacing">&minus;</button><output data-out="ls" aria-live="polite"></output><button type="button" data-step="ls" data-dir="1" aria-label="Increase line spacing">+</button></div></div><div class="a11y-step"><span>Text Spacing</span><div class="a11y-sc"><button type="button" data-step="sp" data-dir="-1" aria-label="Decrease text spacing">&minus;</button><output data-out="sp" aria-live="polite"></output><button type="button" data-step="sp" data-dir="1" aria-label="Increase text spacing">+</button></div></div><div class="a11y-grid"><button type="button" data-a11y="anim" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg></span><span class="a11y-t"><b>Pause Animations</b></span></button><button type="button" data-a11y="noimg" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 9"/><path d="M3 3l18 18"/></svg></span><span class="a11y-t"><b>Hide Images</b></span></button><button type="button" data-a11y="font" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g><text x="2.2" y="17.5" font-size="14" font-weight="700" font-family="Georgia,serif" fill="currentColor" stroke="none">Aa</text></g></svg></span><span class="a11y-t"><b>Readable Font</b></span></button></div></section><section><h3>Reading Supports</h3><div class="a11y-grid"><button type="button" data-a11y="ruler" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M3 5h18M3 19h18" opacity=".5"/></svg></span><span class="a11y-t"><b>Reading Guide</b></span></button><button type="button" data-a11y="heads" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M18 5v14M6 12h12"/></svg></span><span class="a11y-t"><b>Highlight Headings</b></span></button><button type="button" id="a11yRead" aria-pressed="false"><span class="a11y-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span><span class="a11y-t"><b>Read Aloud</b></span></button></div><p class="a11y-note" id="a11yReadNote">Read Aloud reads your selected text, or the page if nothing is selected.</p></section><section><h3>Move / Hide Widget</h3><div class="a11y-seg two" role="group" aria-label="Move widget to the left or right of the screen"><button type="button" data-pos="left" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Left</button><button type="button" data-pos="right" aria-pressed="false">Right<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><button type="button" class="a11y-remove" id="a11yRemove" aria-expanded="false" aria-controls="a11yWarn">Hide widget</button><div class="a11y-warn" id="a11yWarn" role="alert" hidden><b>Remove the widget?</b><p id="a11yWarnTxt">This removes the accessibility button and menu from the page. Settings you have turned on stay applied. Refresh the page to bring it back.</p><div class="a11y-seg two"><button type="button" id="a11yWarnNo">Cancel</button><button type="button" class="a11y-remove solid" id="a11yWarnYes">Hide widget</button></div></div></section><button type="button" class="a11y-reset" id="a11yReset">Reset all settings</button></div>
+<div id="a11yScrim" hidden aria-hidden="true"></div>
 <div id="a11yRuler" aria-hidden="true"></div>
 <script>
 (function(){var f=document.getElementById("fsubForm");if(!f)return;var em=document.getElementById("fsubEmail"),hp=document.getElementById("fsubHp"),msg=document.getElementById("fsubMsg"),btn=document.getElementById("fsubBtn");
@@ -2637,10 +2819,27 @@ document.dispatchEvent(new CustomEvent("gc:language",{detail:{lang:o.dataset.lan
 function toggle(open){var o=open===undefined?menu.hidden:open;menu.hidden=!o;btn.setAttribute("aria-expanded",o?"true":"false")}
 var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
 if(saved)pick(saved,false);
+window.gcSetLanguage=function(c){pick(c,true)};
 btn.addEventListener("click",function(e){e.stopPropagation();toggle()});
 menu.addEventListener("click",function(e){e.stopPropagation();var b=e.target.closest("[data-lang]");if(b){pick(b.dataset.lang,true);toggle(false);btn.focus()}});
 document.addEventListener("click",function(){toggle(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden){toggle(false);btn.focus()}})})();
+</script>
+<script>
+/* accessibility-menu language list with flags: built from the footer picker's list, kept in sync with it */
+(function(){var btn=document.getElementById("a11yLangBtn"),list=document.getElementById("a11yLangList"),src=document.getElementById("langList"),panel=document.getElementById("a11yPanel");if(!btn||!list||!src)return;
+var KEY="gc_lang",flagEl=document.getElementById("a11yLangFlag"),lbl=document.getElementById("a11yLangLbl"),box=btn.parentNode,items=[];
+[].slice.call(src.querySelectorAll("[data-lang]")).forEach(function(o){var li=document.createElement("li"),b=document.createElement("button"),t=document.createElement("span");li.setAttribute("role","presentation");b.type="button";b.setAttribute("role","option");b.setAttribute("aria-selected","false");b.dataset.code=o.dataset.lang;b.dataset.nm=o.dataset.name;b.dataset.flag=o.querySelector("svg").outerHTML;b.innerHTML=b.dataset.flag;t.textContent=o.dataset.name;b.appendChild(t);li.appendChild(b);list.appendChild(li);items.push(b)});
+if(!items.length)return;
+function show(code){var o=items.filter(function(x){return x.dataset.code===code})[0]||items[0];items.forEach(function(x){x.setAttribute("aria-selected",x===o?"true":"false")});flagEl.innerHTML=o.dataset.flag;lbl.textContent=o.dataset.nm}
+function open(o){list.hidden=!o;btn.setAttribute("aria-expanded",o?"true":"false");if(o){var sel=items.filter(function(x){return x.getAttribute("aria-selected")==="true"})[0];if(sel){list.scrollTop=Math.max(0,sel.parentNode.offsetTop-list.clientHeight/2+20)}try{list.scrollIntoView({block:"nearest"})}catch(e){}}}
+var v=null;try{v=localStorage.getItem(KEY)}catch(e){}show(v);
+btn.addEventListener("click",function(){open(list.hidden)});
+list.addEventListener("click",function(e){var b=e.target.closest("[data-code]");if(!b)return;show(b.dataset.code);if(window.gcSetLanguage)window.gcSetLanguage(b.dataset.code);open(false);btn.focus()});
+box.addEventListener("keydown",function(e){if(e.key==="Escape"&&!list.hidden){e.stopPropagation();open(false);btn.focus();return}
+if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;var all=[btn].concat(list.hidden?[]:items),k=all.indexOf(document.activeElement);if(k<0)return;e.preventDefault();if(btn===document.activeElement&&list.hidden){open(true);k=0;all=[btn].concat(items)}var n=Math.max(0,Math.min(all.length-1,k+(e.key==="ArrowDown"?1:-1)));all[n].focus()});
+document.addEventListener("gc:language",function(e){if(e.detail&&e.detail.lang)show(e.detail.lang)});
+if(panel&&window.MutationObserver)new MutationObserver(function(){if(panel.hidden)open(false)}).observe(panel,{attributes:true,attributeFilter:["hidden"]})})();
 </script>
 <script id="gc-translate-js">
 /* Footer language picker -> translates the whole page (Google website translator, loaded only for non-English visitors) */
@@ -2700,22 +2899,25 @@ else if(!saved||MAP[saved]==="en"){clearCookie()}
 STEPS={ts:["100%","110%","125%","150%","175%"],ls:["Default","Relaxed","Wide","Extra"],sp:["Default","Slight","Wide","Extra"]},TSV=[1,1.1,1.25,1.5,1.75],
 root=document.documentElement,btn=document.getElementById("a11yBtn"),panel=document.getElementById("a11yPanel"),ruler=document.getElementById("a11yRuler"),readBtn=document.getElementById("a11yRead"),st={},speaking=false,synth=window.speechSynthesis;
 try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
+delete st.hide;
 function num(k){var n=parseInt(st[k],10),m=STEPS[k].length-1;return isNaN(n)?0:Math.max(0,Math.min(m,n))}
 function apply(){
 TOG.forEach(function(k){root.classList.toggle("a11y-"+k,!!st[k])});
 root.classList.toggle("a11y-ruler",!!(st.ruler||st.adhd));
-root.classList.toggle("a11y-hide",!!st.hide);
+root.setAttribute("data-a11y-pos",st.pos==="right"?"right":"left");
 var size=st.size==="s"||st.size==="l"?st.size:"m";root.setAttribute("data-a11y-size",size);
 root.classList.toggle("a11y-ts",num("ts")>0);root.style.setProperty("--a11y-ts",TSV[num("ts")]);
 ["ls","sp"].forEach(function(k){if(num(k)>0)root.setAttribute("data-a11y-"+k,String(num(k)));else root.removeAttribute("data-a11y-"+k)});
 panel.querySelectorAll("[data-a11y]").forEach(function(b){b.setAttribute("aria-pressed",st[b.dataset.a11y]?"true":"false")});
 panel.querySelectorAll("[data-size]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.size===size?"true":"false")});
-panel.querySelectorAll("[data-vis]").forEach(function(b){b.setAttribute("aria-pressed",((b.dataset.vis==="hide")===!!st.hide)?"true":"false")});
+panel.querySelectorAll("[data-pos]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.pos===(st.pos==="right"?"right":"left")?"true":"false")});
 panel.querySelectorAll("[data-out]").forEach(function(o){o.textContent=STEPS[o.dataset.out][num(o.dataset.out)]});
 panel.querySelectorAll("[data-step]").forEach(function(b){var k=b.dataset.step,d=+b.dataset.dir;b.disabled=d<0?num(k)<=0:num(k)>=STEPS[k].length-1});
 if(st.seizure||st.anim){document.querySelectorAll("video").forEach(function(v){try{v.pause()}catch(e){}})}
 try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-function toggle(open){var o=open===undefined?panel.hidden:open;panel.hidden=!o;btn.setAttribute("aria-expanded",o?"true":"false")}
+var scrim=document.getElementById("a11yScrim"),warn=document.getElementById("a11yWarn"),rmBtn=document.getElementById("a11yRemove");
+function toggle(open,key){var o=open===undefined?panel.hidden:open;panel.hidden=!o;if(scrim)scrim.hidden=!o;btn.setAttribute("aria-expanded",o?"true":"false");if(warn){warn.hidden=true;rmBtn.setAttribute("aria-expanded","false")}
+if(o){var c=document.getElementById("a11yClose"),m=window.matchMedia&&matchMedia("(max-width:700px)").matches;if(c&&(key||m)){try{c.focus({preventScroll:true})}catch(e){}}}else if(key&&panel.contains(document.activeElement)){btn.focus()}}
 function stopSpeak(){try{synth&&synth.cancel()}catch(e){}speaking=false;if(readBtn)readBtn.setAttribute("aria-pressed","false")}
 function speak(){
 if(speaking){stopSpeak();return}
@@ -2731,11 +2933,21 @@ btn.addEventListener("click",function(e){e.stopPropagation();toggle()});
 panel.addEventListener("click",function(e){e.stopPropagation();
 var b=e.target.closest("[data-a11y]");if(b){st[b.dataset.a11y]=!st[b.dataset.a11y];apply();return}
 b=e.target.closest("[data-size]");if(b){st.size=b.dataset.size;apply();return}
-b=e.target.closest("[data-vis]");if(b){st.hide=b.dataset.vis==="hide";apply();return}
+b=e.target.closest("[data-pos]");if(b){st.pos=b.dataset.pos;apply();return}
 b=e.target.closest("[data-step]");if(b&&!b.disabled){var k=b.dataset.step;st[k]=Math.max(0,Math.min(STEPS[k].length-1,num(k)+(+b.dataset.dir)));apply();return}
 if(e.target.closest("#a11yRead")){speak();return}
 if(e.target.closest("#a11yClose")){toggle(false);btn.focus()}});
-document.getElementById("a11yReset").addEventListener("click",function(){st={};stopSpeak();apply()});
+document.getElementById("a11yReset").addEventListener("click",function(){st={};stopSpeak();apply();if(warn){warn.hidden=true;rmBtn.setAttribute("aria-expanded","false")}});
+/* hide widget: asks first, lasts until the page is refreshed (not saved) */
+rmBtn.addEventListener("click",function(){var show=warn.hidden;warn.hidden=!show;rmBtn.setAttribute("aria-expanded",show?"true":"false");if(show){var wt=document.getElementById("a11yWarnTxt"),touch=window.matchMedia&&matchMedia("(max-width:700px),(hover:none)").matches;wt.textContent="This removes the accessibility button and menu from the page. Settings you have turned on stay applied. "+(touch?"Refresh the page to bring it back.":"Use "+combo+" or refresh the page to bring it back.");var n=document.getElementById("a11yWarnNo");try{n.focus({preventScroll:false})}catch(e){}warn.scrollIntoView&&warn.scrollIntoView({block:"nearest"})}});
+document.getElementById("a11yWarnNo").addEventListener("click",function(){warn.hidden=true;rmBtn.setAttribute("aria-expanded","false");rmBtn.focus()});
+document.getElementById("a11yWarnYes").addEventListener("click",function(){stopSpeak();toggle(false);root.classList.add("a11y-removed")});
+/* keyboard shortcut: Cmd + Shift + A (Mac) or Ctrl + Shift + A (Windows / Linux) opens and closes the menu. Change SC_KEY / SC_SHIFT to use another combo. */
+var SC_KEY="a",SC_SHIFT=true,mac=/Mac|iPhone|iPad|iPod/.test(navigator.platform||navigator.userAgent),kbd=document.getElementById("a11yKbd");
+var combo=(mac?["\u2318"].concat(SC_SHIFT?["\u21E7"]:[]):["Ctrl"].concat(SC_SHIFT?["Shift"]:[])).concat([SC_KEY.toUpperCase()]).join(" + ");
+if(kbd)kbd.textContent=combo;
+btn.setAttribute("aria-keyshortcuts",(mac?"Meta+":"Control+")+(SC_SHIFT?"Shift+":"")+SC_KEY.toUpperCase());
+document.addEventListener("keydown",function(e){if(!(e.metaKey||e.ctrlKey)||e.altKey||e.shiftKey!==SC_SHIFT)return;if((e.key||"").toLowerCase()!==SC_KEY&&e.code!=="Key"+SC_KEY.toUpperCase())return;var t=e.target,tg=t&&t.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(t&&t.isContentEditable))return;e.preventDefault();if(root.classList.contains("a11y-removed")){root.classList.remove("a11y-removed");toggle(true,true);return}toggle(undefined,true)});
 document.addEventListener("click",function(){toggle(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden){toggle(false);btn.focus()}});
 window.addEventListener("pagehide",stopSpeak);
@@ -2795,6 +3007,24 @@ html[data-theme="dark"] #gcChat::after{background:#1a1d26}
 #gcChat .gcc-dots i:nth-child(2){animation-delay:.15s}#gcChat .gcc-dots i:nth-child(3){animation-delay:.3s}
 @keyframes gccDot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 /* speech-bubble tails: Nova on the left (tail points left), visitor on the right (tail points right) */
+#gcChat .gcc-in input:disabled{opacity:.6;cursor:not-allowed}
+#gcChat .gcc-send:disabled{opacity:.4;cursor:not-allowed}
+#gcChat .gcc-end{align-self:stretch;display:flex;align-items:center;gap:10px;font-size:.74rem;color:var(--muted);text-align:center;margin-top:4px}
+#gcChat .gcc-end::before,#gcChat .gcc-end::after{content:"";flex:1;height:1px;background:var(--line)}
+#gcChat .gcc-fb{align-self:stretch;display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font-size:.88rem;line-height:1.4}
+#gcChat .gcc-fb b{display:block;font-weight:700;font-size:.92rem}
+#gcChat .gcc-fb small{display:block;font-size:.76rem;color:var(--muted)}
+#gcChat .gcc-st{display:flex;gap:2px;margin-left:-6px}
+#gcChat .gcc-st button{width:42px;height:42px;border:0;border-radius:10px;background:transparent;color:#f5b301;font-size:1.75rem;line-height:1;cursor:pointer;padding:0}
+#gcChat .gcc-st button:hover{background:rgba(245,179,1,.18)}
+#gcChat .gcc-fb textarea{width:100%;min-height:68px;resize:vertical;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:inherit;font-size:.88rem}
+#gcChat .gcc-ck{display:flex;gap:9px;align-items:flex-start;font-size:.78rem;line-height:1.35;color:var(--muted);cursor:pointer}
+#gcChat .gcc-ck input{flex:none;width:18px;height:18px;margin-top:1px;accent-color:var(--ink)}
+#gcChat .gcc-fbb{display:flex;flex-wrap:wrap;gap:7px}
+#gcChat .gcc-fb .gcc-a:disabled{opacity:.4;cursor:not-allowed}
+#gcChat .gcc-fb .gcc-a:disabled:hover{background:var(--white);color:var(--ink)}
+#gcChat .gcc-fb .gcc-a.pri:disabled:hover{background:var(--ink);color:var(--white)}
+@media (max-width:700px){#gcChat .gcc-fb textarea{font-size:16px}}
 #gcChat .gcc-m,#gcChat .gcc-dots{position:relative}
 #gcChat .gcc-m.bot,#gcChat .gcc-dots{align-self:flex-start;border-bottom-left-radius:0}
 #gcChat .gcc-m.bot::before,#gcChat .gcc-dots::before{content:"";position:absolute;left:-8px;bottom:-1px;width:8px;height:10px;background:var(--line);clip-path:path("M8 0 C8 5 5 8.6 1 9.4 C.3 9.55 .3 10 1 10 L8 10 Z")}
@@ -2812,7 +3042,7 @@ html[data-theme="dark"] #gcChat::after{background:#1a1d26}
 #gcChat::after{right:16px}
 #gcChat.open~#gcChatBtn{display:none}
 #gcChat.open{transform-origin:calc(100% - 24px) calc(100% + 12px)}
-html.gc-chat-open #a11yBtn,html.gc-chat-open #a11yPanel{display:none!important}
+html.gc-chat-open #a11yBtn,html.gc-chat-open #a11yPanel,html.gc-chat-open #a11yScrim{display:none!important}
 #gcChat .gcc-hd{padding:12px 10px 12px 16px}
 #gcChat .gcc-x{width:44px;height:44px;font-size:1.8rem}
 #gcChat .gcc-clr{min-height:32px}
@@ -2823,6 +3053,17 @@ html.gc-chat-open #a11yBtn,html.gc-chat-open #a11yPanel{display:none!important}
 #gcChat .gcc-in{padding:10px 12px 6px}
 #gcChat .gcc-in input{padding:13px 16px}
 #gcChat .gcc-note{padding:2px 6px 10px}
+#gcChat.gcc-xl .gcc-note{white-space:normal;text-wrap:balance;line-height:1.3}
+#gcChat.gc-kb::after{display:none}
+#gcChat.gc-kb .gcc-hd{padding:6px 8px 6px 14px}
+#gcChat.gc-kb .gcc-hd span{display:none}
+#gcChat.gc-kb .gcc-x{width:36px;height:36px;font-size:1.5rem}
+#gcChat.gc-kb .gcc-clr{min-height:28px;padding:5px 10px}
+#gcChat.gc-kb .gcc-log{padding:10px 12px 6px;gap:8px}
+#gcChat.gc-kb .gcc-note{display:none}
+#gcChat.gc-kb .gcc-in{padding:8px 10px;border-radius:0 0 17px 17px}
+#gcChat.gc-kb .gcc-in input{padding:10px 14px}
+#gcChat.gc-kb .gcc-send{width:40px;height:40px}
 }
 @media (prefers-reduced-motion:reduce){#gcChat .gcc-dots i{animation:none;opacity:.6}#gcChat.open{animation:none}}
 </style>
@@ -2832,7 +3073,7 @@ if(window.__gcChat||!document.body)return;window.__gcChat=1;
 /* OPTIONAL real AI: set window.GC_CHAT_ENDPOINT to a URL on YOUR server that holds the API key and calls a language model.
    The page POSTs {"messages":[{"role":"user","content":"..."}]} and expects {"reply":"text","handoff":false}.
    Leave it empty and the assistant answers from the built-in site knowledge below, with no data leaving the visitor's browser. */
-var ENDPOINT=window.GC_CHAT_ENDPOINT||"",EMAIL="support@gearcertified.com",hist=[];
+var ENDPOINT=window.GC_CHAT_ENDPOINT||"",EMAIL="support@gearcertified.com",hist=[],LOGT=[],fbShown=0,locked=0,LB="",RATES_T=0;
 function $(s){return document.querySelector(s)}
 function live(){var l=document.getElementById("launch");return!!(l&&l.classList.contains("is-live"))}
 function amz(){var h=$(".launch-cta[href^=http]");return h?h.href:""}
@@ -2871,15 +3112,15 @@ function gqReply(q,force){var kd=gqKind(q,force);
 if(kd==="both")return vary("gqB",["The grip is microtextured synthetic rubber with an inner mesh fabric. The rubber sticks to just about any surface, even slippery bars, and the mesh makes it durable, so it holds up as well as it holds on.","So you get both: the microtextured synthetic rubber sticks to nearly any surface, slick bars included, and the inner mesh fabric keeps it durable for the long run."]);
 if(kd==="texture")return vary("gqT",["The rubber is microtextured, with a fine texture across the pad instead of a smooth finish, which helps it stick to nearly any surface, even slippery bars.","Microtextured means the rubber has a very fine surface texture. It\u2019s synthetic rubber that sticks to just about any surface, slick bars included.","The synthetic rubber is microtextured, so the pad isn\u2019t smooth. That fine texture helps it hold onto almost any surface, even slippery bars."]);
 if(kd==="grip")return vary("gqG",["Yes, they\u2019re made to hold on. The grip is microtextured synthetic rubber that sticks to just about any surface, even slippery bars.","Very grippy. The microtextured synthetic rubber clings to nearly any surface, including slick bars, so your hands stay put.","They hold on really well. The pad is microtextured synthetic rubber, which sticks to almost any surface, slippery bars included."]);
-if(kd==="quality")return vary("gqQ",["They\u2019re built to last. The grip is microtextured synthetic rubber over an inner mesh fabric, which makes it durable, and the ring is seamless stainless steel with double box X-stitching.","Solid build: microtextured synthetic rubber with an inner mesh fabric for durability, 7mm neoprene wrist cuffs and a seamless steel ring.","Quality is the focus. The inner mesh fabric under the synthetic rubber keeps the grip durable, and the ring is stitched on with double box X-stitching."]);
+if(kd==="quality")return vary("gqQ",["They\u2019re built to last. The grip is microtextured synthetic rubber over an inner mesh fabric, which makes it durable.","Solid build: microtextured synthetic rubber with an inner mesh fabric for durability and 7mm neoprene wrist cuffs.","Quality is the focus. The inner mesh fabric under the synthetic rubber keeps the grip durable."]);
 if(kd==="comfort")return vary("gqC",["The wrist cuffs are 7mm neoprene, with the metal hardware sunk deep inside the padding so it never touches your wrist.","Comfort is built in: 7mm neoprene around the wrist, and the raised bump on top cushions your fingers."]);
-if(kd==="ex")return exReply(q,false);
+if(kd==="ex")return exReply(q,false,true);
 if(kd==="fit")return"\uD83D\uDCCF They fit wrists from 5.9 to 8.1 in (15.0 to 20.6 cm), so most lifters are covered. Not sure about your size? I can walk you through measuring.";
 if(kd==="for")return vary("gqF",["Good for what, exactly? Tell me what you\u2019re planning to use them for and I\u2019ll tell you how they\u2019d do.","Happy to say! What do you have in mind: heavy pulling, cable work, or something else?"]);
 return vary("gqA",["Glad you asked! Do you mean how grippy they are, or the overall quality and durability?","Happy to tell you. Are you curious about the grip itself, like how well it sticks, or how well they\u2019re built?","Good question! Which part: how well it holds onto the bar, or how well it\u2019s made and how long it lasts?","I can speak to that. Do you mean the grip on the bar, or the quality of the materials?"])}
 function gqChips(){return[{l:"How grippy are they?",k:1,f:function(){send("How grippy are they?")}},{l:"How durable are they?",k:1,f:function(){send("How durable are they?")}}]}
 function gqPending(){return !!(MEM.topic&&MEM.topic.id==="gq"&&MEM.lastBot&&/\?\s*$/.test(MEM.lastBot))}
-function exReply(q,full){
+function exReply(q,full,noSw){
 var pullRe=[[/pull[- ]?ups?/,"pull-ups"],[/chin[- ]?ups?/,"chin-ups"],[/deadlifts?|rdl|romanian/,"deadlifts"],[/lat pull ?downs?|pull ?downs?/,"lat pulldowns"],[/shrugs?/,"shrugs"],[/hangs?/,"hangs"],[/farmer|carr(y|ies)/,"farmer\u2019s carries"],[/rows?|rowing/,"rows"]],
 cabRe=[[/cable rows?/,"cable rows"],[/face pulls?/,"face pulls"],[/push ?downs?|tricep/,"tricep pushdowns"],[/kickbacks?/,"glute kickbacks"],[/leg (curls?|extensions?)/,"leg curls"],[/fl(y|ys|ies)( |$)/,"cable flys"],[/lateral/,"lateral raises"],[/bicep|curls?/,"bicep curls"]],
 c=null,p=null,i;
@@ -2897,9 +3138,9 @@ var wantPull=/ (pull|pulls|pulling|row|rows|rowing|deadlift|deadlifts|rdl|romani
 wantCable=/ (cable|cables|ring|triangle|pushdown|pushdowns|tricep|triceps|fly|flys|flies|kickback|kickbacks|face pull|face pulls|lateral|laterals|curl|curls)( |$)/.test(q),
 offer=pick(EXOFF);
 if(wantPull&&!wantCable)return full?"Here\u2019s the full list for pulling on bars and machines: "+PULL+", plus hangs and farmer\u2019s carries."+pm:"Plenty! For pulling on a bar or machine, think deadlifts, rows and pull-ups."+pm+offer;
-if(wantCable&&!wantPull)return full?"Here\u2019s the full list for cables: "+CAB+", plus ankle work like leg curls."+cm:"They work great on the cable stack too, with things like tricep pushdowns, pec flys and bicep curls."+cm+offer;
-var sw=how?"\n\nJust switch between Maximum Grip for pulling and the triangle D-ring for cables. \uD83D\uDCAA":"";
-if(full)return"Here\u2019s the full rundown, since they cover two styles of training. For pulling on bars and machines: "+PULL+", plus hangs and farmer\u2019s carries. For cables: "+CAB+", plus ankle work like leg curls."+sw;
+if(wantCable&&!wantPull)return full?"Here\u2019s the full list for cables: "+CAB+"."+cm:"They work great on the cable stack too, with things like tricep pushdowns, pec flys and bicep curls."+cm+offer;
+var sw=(how&&!noSw)?"\n\nJust switch between Maximum Grip for pulling and the triangle D-ring for cables. \uD83D\uDCAA":"";
+if(full)return"Here\u2019s the full rundown, since they cover two styles of training. For pulling on bars and machines: "+PULL+", plus hangs and farmer\u2019s carries. For cables: "+CAB+"."+sw;
 return"They\u2019re built for two styles of training: pulling on bars and machines (think deadlifts, rows and pull-ups) and cable work (think tricep pushdowns and pec flys)."+sw+offer}
 
 /* knowledge: k = keywords (prefix match; a trailing | means whole word), w = weight, a = answer, b = buttons */
@@ -2918,14 +3159,14 @@ var KB=[
  a:function(){return"Use the unsubscribe link in any email, or email support@gearcertified.com and we’ll stop marketing emails within 10 business days."},b:["email"]},
 /* ---- brand notes: price + function only; prices seen on each brand's site Dec 2026, update when they change ---- */
 {k:["versa","gripps","gripp","versagripps","versa gripp","versa grip"],w:6,
- a:function(){return"Versa Gripps Pro are $79.99 (Dec 2026) vs $32.95 for Vanta Grips. Versa Gripps have no cable attachment, while Vanta’s steel ring clips onto cables too."},b:[]},
+ a:function(){return"Versa Gripps Pro are $79.99 (Dec 2026) vs $32.95 for Kuro Grips. Versa Gripps have no cable attachment, while Kuro’s steel ring clips onto cables too."},b:[]},
 {k:["battalion","battalionusa","death grip","deathgrip","cuff strap","cuff straps"],w:6,
- a:function(){return"Battalion’s Death Grip Cuff Straps are $57.99 (Dec 2026) vs $32.95 for Vanta Grips."},b:[]},
+ a:function(){return"Battalion’s Death Grip Cuff Straps are $57.99 (Dec 2026) vs $32.95 for Kuro Grips."},b:[]},
 {k:["titangoat","titan goat","titan-goat"],w:6,
- a:function(){return"TitanGoat Hybrid Grips are €49.90 before shipping and taxes (Dec 2026). Vanta Grips are $32.95 USD."},b:[]},
-/* ---- comparisons: factual about Vanta only; no claims about other brands ---- */
-{k:["other brand","other brands","competitor","competition","compared to","compare to","compare with","comparison","vs|","vs.","versus","better than","difference between","how are you different","what makes you different","why choose","why buy","why vanta","alternative","alternatives","similar to"],w:2.8,
- a:function(){return"Vanta Grips are $32.95 and work as both lifting straps and cable cuffs. Which product are you comparing against?"},b:[]},
+ a:function(){return"TitanGoat Hybrid Grips are €49.90 before shipping and taxes (Dec 2026). Kuro Grips are $32.95 USD."},b:[]},
+/* ---- comparisons: factual about Kuro only; no claims about other brands ---- */
+{k:["other brand","other brands","competitor","competition","compared to","compare to","compare with","comparison","vs|","vs.","versus","better than","difference between","how are you different","what makes you different","why choose","why buy","why kuro","alternative","alternatives","similar to"],w:2.8,
+ a:function(){return"Kuro Grips are $32.95 and work as both lifting straps and cable cuffs. Which product are you comparing against?"},b:[]},
 {k:["ankle cuff","ankle cuffs","ankle strap","ankle straps","ankle","kickback","kickbacks","glute kickback","leg extension","leg curl","hip abduction","hip adduction","leg exercise","leg exercises"],w:6,
  a:function(){return"Yes. The steel ring clips onto a cable machine, so they work for ankle exercises like kickbacks and leg curls."},b:[]},
 {id:"ex",k:["exercise","exercises","can i do","can i use","can you do","what can i do","what can i use","which lifts","which exercises","what lifts","what movements","workout","workouts","row","rows","rowing","deadlift","deadlifts","pull up","pull ups","pull-up","pullup","pullups","chin up","chin ups","lat pulldown","pulldown","pulldowns","shrug","shrugs","curl","curls","face pull","face pulls","pushdown","pushdowns","tricep","triceps","bicep","biceps","cable fly","cable flys","cable row","cable rows","rdl","romanian","hang","hangs","farmer","carry","carries"],w:5,
@@ -2933,9 +3174,9 @@ var KB=[
 {k:["cable cuff","cable cuffs","cable wrist","wrist cuff","wrist cuffs","cable attachment","cable handle","cable handles","cuffs vs","vs cuff","vs cuffs","versus cuff","than cuffs","than cuff"],w:5,
  a:function(){return"They replace cable cuffs. The steel ring clips onto the cable, and the same pair works as lifting straps on bars."},b:[]},
 {k:["lifting strap","lifting straps","regular straps","normal straps","traditional strap","traditional straps","versus strap","vs strap","vs straps","strap or","straps or","straps vs","straps versus","straps instead","better than straps","than straps","than strap"],w:5,
- a:function(){return"Regular straps need wrapping between sets and don’t work on cables. Vanta Grips have a palm flap for a quick one-motion wrap, built-in wrist support and a steel ring for cables."},b:[]},
+ a:function(){return"Regular straps need wrapping between sets and don’t work on cables. Kuro Grips have a palm flap for a quick one-motion wrap, built-in wrist support and a steel ring for cables."},b:[]},
 {k:["chalk","bare hand","barehand","hook","hooks","gloves","glove","wrist wrap","wrist wraps","figure 8","figure-8","figure eight","than chalk","than hooks"],w:4,
- a:function(){return"Those give no wrist support or cable attachment. Vanta Grips add both, plus a rubber grip."},b:[]},
+ a:function(){return"Those give no wrist support or cable attachment. Kuro Grips add both, plus a rubber grip."},b:[]},
 {id:"gq",k:["textur","microtextur","is the grip good","is the grips good","are the grips good","are the grip good","is the grip any good","are the grips any good","is the grip decent","are the grips decent","is it good","are they good","is this good","are these good","are they any good","is it any good","how good is the grip","how good are the grips","how good are they","how good is it","quality","durable","durability","grippy","grippyness","grippiness","gripiness","slip","slippery","slick","sticky","sticks","stick to","tacky","traction","good grip","great grip","strong grip","firm grip","how well do they hold","how well does it hold","how's the grip","how is the grip","how are the grips","how grippy","grip quality","build quality","well made","well-made","sturdy","tough","hold onto","hold on to","holds onto"],w:8,
  a:function(){return gqReply(QN)},b:function(){return gqKind(QN)==="ask"?gqChips():[]}},
 {id:"bump",k:["bump","hump","raised","nub","finger padding","finger pad","finger pads","finger cushion","top of the grip","top of the flap","top of the palm","top padding","knuckle","knuckles"],w:6,
@@ -2967,13 +3208,13 @@ var KB=[
  a:function(){return"They’re quick to put on: match the L and R markings to each hand, thread the nylon strap through the oval ring, slide your hand through the loop with your palm on the pad and pull it snug. Then for pulling, wrap the rubber pad around the bar and twist inward. For cables, attach the cable handle to the triangle D-ring and pull with control."},b:[]},
 /* ---- general Amazon knowledge (what is Prime, orders, returns, payment, reviews) ---- */
 {k:["signup for prime","sign up for prime","join prime","get prime","become a prime","how do i get prime","free trial","trial|","how much is prime","how much does prime","how much for prime","prime cost","prime price","prime fee","prime subscription","cancel prime","prime trial"],w:1.9,
- a:function(){return"You can join or cancel from your Amazon account. You don’t need Prime to buy Vanta Grips; it just gives free shipping on eligible U.S. orders."},b:[]},
+ a:function(){return"You can join or cancel from your Amazon account. You don’t need Prime to buy Kuro Grips; it just gives free shipping on eligible U.S. orders."},b:[]},
 {k:["what is prime","what's prime","whats prime","what does prime","what do prime","what is a prime","amazon prime","prime member","prime membership","prime benefits","prime perks","prime video","prime eligible","prime shipping","prime"],w:1.9,
  a:function(){return"Amazon Prime is Amazon’s paid membership, with free fast shipping on eligible items and perks like Prime Video. Details vary by country. U.S. Prime members get free shipping on our grips."},b:[]},
 {k:["prime day","black friday","cyber monday","amazon sale","amazon deals","lightning deal"],w:1.9,
  a:function(){return"Prime Day is Amazon’s big sales event for Prime members. Amazon announces the dates."},b:[]},
 {k:["what is amazon","what's amazon","who is amazon","what does amazon","amazon account","amazon app","do i need an amazon","need an amazon","need amazon","need an account","create an account","sign in","log in|","login","is amazon safe","is amazon legit","is amazon trusted"],w:1.9,
- a:function(){return"Amazon is the marketplace where Vanta Grips are sold. You need an Amazon account to order, and payment, shipping and returns all happen there."},b:[]},
+ a:function(){return"Amazon is the marketplace where Kuro Grips are sold. You need an Amazon account to order, and payment, shipping and returns all happen there."},b:[]},
 {k:["your orders","where is my order","where's my order","where is my package","track my","how do i track","how do i return","how to return","how can i return","start a return","return policy","a-to-z","a to z","amazon return","amazon refund","amazon returns"],w:2,
  a:function(){return"Amazon handles tracking and returns. Sign in and open Your Orders. If the grips themselves have a problem, contact our team."},b:["contact"]},
 {k:["leave a review","write a review","how do i review","how to review","review my order","review the product","post a review"],w:2,
@@ -2981,10 +3222,10 @@ var KB=[
 {k:["payment method","pay with","how do i pay","how can i pay","credit card","debit card","paypal","apple pay","google pay","klarna","afterpay","installment","gift card"],w:1.9,
  a:function(){return"Payment happens at checkout on Amazon. We never see your payment details."},b:[]},
 {k:["launch","release","when do","when will","when can","available","availability","where can i buy","where to buy","how do i buy","how can i buy","buy","purchase","amazon","on sale","in stock","restock","countdown","jan"],w:1,
- a:function(){return live()?"🎉 Vanta Grips are live on Amazon.com at $32.95 USD.":"🚀 They launch on Amazon.com on January 15, 2027 at $32.95 USD. Join the waitlist and we’ll email you when they go live."},
+ a:function(){return live()?"🎉 Kuro Grips are live on Amazon.com at $32.95 USD.":"🚀 They launch on Amazon.com on January 15, 2027 at $32.95 USD. Join the waitlist and we’ll email you when they go live."},
  b:function(){return live()?[buy()]:["signup"]}},
 {k:["price","cost","how much","usd","cheap","expensive","afford","pricing"],w:1.5,
- a:function(){return"Vanta Grips are $32.95 USD, with free shipping for U.S. Amazon Prime members. 🚚"},b:[]},
+ a:function(){return"Kuro Grips are $32.95 USD, with free shipping for U.S. Amazon Prime members. 🚚 Want it in your own currency? Just ask."},b:[]},
 {k:["ship","deliver","prime","free shipping","international","canada","outside the us","overseas","countries","country","abroad","uk|","europe","australia","how long"],w:2.5,
  a:function(){return"Shipping is through Amazon: free for U.S. Prime members, with international options. Costs and times show at checkout."},b:[]},
 {k:["size","sizing","fit|","fits|","fitting","wrist","measure","small wrist","big wrist","too small","too big","tight","circumference","inch","cm|","how big","how small"],w:1.5,
@@ -2998,7 +3239,7 @@ var KB=[
 {k:["what is synthetic","what's synthetic","whats synthetic","what is a synthetic","what are synthetic","synthetic rubber","is the rubber synthetic","is it synthetic","what is rubber","what's rubber","whats rubber","what is the rubber","what's the rubber","whats the rubber","what rubber","what kind of rubber","what type of rubber","which rubber"],w:8,
  a:function(){return"Synthetic rubber is engineered rubber made from petrochemical polymers. It’s consistent from pair to pair and tuned for grip, flexibility and resistance to wear and sweat. For the exact compound, our team can confirm through the contact page."},b:["contact"]},
 {k:["what is neoprene","what's neoprene","whats neoprene","what exactly is neoprene","what neoprene is","what is the neoprene","what's the neoprene","define neoprene","neoprene mean","neoprene made of","neoprene made from"],w:8,
- a:function(){return"Neoprene is a flexible, durable, sweat-resistant synthetic rubber foam (polychloroprene), used in wetsuits and cable cuffs. On Vanta Grips it’s a 7mm layer around your wrist."},b:[]},
+ a:function(){return"Neoprene is a flexible, durable, sweat-resistant synthetic rubber foam (polychloroprene), used in wetsuits and cable cuffs. On Kuro Grips it’s a 7mm layer around your wrist."},b:[]},
 {k:["what is stainless","what's stainless","whats stainless","what is a stainless","stainless steel mean","what is steel","what's steel","whats steel","what is seamless","what's seamless","whats seamless","what is a seamless","seamless mean","what does seamless"],w:8,
  a:function(){return"Stainless steel is steel alloyed with chromium, so it resists rust and corrosion. Our ring is seamless: one continuous loop with no weld line to fail."},b:[]},
 {k:["what is box","what's box","whats box","what is double box","what is the stitching","what's the stitching","what is stitching","x stitch","x-stitch","box stitch","box x","double box","what is heavy","what's heavy","whats heavy","what is the fabric","what's the fabric","whats the fabric","what fabric","what kind of fabric","what type of fabric","which fabric","what is the material holding","what is the strap"],w:8,
@@ -3011,12 +3252,12 @@ var KB=[
  a:function(){return"Elite-grade microtextured synthetic rubber palm grips with an inner mesh fabric, 7mm neoprene wrist cuffs, a seamless stainless steel ring, heavy-duty fabric with double box X-stitching, and a reusable frosted ziplock pouch."},b:[]},
 {k:["durab","last|","tear","steel","ring","stitch","quality","material","made of","made from","heavy duty","heavy-duty","strong","wear"],w:1.5,
  a:function(){return"The grip is microtextured synthetic rubber over an inner mesh fabric, which keeps it durable. The ring is seamless stainless steel, sewn on with double box X-stitching, and the wrist padding is 7mm neoprene."},b:[]},
-{k:["what is","what are","vanta","grips","product","tell me about","2-in-1","feature","how does it work","how do they work","how do i use","how to use","use them","wrist support","pull","deadlift","lat pulldown","cable","row|","gym"],w:1,
- a:function(){return"Vanta Grips are 2-in-1 rubber lifting grips with built-in wrist support, made for pulling and cable exercises."},b:[]},
+{k:["what is","what are","kuro","grips","product","tell me about","2-in-1","feature","how does it work","how do they work","how do i use","how to use","use them","wrist support","pull","deadlift","lat pulldown","cable","row|","gym"],w:1,
+ a:function(){return"Kuro Grips are 2-in-1 rubber lifting grips with built-in wrist support, made for pulling and cable exercises."},b:[]},
 {k:["discount","coupon","promo","promo code","discount code","deal","deals","cheaper","offer","offers","% off","percent off","save money","savings","bargain"],w:2.2,
  a:function(){return"We don’t have any discounts or promo codes right now, sorry! But if you join our newsletter, you’ll hear about any future deals, restocks and launch updates. 😊"},b:["news"]},
 {k:["waitlist","wait list","sign up","signup","notify","notified","remind","newsletter","subscribe","email list","join"],w:1.5,
- a:function(){return live()?"🎉 They’re live on Amazon. You can still join the newsletter for deals and restock updates.":"🔔 Join the waitlist and we’ll email you when Vanta Grips go live on Amazon."},b:["signup"]},
+ a:function(){return live()?"🎉 They’re live on Amazon. You can still join the newsletter for deals and restock updates.":"🔔 Join the waitlist and we’ll email you when Kuro Grips go live on Amazon."},b:["signup"]},
 {k:["privacy","personal information","cookie","tracking","gdpr","secure","consent"],w:1.5,
  a:function(){return"We don\u2019t collect payment details (purchases happen on Amazon), we don\u2019t sell your information, and we don\u2019t use advertising or tracking cookies. The full policy has the details."},b:["privacy"]},
 {k:["terms","conditions","legal","age|","16|","policy","policies"],w:1.5,
@@ -3029,7 +3270,7 @@ var KB=[
 {k:["about","who are you","company","brand","story","founder","who makes","who is gearcertified","where are you","based","located"],w:1,
  a:function(){return"GearCertified is run from Canada and sells lifting grips designed and tested by athletes."},b:["about"]},
 {k:["accessib","screen reader","font size","contrast","text size","motion","animation"],w:1.5,
- a:function(){return"There\u2019s an accessibility button on the left edge of the screen with options like larger text, high contrast, reduced motion, a dyslexia-friendly font and read aloud."},b:[]},
+ a:function(){return"There\u2019s an accessibility button in the bottom corner of the screen (you can move it left or right from its menu, and Ctrl or \u2318 + Shift + A opens it on a computer) with options like larger text, high contrast, reduced motion, a dyslexia-friendly font and read aloud."},b:[]},
 {k:["faq","frequently","common questions"],w:1.5,
  a:function(){return"The FAQ covers the launch, shipping, straps vs cuffs, the upright rubber flaps, comfort and durability."},b:["faq"]},
 {k:["home","scroll up","main page","go to top","back to top"],w:1,a:function(){return"Taking you back to the top."},b:["top"]},
@@ -3068,12 +3309,26 @@ var KB=[
  a:function(){return "I’m not a doctor, so I can’t diagnose pain. Sharp, lasting or worsening pain, numbness or swelling should be checked by a doctor or physiotherapist, and it’s wise to stop any movement that hurts."},b:[]}
 ];
 function norm(t){return" "+String(t).toLowerCase().replace(/[\u2019\u2018]/g,"'").replace(/[^a-z0-9.'\- ]+/g," ").replace(/\s+/g," ").trim()+" "}
-var VOC=null,STM=[],CW="hi hello hey hiya howdy thanks thank thx bye goodbye later night morning afternoon evening good great awesome cool help support contact email phone number legal lawyer attorney lawsuit court sorry please sure okay yes yeah nope nothing anything everything leaving leave done finished joke jokes funny laugh size sizes sizing guide measure measurements shipping ship delivery deliver arrive launch launching release available availability price pricing cost costs much amazon box buy buying purchase order orders refund return returns exchange warranty product products grip grips vanta lifting straps wrist wraps deadlift workout gym pull pulls hand hands palm sweat chalk slip slipping durable durability material materials washing wash clean cleaning color colour colors black gold discount coupon code waitlist signup subscribe newsletter review reviews rating ratings question questions problem problems issue issues broken damaged missing wrong working work works website site chat bot virtual assistant name who what when where which why how about tell show find look need want know there here with without have does that this your you are the and for can could would should will just still also really very little maybe thing things people person team company brand store shop make made".split(" ");
+var VOC=null,STM=[],CW="hi hello hey hiya howdy thanks thank thx bye goodbye later night morning afternoon evening good great awesome cool help support contact email phone number legal lawyer attorney lawsuit court sorry please sure okay yes yeah nope nothing anything everything leaving leave done finished joke jokes funny laugh size sizes sizing guide measure measurements shipping ship delivery deliver arrive launch launching release available availability price pricing cost costs much amazon box buy buying purchase order orders refund return returns exchange warranty product products grip grips kuro lifting straps wrist wraps deadlift workout gym pull pulls hand hands palm sweat chalk slip slipping durable durability material materials washing wash clean cleaning color colour colors black gold discount coupon code waitlist signup subscribe newsletter review reviews rating ratings question questions problem problems issue issues broken damaged missing wrong working work works website site chat bot virtual assistant name who what when where which why how about tell show find look need want know there here with without have does that this your you are the and for can could would should will just still also really very little maybe thing things people person team company brand store shop make made".split(" ");
 function vocab(){if(VOC)return VOC;VOC={};CW.forEach(function(w){VOC[w]=1});try{KB.forEach(function(e){e.k.forEach(function(k){k.replace(/[|]/g,"").split(" ").forEach(function(w){if(w.length>2){VOC[w]=1;STM.push(w)}})})})}catch(x){}return VOC}
 function ed(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=1;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++){var c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
-var SL={mch:"much",thy:"they",ths:"this",teh:"the",bax:"box",wen:"when",u:"you",ur:"your",r:"are",y:"why",wat:"what",wut:"what",wht:"what",hw:"how",pls:"please",plz:"please",ty:"thanks",thnx:"thanks",thx:"thanks",tho:"though",abt:"about",becuz:"because",bc:"because",cuz:"because",dont:"don't",doesnt:"doesn't",cant:"can't",wont:"won't",isnt:"isn't",didnt:"didn't",whats:"what's",hows:"how's",thats:"that's",ive:"i've",ill:"i'll",id:"i'd",idk:"i don't know",aint:"isn't",nah:"no",nahh:"no",gonna:"going to",wanna:"want to",gimme:"give me",lemme:"let me",dunno:"don't know",kinda:"kind of",sorta:"sort of",tryna:"trying to",whatcha:"what are you",watcha:"what are you",ya:"you",yall:"you all",yea:"yes",ye:"yes",yup:"yes",yeah:"yes",k:"okay",kk:"okay",aight:"alright",rn:"right now",tmrw:"tomorrow",bout:"about",tysm:"thanks",thanx:"thanks",thankyou:"thank you",bro:"",bruh:"",fam:"",homie:"",dude:"",mate:"",man:"",tbh:"",ngl:"",fr:"",lowkey:"",highkey:"",lowkey:"",literally:"",basically:"",honestly:"",omg:"",drop:"launch",drops:"launches",dropping:"launching",bucks:"price",dough:"price",cheap:"price",pricey:"price",expensive:"price",affordable:"price",gtg:"bye",ttyl:"bye",l8r:"bye",laters:"bye",peace:"bye",deuces:"bye",bbl:"bye",imma:"i'm going to",wsg:"what's up",wsp:"what's up",wyd:"what are you doing",hbu:"how about you",hru:"how are you",hmu:"contact",ts:"this",tuff:"cool",ig:"i guess",ion:"i don't",idc:"i don't care",ikr:"i know right",ik:"i know",fs:"for sure",ofc:"of course",ong:"",frfr:"",nocap:"",cap:"",deadass:"",bussin:"great",slay:"great",goated:"great",fye:"great",fire:"great",lit:"great",sus:"suspicious",mid:"average",bet:"okay",gn:"bye",g2g:"bye",gng:"",twin:"",gang:"",bestie:"",bsf:"",lil:"little",tf:"what",wtf:"what",wth:"what",fym:"what do you mean",nvm:"nevermind",ppl:"people",tmr:"tomorrow",cuh:"",cuz:"because",fr:"",ahh:"",sybau:"",sm:"so much",smh:"",ykw:"",yk:"you know",ily:"love you",yw:"you're welcome",fyi:"",imo:"",irl:"in real life",lmk:"let me know",asap:"as soon as possible",omw:"on my way"};
+var SL={sell:"sell",sells:"sells",dat:"that",dats:"that's",dis:"this",dem:"they",dey:"they",dere:"there",wit:"with",wid:"with",da:"the",tha:"the",nuttin:"nothing",nun:"nothing",nothin:"nothing",sumn:"something",sumthin:"something",somethin:"something",anythin:"anything",everythin:"everything",wuz:"was",whut:"what",whatchu:"what you",watchu:"what you",whachu:"what you",whatchya:"what are you",finna:"about to",boutta:"about to",bouta:"about to",ima:"i'm going to",gon:"going to","gon'":"going to","ain't":"isn't","y'all":"you all","ya'll":"you all",yal:"you all",naw:"no",nawl:"no",yessir:"yes",yessirr:"yes",fasho:"for sure",fosho:"for sure",fo:"for",wassup:"what's up",wasup:"what's up",wazzup:"what's up",whaddup:"what's up",wsup:"what's up",sup:"what's up",comin:"coming",goin:"going",gettin:"getting",sellin:"selling",shippin:"shipping",lookin:"looking",wantin:"wanting",makin:"making",doin:"doing",sayin:"saying",talkin:"talking",takin:"taking",thinkin:"thinking",buyin:"buying",orderin:"ordering",tryin:"trying",havin:"having",givin:"giving",runnin:"running",wearin:"wearing",askin:"asking",bein:"being",ru:"are you",mines:"mine",thang:"thing",thangs:"things",hella:"",doe:"though",ight:"alright",ite:"alright",aite:"alright",wya:"where are you",mch:"much",thy:"they",ths:"this",teh:"the",bax:"box",wen:"when",u:"you",ur:"your",r:"are",y:"why",wat:"what",wut:"what",wht:"what",hw:"how",pls:"please",plz:"please",ty:"thanks",thnx:"thanks",thx:"thanks",tho:"though",abt:"about",becuz:"because",bc:"because",cuz:"because",dont:"don't",doesnt:"doesn't",cant:"can't",wont:"won't",isnt:"isn't",didnt:"didn't",whats:"what's",hows:"how's",thats:"that's",ive:"i've",ill:"i'll",id:"i'd",idk:"i don't know",aint:"isn't",nah:"no",nahh:"no",gonna:"going to",wanna:"want to",gimme:"give me",lemme:"let me",dunno:"don't know",kinda:"kind of",sorta:"sort of",tryna:"trying to",whatcha:"what are you",watcha:"what are you",ya:"you",yall:"you all",yea:"yes",ye:"yes",yup:"yes",yeah:"yes",k:"okay",kk:"okay",aight:"alright",rn:"right now",tmrw:"tomorrow",bout:"about",tysm:"thanks",thanx:"thanks",thankyou:"thank you",bro:"",bruh:"",fam:"",homie:"",dude:"",mate:"",man:"",tbh:"",ngl:"",fr:"",lowkey:"",highkey:"",lowkey:"",literally:"",basically:"",honestly:"",omg:"",drop:"launch",drops:"launches",dropping:"launching",bucks:"price",dough:"price",cheap:"price",pricey:"price",expensive:"price",affordable:"price",gtg:"bye",ttyl:"bye",l8r:"bye",laters:"bye",peace:"bye",deuces:"bye",bbl:"bye",imma:"i'm going to",wsg:"what's up",wsp:"what's up",wyd:"what are you doing",hbu:"how about you",hru:"how are you",hmu:"contact",ts:"this",tuff:"cool",ig:"i guess",ion:"i don't",idc:"i don't care",ikr:"i know right",ik:"i know",fs:"for sure",ofc:"of course",ong:"",frfr:"",nocap:"",cap:"",deadass:"",bussin:"great",slay:"great",goated:"great",fye:"great",fire:"great",lit:"great",sus:"suspicious",mid:"average",bet:"okay",gn:"bye",g2g:"bye",gng:"",twin:"",gang:"",bestie:"",bsf:"",lil:"little",tf:"what",wtf:"what",wth:"what",fym:"what do you mean",nvm:"nevermind",ppl:"people",tmr:"tomorrow",cuh:"",cuz:"because",fr:"",ahh:"",sybau:"",sm:"so much",smh:"",ykw:"",yk:"you know",ily:"love you",yw:"you're welcome",fyi:"",imo:"",irl:"in real life",lmk:"let me know",asap:"as soon as possible",omw:"on my way"};
 var PH=[[" no cap "," "],[" say less "," okay "],[" for real "," "],[" on god "," "],[" what's the vibe "," what's up "],[" whats the vibe "," what's up "],[" hook me up "," discount "],[" whats the damage "," price "],[" what's the damage "," price "],[" hit the shelves "," launch "],[" come out "," launch "],[" coming out "," launch "],[" comes out "," launch "],[" go live "," launch "],[" going live "," launch "],[" hit me up "," contact "],[" talk to a human "," contact "],[" talk to a person "," contact "],[" real person "," contact "],[" speak to someone "," contact "],[" im out "," bye "],[" i'm out "," bye "],[" catch you later "," bye "],[" catch ya later "," bye "],[" i'm good "," that is all "],[" im good "," that is all "],[" im straight "," that is all "],[" what's good "," what's up "],[" is it legit "," is it real "],[" are they legit "," are they real "]];
-function fixTypos(t){var r=fixT(String(t).replace(/\b(no cap|for real|on god|fr fr)\b/gi," "));PH.forEach(function(p){if(r.indexOf(p[0])>-1)r=r.split(p[0]).join(p[1])});return r}
+/* dialect grammar (AAVE and similar): "is u real", "you a bot", "they is", "it don't work", "ain't got no ..." are rewritten to standard phrasing so the normal matching understands them */
+function aave(r){var ID="(?:a |an )?(?:real|actual|legit|fake|human|person|bot|robot|ai|alive|machine|computer)";
+r=r.replace(new RegExp(" (?:is|was|iz) (?:you|u) (?=(?:a |an |the )?(?:real|actual|legit|fake|human|person|bot|robot|ai|alive|machine|computer|for real|really|sure|there|here)\\b)","g")," are you ");
+r=r.replace(new RegExp("^ ((?:(?:wait|hold on|hold up|yo|so|but|nah|hey|damn|lol|lmao|ok|okay|yeah|really|hmm|aye|ay|wow) )*)(?:you|u) (?="+ID+"\\b)"),function(m,p){return" "+p+"are you "});
+r=r.replace(/ are you (?:a |an )?(?:real|actual) (?:person|human|human being|one|someone) /g," are you human ");
+r=r.replace(/ (?:is|iz) (?:this|dis|it|that) (?:a |an )?(?:bot|robot|ai|real person|real human|human|person|machine|computer) /g," are you a bot ");
+r=r.replace(/ (?:am i|i am|i'm) (?:talking|speaking|chatting) (?:to|with) (?:a |an )?(?:bot|robot|ai|real person|real human|human|person|machine|computer|someone real) /g," are you a bot ");
+r=r.replace(/ (you|they|we) is /g," $1 are ");
+r=r.replace(/ (it|he|she) don't /g," $1 doesn't ");
+r=r.replace(/ (i|you|we|they) been /g," $1 have been ");
+r=r.replace(/ (?:ain't|isn't|aint) (?:got )?no /g," there is no ");
+r=r.replace(/ (?:don't|dont) got /g," don't have ");
+r=r.replace(/ what it do /g," what's up ");
+return r}
+function fixTypos(t){t=String(t).replace(/\b(?:am i|i am|i'm|im)\s+(?:talking|speaking|chatting|texting)\s+(?:to|with)\s+(?:a |an )?(?:bot|robot|ai|real person|real human|human|person|machine|computer|someone real)\b/gi," are you a bot ").replace(/\b(?:is|are|r|was)?\s*(?:u|you|ya)\s+(?:really\s+)?(?:for real|fr fr|frfr|fr)\b/gi," are you real ");var r=aave(fixT(String(t).replace(/\b(no cap|for real|on god|fr fr)\b/gi," ")));PH.forEach(function(p){if(r.indexOf(p[0])>-1)r=r.split(p[0]).join(p[1])});return r}
 function fixT(t){var voc=vocab(),pre=Object.keys(voc);var n=norm(t).trim();if(!n)return " "+n+" ";
 return" "+n.split(" ").map(function(w){
 if(SL.hasOwnProperty(w))return SL[w];
@@ -3092,11 +3347,11 @@ var ST=[
 {re:/^ (what's up|whats up|wassup|wazzup|sup|what up|what's new|whats new|what's going on|what are you up to|what you up to) $/,
  a:["Not much, just here and happy to chat! How can I help you today?","Just hanging out and waiting for a good question. What\u2019s on your mind?"]},
 {re:/^ (what's your name|whats your name|what is your name|your name|what do i call you|what should i call you|what are you called|who are you|who r u|who are you exactly|tell me about yourself|introduce yourself|about yourself) $/,
- a:["I’m Nova, GearCertified’s AI assistant. I can answer questions about Vanta Grips."]},
+ a:["I’m Nova, GearCertified’s AI assistant. I can answer questions about Kuro Grips."]},
 {re:/^ (?:hey |hi |hello |ok |okay |so |um |and |wait |nova |quick question |just wondering |im curious )*(?:(?:what|which)(?: else)? (?:can|could|do|would) (?:you|u) (?:actually |really |even |all |exactly )*(?:do|answer|help|assist|know|cover|offer|handle|support|help with|help me with|help me|assist with|assist me with|tell me|tell me about|talk about|be asked)|what are you (?:able|capable) (?:to|of) (?:do|doing|answer|answering|help with|helping with|help me with)|what (?:kind|type|sort)s? of (?:questions|things|stuff|topics|help|info|information) (?:can|do|could) (?:you|i) (?:answer|ask|help|cover|handle|talk about|help with|help me with|do)|what (?:questions|topics|things|stuff) (?:can|do|could) (?:you|i) (?:answer|ask|help|cover|handle|talk about|help with|do)|what can i ask(?: you| about| you about)?|what are you good (?:for|at)|what are your (?:capabilities|abilities|skills|features|functions)|what help can you (?:give|offer|provide)(?: me)?|how can you (?:be of help|be of use|help|assist)(?: me| us)?|what do you (?:actually |really )?know|(?:can you |could you |will you )?help me with(?: something| anything| a question| some things| stuff)?|i need help with(?: something| anything| a question| stuff)?)(?: for me| here| exactly| again| though| please| pls| nova)* $/,
- a:["I can answer questions about Vanta Grips, like what they are and how they’re made (description, materials and specs), sizing, price, shipping, the launch date, what\u2019s in the box and which exercises they work for. For anything else, our team is happy to help.","Ask me anything about Vanta Grips! I can help with the product description, materials and specs, sizing, price, shipping, launch details, what\u2019s in the box and exercises, and I can point you to our team for anything else."],b:[]},
+ a:["I can answer questions about Kuro Grips, like what they are and how they’re made (description, materials and specs), sizing, price, shipping, the launch date, what\u2019s in the box and which exercises they work for. For anything else, our team is happy to help.","Ask me anything about Kuro Grips! I can help with the product description, materials and specs, sizing, price, shipping, launch details, what\u2019s in the box and exercises, and I can point you to our team for anything else."],b:[]},
 {re:/^ (what can you do|what do you do|what can i ask you|what can i ask|what are you for|what can you help with|what can you help me with|how can you help|how can you help me|how do you work) $/,
- a:["I can answer questions about Vanta Grips, like sizing, price, shipping and what’s in the box. For anything else, our team can help."],b:[]},
+ a:["I can answer questions about Kuro Grips, like sizing, price, shipping and what’s in the box. For anything else, our team can help."],b:[]},
 {re:/^ (can you help|can you help me|could you help|could you help me|will you help me|help|help me|help please|please help|please help me|i need help|i want help|i need some help|i have a question|i got a question|can i ask a question|can i ask you something|can i ask you a question|got a question|quick question)( please)? $/,
  a:["Of course, I\u2019d love to help! Go ahead and ask. I can cover the product description, materials and specs, sizing, price, shipping, what\u2019s in the box and more."],b:[]},
 {re:/ (are you single|will you marry me|do you love me|i love you|love you) $/,
@@ -3198,7 +3453,7 @@ var FACTS=[
 "Neoprene, the stretchy material used in wrist cuffs, was first developed back in the 1930s.",
 "The word \u201cgymnasium\u201d comes from an ancient Greek word that referred to training without clothes. Thankfully, dress codes have improved!",
 "Researchers often use grip strength as a quick marker of overall muscle strength.",
-"A seamless steel ring is one of the toughest ways to attach to a cable machine, which is why we use one on Vanta Grips."
+"A seamless steel ring is one of the toughest ways to attach to a cable machine, which is why we use one on Kuro Grips."
 ];
 var jokeMode=0,sadJ=0,jokeQ=[],factQ=[];var lastJE="",expN=0;function nextJoke(){var j=nextFrom(JOKES,jokeQ),k=0;while(sadJ&&/skeleton/.test(j[0])&&k++<6)j=nextFrom(JOKES,jokeQ);lastJE=j[1];expN=0;return j[0]}
 function nextFrom(arr,q){if(!q.length){var i;for(i=0;i<arr.length;i++)q.push(arr[i]);for(i=q.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=q[i];q[i]=q[j];q[j]=t}}return q.pop()}
@@ -3293,7 +3548,7 @@ var ok=new RegExp("^ (?:(?:a|an|the) )?(?:(?:real|live|actual|human) )*(?:human|
 ||/ (?:call me|phone me|ring me|give me a call|call back|callback|call-back) /.test(r);
 if(!ok)return null;
 jokeMode=0;
-return{a:pick(["I\u2019m an AI assistant, so I can\u2019t connect you to a person right here in the chat, but our team will be glad to help. \uD83D\uDC99 The best way to reach them is to email "+EMAIL+" or send a message through the contact page. A few details about what you need will help them get back to you with the right answer.","Of course! I\u2019m an automated assistant and can\u2019t hand the chat over to a person, but our team is happy to help directly. You can email "+EMAIL+" or use the contact page. It helps to include what you\u2019d like help with. In the meantime, I\u2019m happy to try to help with any questions about Vanta Grips.","Absolutely, a real person can help with that. I can\u2019t transfer you from here since I\u2019m an AI assistant, but you can reach our team by emailing "+EMAIL+" or through the contact page. Just tell them what you need and they\u2019ll take it from there."]),b:["email","contact"]}}
+return{a:pick(["I\u2019m an AI assistant, so I can\u2019t connect you to a person right here in the chat, but our team will be glad to help. \uD83D\uDC99 The best way to reach them is to email "+EMAIL+" or send a message through the contact page. A few details about what you need will help them get back to you with the right answer.","Of course! I\u2019m an automated assistant and can\u2019t hand the chat over to a person, but our team is happy to help directly. You can email "+EMAIL+" or use the contact page. It helps to include what you\u2019d like help with. In the meantime, I\u2019m happy to try to help with any questions about Kuro Grips.","Absolutely, a real person can help with that. I can\u2019t transfer you from here since I\u2019m an AI assistant, but you can reach our team by emailing "+EMAIL+" or through the contact page. Just tell them what you need and they\u2019ll take it from there."]),b:["email","contact"]}}
 function griefReply(text){
 var r=norm(text),w=r.trim().split(" ");
 if(w.length>40)return null;
@@ -3321,7 +3576,7 @@ var r=norm(text),w=r.trim().split(" ");
 if(w.length>12||/ (discount|coupon|code|promo|deal|sale|price|cost|order|ship|shipping|deliver|delivery|size|refund|return|gift|gifts|buy|launch|hours|open|warranty|available|stock|arrive|tax) /.test(r))return null;
 var wish=/ (wish me|say happy|say merry) /.test(r);
 if(!wish&&(/\?/.test(text)||/^ (when|what|what's|which|where|why|how|do|does|did|is|are|will|would|can|could|should|who|any) /.test(r)))return null;
-if(/ (it's|its|it is|today is|today's|todays|tomorrow is|tomorrow's|tmrw is) (my|our) (\d+(st|nd|rd|th) )?(birthday|bday|b-day|birtday|birthdy|big day) | (my|our) (\d+(st|nd|rd|th) )?(birthday|bday|b-day) |happy (birthday|bday|b-day) to me | (i'm|im|i am) (turning|turned) \d+ /.test(r)){jokeMode=0;return{a:pick(["Happy birthday! \uD83C\uDF82\uD83C\uDF89 I hope your day is full of cake and good company. Anything I can help you with today?","Happy birthday, that\u2019s awesome! \uD83C\uDF89 I hope you get to celebrate in style. Is there anything I can help you with?","Happy birthday! \uD83C\uDF81 I\u2019m just software, so I can\u2019t bring cake, but I\u2019m happy to answer any questions about Vanta Grips."]),b:[]}}
+if(/ (it's|its|it is|today is|today's|todays|tomorrow is|tomorrow's|tmrw is) (my|our) (\d+(st|nd|rd|th) )?(birthday|bday|b-day|birtday|birthdy|big day) | (my|our) (\d+(st|nd|rd|th) )?(birthday|bday|b-day) |happy (birthday|bday|b-day) to me | (i'm|im|i am) (turning|turned) \d+ /.test(r)){jokeMode=0;return{a:pick(["Happy birthday! \uD83C\uDF82\uD83C\uDF89 I hope your day is full of cake and good company. Anything I can help you with today?","Happy birthday, that\u2019s awesome! \uD83C\uDF89 I hope you get to celebrate in style. Is there anything I can help you with?","Happy birthday! \uD83C\uDF81 I\u2019m just software, so I can\u2019t bring cake, but I\u2019m happy to answer any questions about Kuro Grips."]),b:[]}}
 if(/ (happy|hbd) (birthday|bday|b-day) | hbd /.test(r)){jokeMode=0;return{a:pick(["Aw, thank you! \uD83C\uDF82 I\u2019m a virtual assistant, so I don\u2019t have a birthday, but I\u2019ll happily accept the cake. Anything I can help you with?","Thank you, that\u2019s so kind! \uD83C\uDF89 No birthday for me, but I appreciate the thought. What can I help you with?"]),b:[]}}
 var H=[
 [/ (christmas|chrismas|chistmas|christmass|xmas|x-mas) eve /,["Merry Christmas Eve! \uD83C\uDF84 I hope you have a cozy night. Anything I can help you with?"]],
@@ -3360,7 +3615,7 @@ var mr=mathReply(text);if(mr)return{a:mr,b:[]};
 var n=fixTypos(text),words=n.trim().split(" ");QN=n;
 if(words.length<=4&&/^ (hi|hello|hey|hiya|heya|hola|yo|howdy|greetings|good (morning|afternoon|evening)|hey there|hi there|hello there)( |$)/.test(n))return{a:pick(["👋 Hi there! How can I help you today?","Hey! Great to see you. What can I do for you?","Hello! How can I help you today?"]),b:[]};
 if(/ (thank|thanks|thx|appreciate|cheers)/.test(n)&&words.length<=6&&!/think/i.test(text))return{a:pick(["You\u2019re very welcome! 😊 Anything else I can help with?","Anytime! Let me know if you need anything else.","My pleasure! Happy to help with anything else."]),b:[]};
-if((/^ (bye|goodbye|good bye|see you|see ya|cya|later|take care|good night|goodnight|have a good (day|one|night)|that'?s all|no thanks)/.test(n)||/ (bye|goodbye|see ya|cya|that('?s| is) (it|all|everything)|thats it|i'?m (done|good|all set|leaving|out|off|gone|heading out)|im (done|good|all set|leaving|out|off|gone)|i (am|will be) (leaving|done|good)|i('?m| am| have to| gotta| got to| need to| should) (go|leave|run)|gotta (go|run|leave)|nothing (else|more)|that will be all|that'?ll be all|all set|all good|no more questions|nope|no i'?m (good|fine)|no thank)/.test(n))&&words.length<=7)return{a:pick(["Thanks for stopping by! Reach out any time.","Take care, and happy lifting! 💪","Bye for now! I\u2019m here whenever you need me."]),b:[]};
+if((/^ (bye|goodbye|good bye|see you|see ya|cya|later|take care|good night|goodnight|have a good (day|one|night)|that'?s all|no thanks)/.test(n)||/ (bye|goodbye|see ya|cya|that('?s| is) (it|all|everything)|thats it|i'?m (done|good|all set|leaving|out|off|gone|heading out)|im (done|good|all set|leaving|out|off|gone)|i (am|will be) (leaving|done|good)|i('?m| am| have to| gotta| got to| need to| should) (go|leave|run)|gotta (go|run|leave)|nothing (else|more)|that will be all|that'?ll be all|all set|all good|no more questions|nope|no i'?m (good|fine)|no thank)/.test(n))&&words.length<=7)return{a:pick(["Thanks for stopping by! Reach out any time.","Take care, and happy lifting! 💪","Bye for now! I\u2019m here whenever you need me."]),b:[],bye:1};
 var sr=slangReply(text,n);if(sr)return sr;
 var st=smallTalk(n,words);if(st)return st;
 if(prev.last&&words.length<=9&&/ (other|another|second|remaining|rest|else|more) /.test(n)&&!/ (joke|fact|question|price|ship|size) /.test(n)){var grp=null;PAIRS.forEach(function(g){if(g.indexOf(prev.last)>-1)grp=g});
@@ -3385,7 +3640,7 @@ function seenAdd(e){if(e&&MEM.seen.indexOf(e)<0)MEM.seen.push(e)}
 function chipsFor(cat,max){var qs=CATQ[cat]||CATQ.misc,out=[];qs.forEach(function(q){if(out.length>=max)return;var r=bestOf(fixTypos(q));if(r.e&&(r.e===MEM.topic||MEM.seen.indexOf(r.e)>-1))return;out.push({l:q,k:1,f:function(){send(q)}})});if(!out.length)CATQ.misc.slice(0,max).forEach(function(q){out.push({l:q,k:1,f:function(){send(q)}})});return out}
 function topicCat(){return MEM.topic&&MEM.topic.cat?MEM.topic.cat:"misc"}
 function moreReply(){var t=MEM.topic;
-if(!t)return{a:"Sure! What would you like to know about Vanta Grips? Here are a few popular questions.",b:chipsFor("misc",3)};
+if(!t)return{a:"Sure! What would you like to know about Kuro Grips? Here are a few popular questions.",b:chipsFor("misc",3)};
 var pool=t.cat==="misc"?[]:KB.filter(function(e){return e.cat===t.cat&&e!==t&&MEM.seen.indexOf(e)<0&&e.w>=1.5});
 var pick2=[];pool.forEach(function(e){if(pick2.length>=2)return;var r=ansOf(e," ");if(r.a.length<330&&!/\?\s*$/.test(r.a))pick2.push({e:e,r:r})});
 if(!pick2.length)return{a:"That\u2019s everything I have on that one. \uD83D\uDE0A Ask me about something else, or our team can go deeper at "+EMAIL+".",b:chipsFor("misc",3).concat(["email"])};
@@ -3429,7 +3684,7 @@ return(it.where||it.notrecv||it.when||it.why||it.done||it.unsure)?it:null}
 function signedReply(text,n){var it=suIntent(text);if(!it)return null;
 if(live())return{a:"They\u2019re live now! \uD83C\uDF89 If you joined the waitlist, check your inbox and spam folder. If you still can\u2019t find it, our team can help at "+EMAIL+".",b:["email"]};
 var upset=/!|\bstill\b|\bugh\b|annoy|frustrat|ridiculous|nothing|never/i.test(text),a,b=[];
-if(it.why){a=(upset?"I get why that\u2019s frustrating! ":pick(["Fair question! ","Good question! "]))+"The waitlist email is our \u201Cthey\u2019re live\u201D notification, so it\u2019s only sent the day Vanta Grips launch on Amazon (January 15, 2027), not before. Nothing has gone out yet, so you haven\u2019t missed anything."}
+if(it.why){a=(upset?"I get why that\u2019s frustrating! ":pick(["Fair question! ","Good question! "]))+"The waitlist email is our \u201Cthey\u2019re live\u201D notification, so it\u2019s only sent the day Kuro Grips launch on Amazon (January 15, 2027), not before. Nothing has gone out yet, so you haven\u2019t missed anything."}
 else if(it.unsure){a="Good question! I can\u2019t look up individual signups from the chat, but it\u2019s quick to make sure: join the waitlist again with your email below, or our team can check for you at "+EMAIL+". Either way, the email goes out the day we launch (January 15, 2027).";b=["signup"]}
 else if(it.where||it.when||it.notrecv){a=(upset?"I hear you, sorry for the wait! ":pick(["Totally fair question! ","Good question! "]))+"The email only goes out the day we launch (January 15, 2027), so nothing will land in your inbox before then. Check your spam folder that day just in case."}
 else{a=pick(["Awesome, thanks for signing up! \uD83C\uDF89","Love it, welcome to the list! \uD83D\uDE4C"])+" You\u2019ll get an email the day we launch (January 15, 2027), so there\u2019s nothing else you need to do."}
@@ -3482,7 +3737,7 @@ var HINTS=[
 ];
 function smartMiss(r,text,n){
 var cat=MEM.topic?topicCat():null,toks=n.trim().split(" ").filter(Boolean),cnt=toks.length,m=(MEM.missN=(MEM.missN||0)+1),a=null,hc=null,i,h;
-if(OFFTOP.test(n)){MEM.missN=Math.max(0,m-1);return{a:vary("off",["That one\u2019s a bit outside my lane. I stick to Vanta Grips, but I\u2019m happy to help with sizing, price, exercises, care and more.","Ha, I wish I could help with that! I\u2019m only set up for Vanta Grips questions. Want to ask about the grips instead?","I\u2019m not the right assistant for that one, since I focus on Vanta Grips. Anything about the grips I can help with?"]),b:chipsFor(cat||"misc",3),miss:1}}
+if(OFFTOP.test(n)){MEM.missN=Math.max(0,m-1);return{a:vary("off",["That one\u2019s a bit outside my lane. I stick to Kuro Grips, but I\u2019m happy to help with sizing, price, exercises, care and more.","Ha, I wish I could help with that! I\u2019m only set up for Kuro Grips questions. Want to ask about the grips instead?","I\u2019m not the right assistant for that one, since I focus on Kuro Grips. Anything about the grips I can help with?"]),b:chipsFor(cat||"misc",3),miss:1}}
 if(m>=3)return{a:vary("esc",["I don\u2019t want to keep guessing and give you the wrong answer. Our team can help with this one at "+EMAIL+".","Sorry, I\u2019m still not getting it. For something this specific, our team can sort it out directly at "+EMAIL+" or through the contact page.","This one\u2019s beyond what I can answer well. Please reach out to our team at "+EMAIL+" so you get a proper answer."]),b:["email","contact"],miss:1};
 for(i=0;i<HINTS.length;i++){h=HINTS[i];if(h.re.test(n)){a=vary("h"+i,h.qs);hc=h.cat;break}}
 if(!a){
@@ -3495,49 +3750,360 @@ else a=vary("gen",["\uD83E\uDD14 I want to get this right, but I\u2019m not sure
 var b=chipsFor(hc||cat||"misc",3);
 if(m===2){a+=" "+vary("soft",["If it\u2019s easier, you can also ask our team at "+EMAIL+".","And if I\u2019m still not hitting the mark, our team is happy to help at "+EMAIL+"."]);b=b.concat(["email"])}
 return{a:a,b:b,miss:1}}
-function local(text){initCats();var n=fixTypos(text);var r=signedReply(text,n)||convo(text,n);if(!r)r=multi(text);if(!r){r=core(text,n);if(r&&r.miss)r=smartMiss(r,text,n)}if(!r.miss)MEM.missN=0;MEM.lastBot=r.a;MEM.lastQ=text;return r}
+/* ---- the name "Kuro": answered only when asked about the name itself; the reply follows how the question is phrased ---- */
+function kuroReply(text){var t=" "+String(text).toLowerCase().replace(/[\u2019\u2018]/g,"'").replace(/[^a-z0-9' ]/g,"  ").replace(/ +/g," ").trim()+" ";
+if(!/ kurr?o+s? /.test(t)||t.split(" ").length>22)return null;
+if(/ (price|cost|size|sizes|sizing|ship|shipping|deliver\w*|order|refund|return|wash|clean|launch|waitlist|discount|coupon|material|materials|exercises?|prime) /.test(t)&&!/ (mean|means|meaning|japanese|pronounce\w*|called|named) /.test(t))return null;
+var kind=null,short=t.trim().split(" ").length<=3;
+if(/ (pronounce|pronounced|pronunciation|pronouncing) /.test(t)||/ how (do|should|would|can|could) (you|i|we|one) (say|spell) /.test(t)||/ how (is|do you) (it|that|this|kuro) (said|spelled|spelt|spell|say) /.test(t)||/ how to (say|spell) /.test(t))kind="say";
+else if(/ (stand|stands|short|acronym|acronyms|abbreviation|abbreviations|abbreviated|initials) /.test(t)&&/ (for|of) /.test(t)||/ (acronym|abbreviation) /.test(t))kind="acro";
+else if(/ (mean|means|meaning|meant) (black|dark|something|anything) /.test(t)||/ (is|does) kuro (mean )?(black|dark) /.test(t)||/ (black|dark) (in|from) japanese /.test(t)||/ (is|does) (it|the word|the name) (mean )?(black|dark) /.test(t))kind="black";
+else if(/ (japanese|japan|language|kanji|nihongo|foreign) /.test(t)||/ (is|a) (real )?word /.test(t))kind=/^ (is|are|does|do|was|did) /.test(t)?"jpyes":"lang";
+else if(/ (called|named|naming|why the name|the name|name behind|behind the name|come from|comes from|came from|origin|origins|etymology|story behind|reason for the name|why kuro and not|chose kuro|choose kuro|chosen kuro|picked kuro|pick kuro) /.test(t)||/ why (is it|are they|did you|did u|do you|do u|was it) (call|called|name|named|pick|picked|choose|chose|go with|use|used)/.test(t))kind="why";
+else if(/ (mean|means|meaning|meant|define|defined|definition|translate|translates|translation|translated|signify|signifies|significance|symbolize|symbolizes) /.test(t))kind=short?"brief":"def";
+if(!kind)return null;
+var K="kuro (\u9ED2)",B="\u201Cblack\u201D",HEART="\uD83D\uDDA4",a;
+var qs=/^ (is|are|does|do|was|did) /.test(t);
+if(kind==="say")a=vary("kuro-say",["Kuro is pronounced \u201CKOO-roh\u201D: two short syllables, with a soft Japanese-style \u201Cr\u201D that sits between an r and an l. "+HEART,"Say it like \u201CKOO-roh.\u201D The \u201Cr\u201D is a light tap of the tongue, more like a quick \u201Cd\u201D or \u201Cl\u201D than an English r.","It\u2019s \u201CKOO-roh\u201D (two beats, equal stress). It\u2019s a Japanese word, so the \u201Cu\u201D is a short \u201Coo\u201D and the \u201Co\u201D is a clean \u201Coh.\u201D"]);
+else if(kind==="acro")a=vary("kuro-acro",["Kuro isn\u2019t short for anything. It\u2019s a Japanese word that means "+B+" (\u9ED2).","No acronym here! Kuro (\u9ED2) is just the Japanese word for "+B+".","It\u2019s not an abbreviation. Kuro is a real Japanese word, and it means "+B+". "+HEART]);
+else if(kind==="black")a=vary("kuro-black",["Yes, that\u2019s right! Kuro (\u9ED2) means "+B+" in Japanese. "+HEART,"You got it. In Japanese, kuro means "+B+" (\u9ED2).","Exactly: kuro is the Japanese word for "+B+", written \u9ED2."]);
+else if(kind==="jpyes")a=vary("kuro-jpyes",["Yes, it is! Kuro (\u9ED2) is a Japanese word meaning "+B+".","It sure is. Kuro is Japanese for "+B+" (\u9ED2).","Yep, kuro comes from Japanese, where \u9ED2 means "+B+". "+HEART]);
+else if(kind==="lang")a=vary("kuro-lang",["Kuro is Japanese. The word \u9ED2 means "+B+".","It\u2019s a Japanese word: kuro (\u9ED2), which means "+B+".","Japanese! In that language, kuro (\u9ED2) means "+B+"."]);
+else if(kind==="why")a=vary("kuro-why",["The name comes from the Japanese word kuro (\u9ED2), which means "+B+". If you\u2019d like the full story behind choosing it, our team can tell you through the contact page.","Kuro is the Japanese word for "+B+" (\u9ED2), and that\u2019s where the name comes from. For the story behind why we picked it, our team is happy to share through the contact page.","It\u2019s named after the Japanese word kuro (\u9ED2), meaning "+B+". The team can tell you more about the thinking behind it through the contact page."]);
+else if(kind==="brief")a=vary("kuro-brief",["Kuro (\u9ED2) is Japanese for "+B+". "+HEART,"\u201CBlack\u201D in Japanese: kuro (\u9ED2).","It means "+B+" in Japanese (\u9ED2)."]);
+else a=vary("kuro-def",["Great question! Kuro (\u9ED2) is a Japanese word that means "+B+". It\u2019s also the name of our 2-in-1 lifting grips. "+HEART,"In Japanese, kuro (\u9ED2) means "+B+". That\u2019s the word behind the name Kuro Grips.","Kuro is the Japanese word for "+B+", written \u9ED2. It\u2019s the name we gave our rubber lifting grips.","Kuro (\u9ED2) translates to "+B+" from Japanese, and it\u2019s where Kuro Grips gets its name."]);
+return{a:a,b:(kind==="why")?["contact"]:[]}}
+/* ---- value-for-money questions: the answer follows how the question is asked ---- */
+function valueReply(text){var t=" "+String(text).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9$' ]/g," ").replace(/ +/g," ").trim()+" ";
+if(t.split(" ").length>24||/ (prime|ship|shipping|delivery|creatine|protein|supplements?|volume|sets|reps|membership|advice|information|info|feedback|time|return|refund) /.test(t))return null;
+var item=/ (it|its|it's|this|these|they|them|those|grips?|kuro|yours|product|price|\$?32( 95)?) /.test(t);
+var other=/ (others?|other (grips?|brands?|ones?|straps?)|competitors?|competition|alternatives?|similar|versa|elsewhere) /.test(t);
+var kind=null;
+if(/ versa( ?gripp?s?)? /.test(t))kind="versa";
+else if(/ (cheaper|cheapest) /.test(t)&&(item||other||/ (anything|something|option|options|ones?|why|there) /.test(t)))kind="cheaper";
+else if(/ (expensive|pricey|overpriced|steep|rip ?off|too much money|costs? too much|price(d)? too high) /.test(t)||/ (why|that's|thats) .*(so much|a lot of money|\$?32)/.test(t))kind=other&&!/ (too|so|overpriced) /.test(t)?"compare":"pricey";
+else if(item&&/ (worth (it|the (money|price|cost)|buying|getting|32|\$32)|worth \$|is (it|this|that) worth|are (they|these|those) worth|worthwhile) /.test(t))kind="worth";
+else if((item||/ (good|great) value /.test(t))&&/ (value|valuable|bang for) /.test(t))kind="value";
+else if((other&&/ (compare|compared|comparison|better|different|difference|vs|versus|price|prices|cost|much) /.test(t))||/ (why (should i )?(buy|choose|get|pick) (yours|these|this|kuro|them)|what makes (these|them|it|this|yours|kuro( grips)?) (better|different|special)) /.test(t))kind="compare";
+if(!kind)return null;
+var has=function(r){return r.test(t)},P="$32.95 USD",INC="rubber palm grips, neoprene wrist cuffs and a triangle cable ring";
+if(kind==="cheaper"&&has(/ why .*(not|instead|rather|over) /))kind="whynot";
+else if(kind==="pricey"&&has(/^ (so |hey |ok |and )*(is|are) /))kind="isit";
+else if(kind==="pricey"&&has(/ why /))kind="why";
+else if(kind==="compare"&&has(/ better /))kind="better";
+if(kind==="worth"&&has(/ (beginners?|new to|just start(ing|ed)) /))kind="beginner";
+else if(kind==="worth"&&has(/ cables? /))kind="cables";
+else if(kind==="worth"&&has(/ (deadlifts?|rows?|pull ?ups?|pull ?downs?|pulling) /))kind="pulling";
+var V={
+cheaper:["Yes, there are cheaper ones, but they may not offer the same value or quality. With ours, "+P+" gets you "+INC+", and a lower-priced pair may leave some of that out.","Yes, you can find cheaper grips. Just compare what you actually get, since the materials, comfort and features may not match. Ours include the cable ring and wrist cuffs for "+P+"."],
+whynot:["You could, and it would cost less up front, but a cheaper pair may not give you the same quality or value. Ours cover pulling and cable work for "+P+", with the cable ring included."],
+isit:["I wouldn’t call "+P+" expensive for what’s included: "+INC+". Some premium grip straps cost $60 to over $100. Cheaper ones exist, but they may not offer as much."],
+why:["The "+P+" covers a 2-in-1 setup: "+INC+", so you can use them for both pulling and cables. It’s still well under some premium grip straps at $60 and up."],
+pricey:["I get it, price matters. For "+P+" you’re getting "+INC+". Cheaper pairs may not give you all that, and some premium ones cost $60 to over $100."],
+worth:["Yes, I think so, especially if you do both pulling and cable work. For "+P+" you get "+INC+" in one pair.","If you want one pair for bars and cables, yes. If you never struggle with grip and don’t use cables, you may not need them."],
+beginner:["They can be, if your grip gives out before your back does on rows or pulldowns. It’s also worth building grip strength with some sets without them."],
+cables:["Yes, cable work is a big part of the point: the triangle ring attaches to the cable handle, and the same pair works for pulling. That’s "+P+" for both."],
+pulling:["Yes, they’re made for pulling: wrap the rubber pad around the bar and twist inward. You also get the cable ring for "+P+"."],
+value:["Yes, I’d say they’re good value: "+P+" gets you "+INC+". Some premium grip straps cost far more, and many don’t include a cable ring."],
+better:["It depends which ones you mean. Our edge is getting pulling and cable use in one pair for "+P+". Many grips don’t include a cable ring, and cheaper ones may not match the quality or value."],
+compare:["The main differences to check are price and what’s included. Ours are "+P+" with "+INC+". Some premium grip straps cost $60 to over $100, and many don’t have the ring."],
+versa:[has(/ (better|worth|vs|versus|compare|compared|difference|instead|or) /)?"It depends on your priorities. Versa Gripps are a well-known premium option, listed at about $60 to $115 USD (checked December 2026). Kuro Grips cost less at "+P+" and include a triangle cable ring for cable work. I haven’t tested them side by side.":"Versa Gripps are listed on their site at about $60 to $115 USD depending on the model (checked December 2026). Kuro Grips are "+P+", with a triangle cable ring included."]};
+MEM.valN=MEM.valN||{};var i=MEM.valN[kind]||0;MEM.valN[kind]=i+1;var list=V[kind];
+var a=list[i%list.length];if(!live()&&!MEM.valL){MEM.valL=1;a+=" They launch in 2027, so you can join the waitlist now."}
+return{a:a,b:live()?[buy()]:["signup"]}}
+/* ---- greetings are returned in kind: howdy > Howdy, salam > Wa alaykum assalam, namaste > Namaste, etc. A greeting followed by a question keeps the greeting and answers the question. ---- */
+var GR=[
+[/^(?:wa\s*)?(?:a?s+\s*)?sa+la+a*m+u?\s*(?:wa\s*)?(?:a|o)?l?[ae]?[iy]?\s*ku?m\b(?:\s+wa\s*rahmat\w*)?(?:\s+wa\s*barakat\w*)?|^(?:a?s+\s*)?sa+la+a*m+\b|^wa\s*a?l\w*kum\b(?:\s+(?:as+\s*)?sa+la+a*m+u?)?(?:\s+wa\s*rahmat\w*)?(?:\s+wa\s*barakat\w*)?|^peace be (?:upon|with) you\b/,function(t){return/rahmat/.test(t)?"Wa alaykum assalam wa rahmatullahi wa barakatuh! \uD83E\uDD1D":"Wa alaykum assalam! \uD83E\uDD1D"}],
+[/^howdy(?:\s+(?:partner|pardner|y ?all))?\b/,"Howdy! \uD83E\uDD20"],
+[/^(?:(?:good\s+|g\s*)?morn(?:ing|in|ings)?|gm|top of the morn(?:ing|in))\b/,"Good morning! \u2600\uFE0F"],
+[/^(?:good\s+|g\s*)?(?:afternoon|afternoons|afternun|aftanoon|afternoon)\b/,"Good afternoon! \uD83D\uDC4B"],
+[/^(?:good\s+|g\s*)?even(?:ing|in|ings)\b/,"Good evening! \uD83C\uDF19"],
+[/^good\s+day\b/,"Good day! \uD83D\uDC4B"],
+[/^(?:hola|buenas|buenos\s+dias|buenas\s+tardes|buenas\s+noches)\b/,"\u00A1Hola! \uD83D\uDC4B"],
+[/^(?:bonjour|salut|bonsoir|coucou)\b/,"Bonjour! \uD83D\uDC4B"],
+[/^(?:ciao|buongiorno|buonasera)\b/,"Ciao! \uD83D\uDC4B"],
+[/^(?:hallo|guten\s+(?:tag|morgen|abend)|servus|moin)\b/,"Hallo! \uD83D\uDC4B"],
+[/^(?:namaste|namaskar|namaskaram|sat\s+sri\s+akal)\b/,"Namaste! \uD83D\uDE4F"],
+[/^shalom\b/,"Shalom! \uD83D\uDE4F"],
+[/^aloha\b/,"Aloha! \uD83C\uDF3A"],
+[/^(?:gday|g\s+day)\b/,"G\u2019day! \uD83D\uDC4B"],
+[/^(?:konnichiwa|konnichi\s+wa|ohayo(?:\s+gozaimasu)?|konbanwa)\b/,"Konnichiwa! \uD83D\uDC4B"],
+[/^(?:ni\s*hao)\b/,"N\u01D0 h\u01CEo! \uD83D\uDC4B"],
+[/^annyeong(?:haseyo)?\b/,"Annyeonghaseyo! \uD83D\uDC4B"],
+[/^(?:ola|bom\s+dia|boa\s+tarde|boa\s+noite)\b/,"Ol\u00E1! \uD83D\uDC4B"],
+[/^merhaba\b/,"Merhaba! \uD83D\uDC4B"],
+[/^(?:privet|zdravstvuyte)\b/,"Privet! \uD83D\uDC4B"],
+[/^(?:jambo|habari)\b/,"Jambo! \uD83D\uDC4B"],
+[/^sawubona\b/,"Sawubona! \uD83D\uDC4B"],
+[/^(?:hej|hei)\b/,"Hej! \uD83D\uDC4B"],
+[/^(?:marhaba|ahlan(?:\s+wa\s+sahlan)?)\b/,"Ahlan wa sahlan! \uD83D\uDC4B"],
+[/^ahoy\b/,"Ahoy there! \u2693"]];
+function greetSplit(text){var t=String(text).toLowerCase().replace(/[\u2018\u2019']/g,"").replace(/[-_]/g," ").replace(/[.,!?;:()"]+/g," ").replace(/\s+/g," ").trim();if(!t)return null;
+for(var i=0;i<GR.length;i++){var m=GR[i][0].exec(t);if(m){var hi=typeof GR[i][1]==="function"?GR[i][1](t):GR[i][1],rest=t.slice(m[0].length).trim(),k=0;
+while(k++<3){var r2=rest.replace(/^(?:to you|y ?all|you all|ya ?all|everyone|everybody|team|there|friend|friends|all|guys|nova|brother|bro|sister|sis|sir|maam|mam|habibi|habibti|mate|partner|dude|man|fam|my guy)\b\s*/,"");if(r2===rest)break;rest=r2}
+return{hi:hi,rest:rest}}}return null}
+function greetReply(text){var s=greetSplit(text);if(!s||s.rest)return null;return{a:s.hi+" "+pick(["How can I help you today?","What can I do for you?","What can I help you with?"]),b:[]}}
+/* ---- reactions: wow, sheesh, damn, lol, oof, hmm, emojis... answered in kind (and in context of what Nova just said) ---- */
+var LEADIN=/^(oh|ah|aw|ok|okay|alright|aight|yeah|yea|yep|well)$/;
+var RXW={shock:"wow woah whoa sheesh shiesh shii omg holy damn dam dang geez jeez gosh ayo noway bruh ayy ayyy dayum daaamn damnn bruhh hellnah daym jesus yoooo wtf wth",praise:"letsgo lets go let's sheeesh banger heat hard ayeee nicee coool dope sick awesome amazing crazy insane wild neat sweet fire lit clean goated legit perfect great beautiful lovely incredible impressive nuts wicked bussin slay yay yippee woo hooray hurray love loved good",laugh:"dead dying skull lmaooo ahaha bahaha kek lool lul xd lol lmao lmfao haha hahaha hehe rofl lolol",neg:"oof yikes ouch ugh meh cringe sad bummer eww ew nah nope welp sigh",think:"hmm hmmm hm interesting",ack:"ack"},RXF=" go bro man dude fam mate nova that thats is its it so too very really actually honestly ngl tho though lowkey highkey just kinda one thanks thx ty ",RXR={neg:4,shock:3,praise:2,laugh:1,ack:.5,think:0},RXL=null,RXFL=null;function rxk(x){return String(x).replace(/(.)\1+/g,"$1")}
+function reactReply(text){if(!RXL){RXL={};RXFL={};for(var c in RXW)RXW[c].split(" ").forEach(function(w){RXL[rxk(w)]=c});RXF.trim().split(" ").forEach(function(w){RXFL[rxk(w)]=1})}
+var raw=String(text).toLowerCase().replace(/[\u2018\u2019']/g,""),cat=null;function mark(c){if(cat===null||RXR[c]>RXR[cat])cat=c}
+var emo=Array.from(raw).filter(function(ch){var n=ch.codePointAt(0);return n>=0x1F300||(n>=0x2600&&n<=0x27BF)});
+emo.forEach(function(ch){var n=ch.codePointAt(0);if([0x1F62E,0x1F632,0x1F92F,0x1F631,0x1F440].indexOf(n)>-1)mark("shock");else if([0x1F525,0x1F60D,0x1F44F,0x1F4AA,0x1F44D,0x1F929,0x1F60E,0x1F64C,0x1F4AF].indexOf(n)>-1)mark("praise");else if([0x1F602,0x1F923,0x1F480,0x1F62D,0x1F606,0x1F604].indexOf(n)>-1)mark("laugh");else if([0x1F62C,0x1F633,0x1F615,0x1F622,0x1F974,0x1F61F].indexOf(n)>-1)mark("neg");else if(n===0x1F914)mark("think")});
+var w=raw.replace(/[^a-z ]+/g," ").replace(/(.)\1+/g,"$1").replace(/\bno way\b|\bget out\b/g,"noway").replace(/\boh my (?:god|gosh)\b/g,"omg").replace(/\bholy (?:cow|moly|shit|crap|smokes|hell)\b/g,"holy").replace(/\b(?:got it|gotcha|makes sense|sounds god|fair enough|god to know|nice to know|i se|understod|noted|right on|wil do|no wories)\b/g,"ack").replace(/\b(?:loks?|seems?|sounds?) (?:god|great|nice|col|awesome|amazing|dope|sweet|perfect)\b|\bnot bad\b/g,"nice").replace(/\bhel (?:yeah|yes|ya)\b/g,"yay").replace(/\s+/g," ").trim();
+var tk=w?w.split(" "):[];if(tk.length>6||(!tk.length&&!emo.length))return null;while(tk.length>1&&LEADIN.test(tk[0]))tk.shift();
+for(var i=0;i<tk.length;i++){if(RXFL.hasOwnProperty(tk[i]))continue;if(tk[i]==="of"&&!/oo+f/.test(raw))return null;if(RXL.hasOwnProperty(tk[i]))mark(RXL[tk[i]]);else return null}
+if(cat===null)return null;
+var lb=String(LB||""),pr=/\$32\.95|price/i.test(lb),la=/launch|waitlist/i.test(lb),a,b=[];
+if(cat==="laugh")a=pick(["Ha! \uD83D\uDE04 Anything else I can help with?","\uD83D\uDE04 Glad that got a smile. What else can I do for you?"]);
+else if(cat==="think")a=pick(["Take your time! \uD83D\uDE42 I\u2019m here if you want more detail on anything.","No rush! Ask me anything about the grips whenever you\u2019re ready."]);
+else if(cat==="ack")a=vary("rxa",["\uD83D\uDC4D Anything else I can help with?","Great! Let me know if you have any other questions about Kuro Grips.","Sounds good! \uD83D\uDE0A What else would you like to know?","Happy to help! Anything else on your mind?"]);
+else if(cat==="neg")a=pr?"I hear you! \uD83D\uDE05 If it helps, I can show the price in your own currency or tell you what comes in the box.":"Oof, I hear you. \uD83D\uDE05 Tell me what\u2019s on your mind and I\u2019ll do my best to help.";
+else if(la){a="Right? \uD83D\uDE80 Want to join the newsletter so you hear first when they land?";b=["news"]}
+else if(pr)a=(cat==="praise"?"Glad you like it! \uD83D\uDE04":"Fair reaction! \uD83D\uDE04")+" I can show the price in your own currency or tell you what\u2019s in the box. What would you like to know?";
+else a=vary("rxp",["Right? \uD83D\uDE04 Anything else you\u2019d like to know?","Glad that caught your eye! \uD83D\uDE4C What else can I help with?","Ha, love the energy! What else can I tell you?","Thanks, glad you like it! \uD83D\uDE0A Is there anything else you\u2019d like to know?","\uD83D\uDE4C Love to hear it! What else can I help you with?","Right on! Anything else about Kuro Grips I can help with?"]);
+try{MEM.lastBot=a;MEM.lastQ=text}catch(x){}return{a:a,b:b}}
+function reactLead(text){var raw=String(text).toLowerCase().replace(/[\u2018\u2019']/g,"");if(!RXL)reactReply("wow");var m=raw.match(/^\s*((?:[a-z]+[\s,!.?-]*)+?)(?:[,!.?-]+\s*|\s+)(.+)$/);if(!m)return null;var toks=raw.replace(/[^a-z ]+/g," ").replace(/\s+/g," ").trim().split(" "),i=0,lead=[];while(i<2&&i<toks.length-1&&LEADIN.test(rxk(toks[i])))i++;var i0=i;while(i<toks.length&&i<i0+3){var k=rxk(toks[i]);if(RXL.hasOwnProperty(k)&&!/^(what|hell|nah|lets|go)$/.test(k)||(i>0&&RXFL.hasOwnProperty(k)&&/^(bro|man|dude|fam|nova|mate)$/.test(k)))lead.push(toks[i++]);else break}
+if(!lead.length||!RXL.hasOwnProperty(rxk(lead[0])))return null;var rest=toks.slice(i).join(" ");if(rest.split(" ").length<2)return null;return rest}
+function local(text){initCats();var rx=reactReply(text);if(rx)return rx;var rl=reactLead(text);if(rl){var r3=local(rl);if(r3&&r3.a&&!r3.miss){r3.a=pick(["Ha, I know right! ","Right?! ","I hear you! "])+r3.a;return r3}}
+var el=String(text).trim();if(el.split(/\s+/).length<=3&&(/([a-z])\1{2,}/i.test(el)||/[!]{2,}$/.test(el))&&!/\?/.test(el)&&!/\b(price|cost|ship|buy|order|how|what|when|where|why|size|color|return|refund)/i.test(el)){var g=pick(["Haha, love the energy! \uD83D\uDE04 What else can I help you with?","Right?! \uD83D\uDE4C Anything you want to know about the grips?"]);try{MEM.lastBot=g;MEM.lastQ=text}catch(x){}return{a:g,b:[]}}
+var gs=greetSplit(text);if(gs){if(!gs.rest)return greetReply(text);var r2=local(gs.rest);if(r2&&r2.a){r2.a=gs.hi+" "+r2.a;return r2}}var n=fixTypos(text);var r=valueReply(text)||kuroReply(text)||signedReply(text,n)||convo(text,n);if(!r)r=multi(text);if(!r){r=core(text,n);if(r&&r.miss)r=smartMiss(r,text,n)}if(!r.miss)MEM.missN=0;MEM.lastBot=r.a;MEM.lastQ=text;return r}
 function legalReply(text){var n=fixTypos(text);
 if(/ (lawyers?|attorneys?|lawsuits?|sue|sued|suing|court|liable|liability|settlement|class action|subpoena|legal (problems?|issues?|action|trouble|claims?|advice|matters?|disputes?|cases?|threats?|help|rights)|legally|my rights|press charges|small claims)( |$)/.test(n))return{a:"I\u2019m sorry, but I can\u2019t answer questions about legal matters or give legal advice. Please reach out to our team directly so the right person can help.",b:["contact","email"]};return null}
 function careReply(text){var n=" "+String(text).toLowerCase().replace(/[\u2019\u2018]/g,"'").replace(/[^a-z0-9' ]/g," ").replace(/ +/g," ").trim()+" ";
 if(/ (suicid(e|al)|kill myself|killing myself|end my life|end it all|take my own life|taking my own life|want to die|wanna die|wish i was dead|wish i were dead|better off dead|dont want to live|don't want to live|dont want to be here|don't want to be here|no reason to live|hurt myself|harm myself|hurting myself|self harm|selfharm|cut myself|cutting myself) /.test(n))return{a:"\uD83D\uDC99 I\u2019m really sorry you\u2019re hurting, and I\u2019m glad you said something. You deserve real support right now, and I\u2019m just an AI assistant, so I\u2019m not the right help for this. If you\u2019re in Canada or the U.S., you can call or text 988 any time to talk with someone. If you\u2019re in immediate danger, please call your local emergency number (911 in Canada and the U.S.). If you can, let someone you trust know how you\u2019re feeling too. You don\u2019t have to go through this alone.",b:[]};
-if(n.split(" ").length<=18&&(/ (i'?m|im|i am|i feel|i'?m feeling|im feeling|i am feeling|feeling|i'?ve been feeling|ive been feeling|been feeling|feel) ((so|really|very|pretty|kinda|kind of|a bit|a little|super|quite|just|too|extremely) )*(sad|depressed|unhappy|lonely|upset|miserable|hopeless|heartbroken|anxious|stressed|overwhelmed|empty|worthless|numb|crying|not ok|not okay|not good|not great|not doing well) /.test(n)||/ (feeling|feel|been feeling) ((so|really|very|a bit|kinda) )*(down|low|blue) /.test(n)||/ (having|had|been having) (a |an )?((really|very|pretty|so) )?(bad|rough|hard|tough|terrible|awful|horrible|crappy) (day|week|time|month|year) /.test(n)||/ (i want to cry|i feel like crying|i cant stop crying|i can't stop crying) /.test(n)))return{a:pick(["\uD83D\uDC99 I\u2019m really sorry you\u2019re feeling that way. I\u2019m just an AI assistant, but I\u2019m here if you want to talk, and it\u2019s okay to take things one step at a time. Reaching out to someone you trust can help too. If you\u2019d like a little distraction, I can tell you a joke or help with anything about Vanta Grips.","\uD83D\uDC99 I\u2019m sorry, that sounds really hard. You don\u2019t have to have it all figured out right now. If you want a little distraction, I can tell you a joke or answer any questions about Vanta Grips. And if things feel heavy, talking with someone you trust can help."]),b:[]};
+if(n.split(" ").length<=18&&(/ (i'?m|im|i am|i feel|i'?m feeling|im feeling|i am feeling|feeling|i'?ve been feeling|ive been feeling|been feeling|feel) ((so|really|very|pretty|kinda|kind of|a bit|a little|super|quite|just|too|extremely) )*(sad|depressed|unhappy|lonely|upset|miserable|hopeless|heartbroken|anxious|stressed|overwhelmed|empty|worthless|numb|crying|not ok|not okay|not good|not great|not doing well) /.test(n)||/ (feeling|feel|been feeling) ((so|really|very|a bit|kinda) )*(down|low|blue) /.test(n)||/ (having|had|been having) (a |an )?((really|very|pretty|so) )?(bad|rough|hard|tough|terrible|awful|horrible|crappy) (day|week|time|month|year) /.test(n)||/ (i want to cry|i feel like crying|i cant stop crying|i can't stop crying) /.test(n)))return{a:pick(["\uD83D\uDC99 I\u2019m really sorry you\u2019re feeling that way. I\u2019m just an AI assistant, but I\u2019m here if you want to talk, and it\u2019s okay to take things one step at a time. Reaching out to someone you trust can help too. If you\u2019d like a little distraction, I can tell you a joke or help with anything about Kuro Grips.","\uD83D\uDC99 I\u2019m sorry, that sounds really hard. You don\u2019t have to have it all figured out right now. If you want a little distraction, I can tell you a joke or answer any questions about Kuro Grips. And if things feel heavy, talking with someone you trust can help."]),b:[]};
 return null}
+/* ---- price in the visitor's currency (live rate when it loads, estimate otherwise) ---- */
+var PRICE=32.95,CUR=[
+["UGX","Ugandan shillings",["ugandan shilling","ugandan shillings","ugandan"],[],["uganda"],0],
+["TZS","Tanzanian shillings",["tanzanian shilling","tanzanian shillings","tanzanian"],[],["tanzania"],0],
+["KES","Kenyan shillings",["shilling","shillings","kenyan shilling","kenyan shillings","kenyan"],["ksh"],["kenya"],0],
+["NGN","Nigerian naira",["naira","nairas","nigerian naira","nigerian","naija"],["\u20a6"],["nigeria"],0],
+["GHS","Ghanaian cedis",["cedi","cedis","ghanaian"],["\u20b5"],["ghana"],0],
+["EGP","Egyptian pounds",["egyptian pound","egyptian pounds","egyptian"],[],["egypt"],0],
+["PKR","Pakistani rupees",["pakistani rupee","pakistani rupees","pakistani"],[],["pakistan"],0],
+["LKR","Sri Lankan rupees",["sri lankan rupee","sri lankan rupees","sri lankan"],[],["sri lanka"],0],
+["NPR","Nepalese rupees",["nepalese rupee","nepalese rupees","nepali rupee","nepali rupees","nepali"],[],["nepal"],0],
+["BDT","Bangladeshi taka",["taka","bangladeshi"],["\u09f3"],["bangladesh"],0],
+["THB","Thai baht",["baht","thai"],["\u0e3f"],["thailand"],0],
+["MYR","Malaysian ringgit",["ringgit","malaysian"],[],["malaysia"],0],
+["TWD","New Taiwan dollars",["taiwan dollar","taiwan dollars","new taiwan dollar","new taiwan dollars","taiwanese"],["nt$"],["taiwan"],0],
+["CZK","Czech koruna",["koruna","czech"],[],["czech republic","czechia"],0],
+["HUF","Hungarian forint",["forint","hungarian"],[],["hungary"],0],
+["RON","Romanian leu",["leu","lei","romanian"],[],["romania"],0],
+["ILS","Israeli shekels",["shekel","shekels","shekalim","nis","israeli"],["\u20aa"],["israel"],0],
+["COP","Colombian pesos",["colombian peso","colombian pesos","colombian"],[],["colombia"],0],
+["ARS","Argentine pesos",["argentine peso","argentine pesos","argentinian peso","argentinian pesos","argentine","argentinian"],[],["argentina"],0],
+["CLP","Chilean pesos",["chilean peso","chilean pesos","chilean"],[],["chile"],0],
+["PEN","Peruvian soles",["sol","soles","nuevo sol","nuevos soles","peruvian"],[],["peru"],0],
+["RUB","Russian rubles",["ruble","rubles","rouble","roubles","russian"],["\u20bd"],["russia"],0],
+["KZT","Kazakhstani tenge",["tenge","kazakh"],["\u20b8"],["kazakhstan"],0],
+["QAR","Qatari riyals",["qatari riyal","qatari riyals","qatari"],[],["qatar"],0],
+["KWD","Kuwaiti dinars",["kuwaiti dinar","kuwaiti dinars","kuwaiti"],[],["kuwait"],0],
+["BHD","Bahraini dinars",["bahraini dinar","bahraini dinars","bahraini"],[],["bahrain"],0],
+["OMR","Omani rials",["omani rial","omani rials","omani"],[],["oman"],0],
+["JOD","Jordanian dinars",["jordanian dinar","jordanian dinars","jordanian"],[],["jordan"],0],
+["MAD","Moroccan dirhams",["moroccan dirham","moroccan dirhams","moroccan"],[],["morocco"],0],
+["DZD","Algerian dinars",["algerian dinar","algerian dinars","algerian"],[],["algeria"],0],
+["ETB","Ethiopian birr",["birr","ethiopian"],[],["ethiopia"],0],
+["ZMW","Zambian kwacha",["kwacha","zambian"],[],["zambia"],0],
+["XOF","West African CFA francs",["cfa","cfa franc","cfa francs","west african cfa"],[],["senegal","ivory coast","cote d ivoire"],0],
+["ISK","Icelandic krona",["icelandic krona","icelandic"],[],["iceland"],0],
+["RSD","Serbian dinars",["serbian dinar","serbian dinars","serbian"],[],["serbia"],0],
+["JMD","Jamaican dollars",["jamaican dollar","jamaican dollars","jamaican"],["j$"],["jamaica"],0],
+["TTD","Trinidad and Tobago dollars",["trinidad dollar","trinidad dollars","tt dollars","trinidadian"],["tt$"],["trinidad","trinidad and tobago"],0],
+["CAD","Canadian dollars",["canadian dollar","canadian dollars","canadian"],["c$","ca$","can$"],["canada"],0],
+["EUR","euros",["euro","euros"],["\u20ac"],["europe","germany","france","spain","italy","netherlands","ireland","portugal","austria","belgium","finland","greece"],0],
+["GBP","British pounds",["pound","pounds","sterling","quid","british","gbp"],["\u00a3"],["uk","u k","united kingdom","britain","england","scotland","wales"],1],
+["AUD","Australian dollars",["australian dollar","australian dollars","australian","aussie"],["a$","au$"],["australia"],0],
+["NZD","New Zealand dollars",["new zealand dollar","new zealand dollars","kiwi"],["nz$"],["new zealand"],0],
+["MXN","Mexican pesos",["peso","pesos","mexican"],["mx$"],["mexico"],1],
+["JPY","Japanese yen",["yen","japanese"],["\u00a5"],["japan"],0],
+["INR","Indian rupees",["rupee","rupees","indian"],["\u20b9"],["india"],0],
+["CNY","Chinese yuan",["yuan","renminbi","rmb","chinese"],[],["china"],0],
+["KRW","South Korean won",["won","korean"],["\u20a9"],["korea","south korea"],1],
+["BRL","Brazilian reais",["real","reais","brazilian"],["r$"],["brazil"],1],
+["CHF","Swiss francs",["franc","francs","swiss"],[],["switzerland"],0],
+["SEK","Swedish kronor",["swedish","kronor","krona"],[],["sweden"],0],
+["NOK","Norwegian kroner",["norwegian"],[],["norway"],0],
+["DKK","Danish kroner",["danish"],[],["denmark"],0],
+["PLN","Polish zloty",["zloty","polish"],[],["poland"],0],
+["TRY","Turkish lira",["lira","turkish"],["\u20ba"],["turkey","turkiye"],0],
+["ZAR","South African rand",["rand","south african"],[],["south africa"],0],
+["AED","UAE dirhams",["dirham","dirhams"],[],["uae","dubai","emirates"],0],
+["SAR","Saudi riyals",["riyal","riyals","saudi"],[],["saudi arabia"],0],
+["SGD","Singapore dollars",["singapore dollar","singapore dollars"],["s$"],["singapore"],0],
+["HKD","Hong Kong dollars",["hong kong dollar","hong kong dollars"],["hk$"],["hong kong"],0],
+["PHP","Philippine pesos",["philippine","filipino"],["\u20b1"],["philippines"],0],
+["IDR","Indonesian rupiah",["rupiah","indonesian"],[],["indonesia"],0],
+["VND","Vietnamese dong",["dong","vietnamese"],["\u20ab"],["vietnam"],0],
+["UAH","Ukrainian hryvnia",["hryvnia","hryvnias","ukrainian"],["\u20b4"],["ukraine"],0]],
+CURFB={CAD:1.38,EUR:.92,GBP:.78,AUD:1.52,NZD:1.65,MXN:18.5,JPY:150,INR:84,CNY:7.2,KRW:1350,BRL:5.4,CHF:.88,SEK:10.5,NOK:10.7,DKK:6.9,PLN:4,TRY:34,ZAR:18,AED:3.67,SAR:3.75,SGD:1.34,HKD:7.8,PHP:57,IDR:15800,VND:25000,UAH:41,NGN:1550,GHS:15.5,KES:129,UGX:3700,TZS:2650,EGP:49,PKR:280,LKR:300,NPR:134,BDT:120,THB:35,MYR:4.5,TWD:32,CZK:23,HUF:365,RON:4.6,ILS:3.7,COP:4100,ARS:1000,CLP:950,PEN:3.75,RUB:90,KZT:480,QAR:3.64,KWD:.31,BHD:.376,OMR:.385,JOD:.71,MAD:10,DZD:134,ETB:125,ZMW:27,XOF:600,ISK:138,RSD:108,JMD:157,TTD:6.8},
+REG2CUR={CA:"CAD",GB:"GBP",AU:"AUD",NZ:"NZD",MX:"MXN",JP:"JPY",IN:"INR",CN:"CNY",KR:"KRW",BR:"BRL",CH:"CHF",SE:"SEK",NO:"NOK",DK:"DKK",PL:"PLN",TR:"TRY",ZA:"ZAR",AE:"AED",SA:"SAR",SG:"SGD",HK:"HKD",PH:"PHP",ID:"IDR",VN:"VND",UA:"UAH",NG:"NGN",GH:"GHS",KE:"KES",UG:"UGX",TZ:"TZS",EG:"EGP",PK:"PKR",LK:"LKR",NP:"NPR",BD:"BDT",TH:"THB",MY:"MYR",TW:"TWD",CZ:"CZK",HU:"HUF",RO:"RON",IL:"ILS",CO:"COP",AR:"ARS",CL:"CLP",PE:"PEN",RU:"RUB",KZ:"KZT",QA:"QAR",KW:"KWD",BH:"BHD",OM:"OMR",JO:"JOD",MA:"MAD",DZ:"DZD",ET:"ETB",ZM:"ZMW",SN:"XOF",CI:"XOF",IS:"ISK",RS:"RSD",JM:"JMD",TT:"TTD",BG:"EUR",DE:"EUR",FR:"EUR",ES:"EUR",IT:"EUR",NL:"EUR",BE:"EUR",AT:"EUR",IE:"EUR",PT:"EUR",FI:"EUR",GR:"EUR",LU:"EUR",SK:"EUR",SI:"EUR",EE:"EUR",LV:"EUR",LT:"EUR",MT:"EUR",CY:"EUR",HR:"EUR"},RATES=null,SAFE=/ (euro|euros|naira|nairas|cedi|cedis|baht|ringgit|taka|shekel|shekels|shekalim|birr|kwacha|forint|koruna|ruble|rubles|rouble|roubles|tenge|soles|lei|leu|yen|rupee|rupees|yuan|renminbi|rmb|zloty|lira|rand|dirham|dirhams|riyal|riyals|kronor|krona|hryvnia|hryvnias|rupiah|sterling|quid|franc|francs|reais|[a-z ]+ dollars?) /;
+function curByCode(c){for(var i=0;i<CUR.length;i++)if(CUR[i][0]===c)return CUR[i];return null}
+function curFind(text){var t=" "+String(text).toLowerCase().replace(/[\u2019\u2018]/g,"'")+" ",n=t.replace(/[^a-z0-9$\u20ac\u00a3\u00a5\u20b9\u20a9\u20ba\u20b1\u20ab\u20b4 ]/g," ").replace(/ +/g," ");
+if(/ (ship|shipping|shipped|deliver|delivery|postage|duty|duties|tax|taxes|customs|import) /.test(n))return null;
+var price=/ (price|prices|pricing|priced|cost|costs|how much|worth|pay|paying|convert|converted|conversion|exchange|equivalent|total|dollars?|usd) /.test(n)||/ (that|it|this|them|price|cost) in /.test(n)||/[$\u20ac\u00a3\u00a5\u20b9\u20a9\u20a6\u20b5\u0e3f\u20aa\u20b8\u20bd\u09f3]/.test(t);
+var ctx=/(?:own|different|another|other) currenc|which one would you like|USD comes to/i.test(LB||"")&&n.trim().split(" ").length<=6;if(ctx){price=true;if(/^ (yes|yeah|yea|yep|yup|sure|ok|okay|please|yes please|sure thing|go ahead|do it) $/.test(n))return{ask:1};if(/^ (dollars?|usd|us dollars?|american dollars?|us) $/.test(n))return{usd:1}}
+if(!price&&!/ (currency|currencies) /.test(n))return null;
+var i,j,c,w,hit=null;
+for(i=0;i<CUR.length&&!hit;i++){c=CUR[i];
+if(n.indexOf(" "+c[0].toLowerCase()+" ")>-1&&!/^(?:RUB|PEN|COP)$/.test(c[0]))hit=c[0];
+for(j=0;j<c[3].length&&!hit;j++)if(t.indexOf(c[3][j])>-1)hit=c[0];
+for(j=0;j<c[2].length&&!hit;j++){w=c[2][j];if(n.indexOf(" in "+w+" ")>-1||n.indexOf(" "+w+" price ")>-1||n.indexOf(" "+w+" cost ")>-1||(SAFE.test(" "+w+" ")&&n.indexOf(" "+w+" ")>-1)||(ctx&&n.indexOf(" "+w+" ")>-1))hit=c[0]}
+for(j=0;j<c[4].length&&!hit;j++)if((price&&new RegExp(" (in|for|to|from|within) "+c[4][j]+" ").test(n))||(ctx&&n.indexOf(" "+c[4][j]+" ")>-1))hit=c[0]}
+if(hit)return{code:hit};
+if(/ (my|local|own|home|other|another|different|foreign|your|the) (currency|currencies|money) | in (my|our) (currency|money) | (currency|currencies) | my country | in my country /.test(n)){
+var reg="";try{var m=/[-_]([A-Za-z]{2})$/.exec(navigator.language||"");if(m)reg=m[1].toUpperCase()}catch(x){}
+return REG2CUR[reg]?{code:REG2CUR[reg],guess:1}:{ask:1}}
+return null}
+function curRates(){if(RATES&&Date.now()-RATES_T<36e5)return RATES;RATES_T=Date.now();
+var SRC=["https://open.er-api.com/v6/latest/USD","https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json","https://latest.currency-api.pages.dev/v1/currencies/usd.json"];
+RATES=new Promise(function(res){var done=false,i=0;function fin(v){if(!done){done=true;if(!v.live)RATES_T=0;res(v)}}
+function next(){if(done)return;if(i>=SRC.length){fin({r:CURFB,live:false});return}
+var u=SRC[i++],gone=false,tm=setTimeout(function(){if(!gone){gone=true;next()}},3500);
+function fail(){if(!gone){gone=true;clearTimeout(tm);next()}}
+try{fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var r=null;
+if(j&&j.rates&&j.rates.EUR)r=j.rates;else if(j&&j.usd&&j.usd.eur){r={};Object.keys(j.usd).forEach(function(k){r[k.toUpperCase()]=j.usd[k]})}
+if(r&&r.EUR&&r.CAD&&!gone){gone=true;clearTimeout(tm);fin({r:r,live:true})}else fail()}).catch(fail)}catch(x){fail()}}
+next()});return RATES}
+function curReply(text){var f=curFind(text);if(!f)return null;
+if(f.usd){var a1="That\u2019s already the US dollar price: $32.95 USD. Want it in another currency, like Canadian dollars, euros or pounds? \uD83D\uDCB1";MEM.lastBot=a1;MEM.lastQ=text;return Promise.resolve({a:a1,b:[]})}
+if(f.ask){var a0="Kuro Grips are $32.95 USD, and I can show you that in your own currency. Which one would you like? \uD83D\uDCB1";MEM.lastBot=a0;MEM.lastQ=text;
+return Promise.resolve({a:a0,b:[["Canadian dollars","CAD"],["Euros","EUR"],["British pounds","GBP"],["Australian dollars","AUD"]].map(function(x){return{l:x[0],k:1,f:function(){send("Price in "+x[0])}}})})}
+return curRates().then(function(R){var c=curByCode(f.code),rate=R.r[f.code],amt,a;
+if(!rate){a="Kuro Grips are $32.95 USD. I don\u2019t have a rate for that currency yet, so a quick online converter will give you the exact amount. \uD83D\uDCB1"}
+else{amt=new Intl.NumberFormat("en-US",{style:"currency",currency:f.code}).format(PRICE*rate);if(/^[A-Z]{3}\s/.test(amt)){try{var alt=new Intl.NumberFormat("en-US",{style:"currency",currency:f.code,currencyDisplay:"narrowSymbol"}).format(PRICE*rate);if(!/^[A-Z]{3}/.test(alt))amt=alt}catch(x){}}
+a=(f.guess?"Going by your browser settings, that\u2019s "+c[1]+". ":"")+"$32.95 USD comes to "+(R.live?"about ":"roughly ")+amt+(R.live?" at today\u2019s rate (1 USD \u2248 "+(rate<10?rate.toFixed(3):rate.toFixed(2))+" "+f.code+").":" in "+c[1]+". I couldn\u2019t load a live rate, so treat that as an estimate.")+" Amazon.com lists it in USD, so your bank or card sets the final amount. \uD83D\uDCB1";if(f.guess)a+=" Want a different currency? Just tell me which."}
+MEM.lastBot=a;MEM.lastQ=text;return{a:a,b:[]}})}
+function isBye(t){t=" "+String(t).toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[^a-z' ]+/g," ").replace(/\s+/g," ").trim()+" ";return t.split(" ").length<=9&&/ (bye|goodbye|good bye|bye bye|see you|see ya|cya|take care|good night|goodnight|ttyl|talk (to you )?later|that'?s all|that is all|thats all|that'?s it|that is it|thats it|that'?s everything|that will be all|that'?ll be all|thatll be all|i'?m done|im done|i am done|i'?m all set|im all set|all set|nothing else|nothing more|no more questions|no further questions|i have no more|gotta go|got to go|have to go|need to go|i'?m leaving|im leaving|i'?m off|im off) /.test(t)}
+/* ---- the visitor's name: kept for this chat only, used where it fits, dropped the moment they ask ---- */
+var NMBAD=/^(?:me|my|you|your|yours|the|a|an|and|or|but|so|to|of|on|in|at|is|it|its|not|no|yes|none|nothing|anything|someone|somebody|nobody|anonymous|anon|private|secret|here|there|back|later|when|if|please|pls|maybe|crazy|baby|bot|nova|kuro|grips|gearcertified|amazon|ai|human|customer|guest|user|interested|looking|just|very|really|sorry|sure|fine|good|great|ok|okay|new|ready|curious|confused|lost|tired|happy|sad|mad|angry|upset|hungry|bored|annoyed|frustrated|excited|worried|from|also|still|currently|going|getting|having|done|using|trying|wondering|thinking|planning|wanting|hoping|allergic|based|located|canadian|american|buying|ordering|shopping|asking|wrong|right|tomorrow|today|tonight|asap|soon|anytime|now|then|about|with|for|by|as|that|this|what|who|how|why|where)$/i;
+var NMSTOP=/(?:stop|quit|dont|don't|do not|no need|no more|enough|please not|rather you not|not necessary|cut it out|knock it off|i dislike|i hate|i dont like|i don't like|annoying)[^.!?]{0,40}(?:using|use|saying|say|calling|call|mentioning|mention|repeating|repeat|addressing|address)[^.!?]{0,25}(?:my name|me by|me)\b|why (?:do|are) you (?:keep|always|constantly)[^.!?]{0,15}(?:saying|calling|using)|my name[^.!?]{0,25}(?:stop|annoying)/;
+function nmClean(tok){tok=String(tok||"").replace(/^['\u2019-]+|['\u2019-]+$/g,"");if(tok.length<2||tok.length>20||NMBAD.test(tok)||/\d/.test(tok))return null;if(/[a-z][A-Z]/.test(tok))return tok;return tok.toLowerCase().replace(/(^|[-'\u2019])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
+function nmFind(t){t=String(t);var m=t.match(/\b(?:my name(?:['\u2019]s| is| was)?|name['\u2019]s|i go by|(?:you can |you may |just |please |pls )?call me|(?:people|everyone|everybody|friends|they|folks) calls? me)\s+(?:is\s+)?([A-Za-z][A-Za-z'\u2019-]{1,19})/i),n;
+if(m){n=nmClean(m[1]);if(n)return{n:n,s:m[0]}}
+m=t.match(/(?:^|[.!?,]\s*|\b(?:[Hh]i|[Hh]ey|[Hh]ello|[Hh]iya|[Yy]o|[Hh]owdy|[Hh]ola)[ ,!.]+)((?:[Ii]['\u2019]?m|[Ii] am)\s+([A-Z][a-z'\u2019-]{1,19}))(?=[\s.,!?]|$)/);
+if(m){n=nmClean(m[2]);if(n)return{n:n,s:m[1]}}return null}
+function nmAlone(t,s){var r=String(t).replace(s,"").toLowerCase().replace(/[^a-z ]/g," ").replace(/\b(?:hi|hey|hello|hiya|yo|howdy|hola|and|thanks|thank|you|pls|please|nice|to|meet|is|my|name|im|i|am)\b/g," ").replace(/\s+/g," ").trim();return !r||(r.split(" ").length<=1&&r.length<=3)}
+function nameFront(t){var l=String(t).toLowerCase().replace(/[\u2019\u2018]/g,"'"),f;
+if(NMSTOP.test(l)&&(/name/.test(l)||MEM.name)){MEM.noName=1;return{nm:1,a:vary("nmstop",["Of course, no problem! I\u2019ll leave your name out from here on. \uD83D\uDE42 Anything else I can help with?","Got it, I\u2019ll stop using your name. What else can I help you with?","Sure thing, no more names. \uD83D\uDE0A Is there anything else you\u2019d like to know about Kuro Grips?"]),b:[]}}
+if(/(?:forget|delete|remove|erase|clear|wipe)[^.!?]{0,20}\bname\b/.test(l)&&!/\b(?:product|brand|company|order)\b/.test(l)){var had=MEM.name;MEM.name=null;MEM.noName=0;return{nm:1,a:had?vary("nmfg",["Done, I\u2019ve forgotten your name. \uD83D\uDE42 Anything else I can help with?","Okay, your name is cleared. What else can I help you with?"]):"I don\u2019t have a name saved for you, so there\u2019s nothing to forget. Anything else I can help with?",b:[]}}
+if(/(?:what'?s|what is|whats|do you (?:know|remember)|can you (?:tell|remind) me)[^.!?]{0,25}\bmy name\b|\bwho am i\b/.test(l))return{nm:1,a:MEM.name?vary("nmask",["Your name is "+MEM.name+"! \uD83D\uDE0A","You told me it\u2019s "+MEM.name+". \uD83D\uDE42"]):"I don\u2019t think you\u2019ve told me your name yet. What should I call you?",b:[]};
+if(/(?:use|say|call)[^.!?]{0,20}(?:my name|me by name)[^.!?]{0,15}again|(?:you can|feel free to|go ahead and) (?:use|say) my name/.test(l)){if(MEM.name){MEM.noName=0;return{nm:1,a:"Happy to, "+MEM.name+"! \uD83D\uDE0A What can I help you with?",b:[]}}return{nm:1,a:"Sure! What should I call you?",b:[]}}
+f=nmFind(t);if(f){var back=MEM.noName;MEM.name=f.n;MEM.noName=0;MEM.gap=0;
+if(nmAlone(t,f.s))return{nm:1,a:back?"Thanks, "+f.n+"! I\u2019ll use your name again. \uD83D\uDE0A How can I help with Kuro Grips?":vary("nmi",["Nice to meet you, "+f.n+"! \uD83D\uDE0A How can I help with Kuro Grips today?","Great to meet you, "+f.n+"! What can I help you with?","Hi "+f.n+"! \uD83D\uDE4C Anything you\u2019d like to know about Kuro Grips?"]),b:[]};
+MEM.intro=1}
+return null}
+function nameInto(a){var m=/^([^.!?\n]{2,45}?)([.!?])(?=\s|$)/.exec(a);if(!m||m[1].indexOf(MEM.name)>-1||/[$\d]/.test(m[1]))return a;return m[1]+", "+MEM.name+a.slice(m[1].length)}
+function nameApply(t,r){if(!r||r.nm||!MEM.name)return r;
+if(MEM.intro){MEM.intro=0;MEM.gap=0;if(!r.miss)r.a=vary("nmp",["Nice to meet you, "+MEM.name+"! ","Great to meet you, "+MEM.name+"! "])+r.a;return r}
+if(MEM.noName||r.miss||/\b988\b|emergency|legal|sorry|frustrat|doctor|physio|can\u2019t|can't|cannot|unfortunately|apolog/i.test(r.a))return r;
+MEM.gap=(MEM.gap||0)+1;var gs=greetSplit(t),force=r.bye||(gs&&!gs.rest);
+if(!force&&MEM.gap<3)return r;
+var a=nameInto(r.a);if(a!==r.a){r.a=a;MEM.gap=0}return r}
 function ask(text){
+var gr0=greetReply(text);if(gr0)return Promise.resolve(gr0);
+var rx0=reactReply(text);if(rx0)return Promise.resolve(rx0);
 var cr=careReply(text);if(cr){if(/tell you a joke/.test(cr.a)){jokeMode=1;sadJ=1}return Promise.resolve(cr)}
 var lg=legalReply(text);if(lg)return Promise.resolve(lg);
+var cu=curReply(text);if(cu)return cu;
 if(!ENDPOINT)return fallback(text);
 hist.push({role:"user",content:text});var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},9000);
-return fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-10)}),signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||!d.reply)throw 0;hist.push({role:"assistant",content:d.reply});return{a:String(d.reply),b:d.handoff?["contact","email"]:[]}}).catch(function(){clearTimeout(t);return fallback(text)})}
+return fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-10)}),signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||!d.reply)throw 0;hist.push({role:"assistant",content:d.reply});return{a:String(d.reply),b:d.handoff?["contact","email"]:[],bye:isBye(text)}}).catch(function(){clearTimeout(t);return fallback(text)})}
 function fallback(text){return Promise.resolve(local(text))}
 /* ---- interface ---- */
 var btn=document.createElement("button");btn.type="button";btn.id="gcChatBtn";btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","gcChat");btn.setAttribute("aria-label","Chat with Nova, our AI assistant, online");
 btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19v1a2 2 0 0 1-2 2h-3"/><rect x="10" y="20.5" width="4" height="3" rx="1.5" fill="currentColor"/></svg><i class="gcc-on" aria-hidden="true"></i>';btn.setAttribute("title","Chat with us \u2013 we\u2019re online");
 var box=document.createElement("div");box.id="gcChat";box.setAttribute("role","dialog");box.setAttribute("aria-label","GearCertified support assistant");
-box.innerHTML='<div class="gcc-hd"><div><b>Nova</b><span><i class="gcc-dot" aria-hidden="true"></i>GearCertified AI \u00b7 Online</span></div><div class="gcc-btns"><button type="button" class="gcc-clr" aria-label="Start a new chat (clears this conversation)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>New chat</button><button type="button" class="gcc-x" aria-label="Close chat">\u00d7</button></div></div><div class="gcc-log" role="log" aria-live="polite" aria-relevant="additions"></div><div class="gcc-in"><input type="text" maxlength="300" placeholder="Ask a question" aria-label="Type your question" autocomplete="off" enterkeyhint="send"><button type="button" class="gcc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="gcc-note">Don\u2019t share personal information. Nova is AI and can make mistakes.</div>';
+box.innerHTML='<div class="gcc-hd"><div><b>Nova</b><span><i class="gcc-dot" aria-hidden="true"></i>GearCertified AI \u00b7 Online</span></div><div class="gcc-btns"><button type="button" class="gcc-clr" aria-label="Start a new chat (clears this conversation)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>New chat</button><button type="button" class="gcc-x" aria-label="Close chat">\u00d7</button></div></div><div class="gcc-log" role="log" aria-live="polite" aria-relevant="additions"></div><div class="gcc-in"><input type="text" maxlength="300" placeholder="Ask Nova anything…" aria-label="Ask Nova anything" autocomplete="off" enterkeyhint="send"><button type="button" class="gcc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="gcc-note">Don\u2019t share personal information. Nova is AI and can make mistakes.</div>';
 document.body.appendChild(box);document.body.appendChild(btn);
 var log=box.querySelector(".gcc-log"),inp=box.querySelector("input"),started=false,busy=false;
+/* ---- language: the chat follows the footer language picker (typed questions and replies are translated through Google Translate only while a non-English language is selected) ---- */
+var LMAP={"en-US":"en","en-GB":"en","ar":"ar","zh-CN":"zh-CN","da":"da","nl":"nl","fi":"fi","fr":"fr","de":"de","hi":"hi","id":"id","it":"it","ja":"ja","ko":"ko","nb":"no","pl":"pl","pt-BR":"pt","ru":"ru","es":"es","sv":"sv","tr":"tr","uk":"uk","vi":"vi"},LANG="en",TC={},GEN=0,LTOK=0,PEND=null;
+try{var svL=localStorage.getItem("gc_lang");if(svL)LANG=LMAP[svL]||"en"}catch(x){}
+box.setAttribute("translate","no");box.classList.add("notranslate");btn.setAttribute("translate","no");btn.classList.add("notranslate");inp.setAttribute("dir","auto");
+function tr(text,to,from){
+if(!text||to===from)return Promise.resolve(text);
+var key=from+">"+to+"|"+text;if(TC[key])return Promise.resolve(TC[key]);
+if(!window.fetch)return Promise.resolve(text);
+var keep=[],t=String(text).replace(new RegExp("[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+|Kuro Grips|GearCertified|Nova\\b"+(MEM.name?"|"+MEM.name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"):""),"g"),function(m){keep.push(m);return"QZ"+(keep.length-1)+"Q"});
+var c=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(c)c.abort()},6000);
+return fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl="+from+"&tl="+to+"&dt=t&q="+encodeURIComponent(t),c?{signal:c.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){clearTimeout(tm);var o=((j&&j[0])||[]).map(function(x){return x[0]||""}).join("");if(!o)return text;o=o.replace(/QZ\s*(\d+)\s*Q/g,function(m,i){return keep[+i]!==undefined?keep[+i]:m});TC[key]=o;return o}).catch(function(){clearTimeout(tm);return text})}
+function lbl(e,en){e.dataset.en=en;e.textContent=en;var l=LANG;if(l==="en")return;tr(en,l,"en").then(function(x){if(LANG===l&&e.dataset.en===en)e.textContent=x})}
+function retr(m){var l=LANG,en=m.dataset.en;if(!en)return;if(l==="en"){m.textContent=en;return}tr(en,l,"en").then(function(x){if(LANG===l&&m.dataset.en===en)m.textContent=x})}
+function setUI(){var k=++LTOK,S=[
+["GearCertified AI \u00b7 Online",function(x){box.querySelector(".gcc-hd span").lastChild.textContent=x}],
+["New chat",function(x){box.querySelector(".gcc-clr").lastChild.textContent=x}],
+["Start a new chat (clears this conversation)",function(x){box.querySelector(".gcc-clr").setAttribute("aria-label",x)}],
+["Close chat",function(x){box.querySelector(".gcc-x").setAttribute("aria-label",x)}],
+["Ask Nova anything\u2026",function(x){inp.placeholder=x}],
+["Ask Nova anything",function(x){inp.setAttribute("aria-label",x)}],
+["Send",function(x){box.querySelector(".gcc-send").setAttribute("aria-label",x)}],
+["Don\u2019t share personal information. Nova is AI and can make mistakes.",function(x){box.querySelector(".gcc-note").textContent=x}],
+["GearCertified support assistant",function(x){box.setAttribute("aria-label",x)}],
+["Chat with Nova, our AI assistant, online",function(x){btn.setAttribute("aria-label",x)}],
+["Chat with us \u2013 we\u2019re online",function(x){btn.setAttribute("title",x)}]];
+S.forEach(function(it){tr(it[0],LANG,"en").then(function(x){if(k===LTOK)it[1](x)})})}
+function setLang(code){LANG=LMAP[code]||"en";box.classList.toggle("gcc-xl",LANG!=="en");box.setAttribute("lang",LANG);setUI();
+Array.prototype.forEach.call(log.querySelectorAll(".gcc-m.bot"),retr);
+Array.prototype.forEach.call(log.querySelectorAll("[data-en]"),function(e){if(!e.classList.contains("gcc-m"))lbl(e,e.dataset.en)})}
+document.addEventListener("gc:language",function(e){setLang(e.detail&&e.detail.lang)});
+if(LANG!=="en"){box.classList.add("gcc-xl");box.setAttribute("lang",LANG);setUI()}
+function lockChat(){locked=1;inp.value="";inp.disabled=true;box.querySelector(".gcc-send").disabled=true;inp.placeholder="This chat has ended";tr("This chat has ended",LANG,"en").then(function(x){if(locked)inp.placeholder=x});
+var w=document.createElement("div");w.className="gcc-acts";var b=document.createElement("button");b.type="button";b.className="gcc-a pri";lbl(b,"Start a new chat");b.addEventListener("click",clearChat);w.appendChild(b);log.appendChild(w);bottom();try{b.focus({preventScroll:true})}catch(x){}}
+/* ---- end-of-chat feedback, one step at a time: 1) star rating, 2) what could be improved, 3) consent to use the chat log. Every step is optional. ---- */
+function feedback(){if(fbShown)return;fbShown=1;
+var dv=document.createElement("div");dv.className="gcc-end";lbl(dv,"This conversation has ended");log.appendChild(dv);
+var w=document.createElement("div");w.className="gcc-fb";w.setAttribute("role","group");log.appendChild(w);
+var rate=0,improve="";
+function head(a,b){var h=document.createElement("div"),t=document.createElement("b");h.appendChild(t);lbl(t,a);if(b){var u=document.createElement("small");h.appendChild(u);lbl(u,b)}return h}
+function btn(en,pri,f){var e=document.createElement("button");e.type="button";e.className="gcc-a"+(pri?" pri":"");lbl(e,en);e.addEventListener("click",f);return e}
+function row(){var r=document.createElement("div");r.className="gcc-fbb";for(var i=0;i<arguments.length;i++)r.appendChild(arguments[i]);return r}
+function put(){w.innerHTML="";for(var i=0;i<arguments.length;i++)w.appendChild(arguments[i]);bottom()}
+function thanks(en){var m=document.createElement("div");m.className="gcc-m bot";m.setAttribute("dir","auto");log.appendChild(m);lbl(m,en);m.dataset.en=en;bottom()}
+function step1(){var sb=[],st=document.createElement("div"),lock=0;st.className="gcc-st";st.setAttribute("role","radiogroup");st.setAttribute("aria-label","Rating out of 5");
+for(var i=1;i<=5;i++)(function(i){var b=document.createElement("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked","false");b.setAttribute("aria-label",i+" out of 5");b.textContent="\u2606";
+b.addEventListener("click",function(){if(lock)return;lock=1;rate=i;sb.forEach(function(x,j){x.textContent=j<i?"\u2605":"\u2606";x.setAttribute("aria-checked",j===i-1?"true":"false")});setTimeout(step2,350)});sb.push(b);st.appendChild(b)})(i);
+put(head("How was your chat with Nova?","Tap a star to rate it out of 5."),st,row(btn("No thanks",0,function(){w.remove();lockChat()})))}
+function step2(){var ta=document.createElement("textarea");ta.maxLength=500;ta.rows=3;ta.setAttribute("dir","auto");ta.placeholder="Tell us what we could do better";ta.setAttribute("aria-label",ta.placeholder);
+tr(ta.placeholder,LANG,"en").then(function(x){ta.placeholder=x;ta.setAttribute("aria-label",x)});
+put(head("What could be improved?"),ta,row(btn("Next",1,function(){improve=ta.value.trim();step3()}),btn("Skip",0,function(){improve="";step3()})))}
+function step3(){put(head("Can we use this chat to improve Nova?","GearCertified may use your chat log to improve the chat experience."),row(btn("Yes, that\u2019s fine",1,function(){done(true)}),btn("No thanks",0,function(){done(false)})))}
+function done(c){var p={rating:rate||null,improve:improve,chatLogConsent:c,lang:LANG,time:new Date().toISOString()};
+if(c)p.chatLog=LOGT.slice();
+var FB=window.GC_FEEDBACK_ENDPOINT||"";
+if(FB){try{fetch(FB,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p),keepalive:true}).catch(function(){})}catch(x){}}
+else{var body="Rating: "+(rate?rate+"/5":"(not given)")+"\nWhat could be improved: "+(improve||"(none)")+"\nChat log use permitted: "+(c?"yes":"no");
+if(p.chatLog)body+="\n\n--- Chat log ---\n"+p.chatLog.map(function(m){return(m.role==="user"?"Visitor: ":"Nova: ")+m.text}).join("\n");
+var a=document.createElement("a");a.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Chat feedback"+(rate?": "+rate+"/5":""))+"&body="+encodeURIComponent(body.slice(0,1500));a.style.display="none";document.body.appendChild(a);a.click();a.remove()}
+w.remove();thanks(c?"Thank you for your feedback! \uD83D\uDE4F I\u2019ll make sure it helps us improve the chat.":"Thank you for your feedback! \uD83D\uDE4F");lockChat()}
+step1()}
+function greet(){var g="\uD83D\uDC4B Hi there! I\u2019m Nova, your AI virtual assistant. How can I help you today?",l=LANG,gen=GEN;if(l==="en"){msg(g,"bot");chips();return}
+tr(g,l,"en").then(function(x){if(gen!==GEN)return;msg(x,"bot",g);chips()})}
 function bottom(){log.scrollTop=log.scrollHeight}
-function msg(t,who){var m=document.createElement("div");m.className="gcc-m "+who;m.textContent=t;log.appendChild(m);bottom();return m}
+function msg(t,who,en){LOGT.push({role:who==="bot"?"assistant":"user",text:who==="bot"?(en||t):t});var m=document.createElement("div");m.className="gcc-m "+who;m.textContent=t;m.setAttribute("dir","auto");if(who==="bot")m.dataset.en=en||t;log.appendChild(m);bottom();return m}
 var MQ=window.matchMedia?window.matchMedia("(max-width:700px)"):{matches:false};
-function fit(){var vv=window.visualViewport,on=MQ.matches&&box.classList.contains("open");document.documentElement.classList.toggle("gc-chat-open",on);if(on){document.documentElement.style.overflow="hidden";if(vv){var h=Math.min(560,vv.height-40);box.style.height=h+"px";box.style.bottom="auto";box.style.top=(vv.offsetTop+vv.height-h-24)+"px"}bottom()}else{document.documentElement.style.overflow="";box.style.height="";box.style.top="";box.style.bottom=""}}
+function fit(){var vv=window.visualViewport,on=MQ.matches&&box.classList.contains("open");document.documentElement.classList.toggle("gc-chat-open",on);if(on){document.documentElement.style.overflow="hidden";if(vv){var kb=window.innerHeight-vv.height>120;box.classList.toggle("gc-kb",kb);var h=kb?vv.height-12:Math.min(560,vv.height-40);box.style.height=h+"px";box.style.bottom="auto";box.style.top=kb?(vv.offsetTop+6)+"px":(vv.offsetTop+vv.height-h-24)+"px"}bottom()}else{box.classList.remove("gc-kb");document.documentElement.style.overflow="";box.style.height="";box.style.top="";box.style.bottom=""}}
 if(window.visualViewport){window.visualViewport.addEventListener("resize",fit);window.visualViewport.addEventListener("scroll",fit)}
 if(MQ.addEventListener)MQ.addEventListener("change",fit);
 function close(f){box.classList.remove("open");fit();btn.setAttribute("aria-expanded","false");if(f!==false)btn.focus()}
 function acts(list){list=(list||[]).map(function(x){return typeof x==="string"?A[x]:x}).filter(Boolean);if(!list.length)return;
 var w=document.createElement("div");w.className="gcc-acts";
-list.forEach(function(a){var e;if(a.c){e=document.createElement("button");e.type="button";e.addEventListener("click",function(){var el=e;if(el.dataset.busy)return;var lab=el.innerHTML,al=el.getAttribute("aria-label");el.dataset.busy="1";function done(){el.textContent="Copied \u2713";el.setAttribute("aria-label","Copied "+a.c);setTimeout(function(){el.innerHTML=lab;el.setAttribute("aria-label",al);delete el.dataset.busy},2000)}function fb(){var t=document.createElement("textarea");t.value=a.c;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(x){}t.remove();done()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a.c).then(done,fb)}else fb()})}else if(a.h){e=document.createElement("a");e.href=a.h;if(a.x){e.target="_blank";e.rel="noopener noreferrer"}}else{e=document.createElement("button");e.type="button";e.addEventListener("click",function(){if(!a.k)close(false);a.f()})}
-e.className="gcc-a"+(a.p?" pri":"");if(a.c){e.className+=" gcc-copy";e.setAttribute("aria-label","Copy "+a.c+" to clipboard");e.innerHTML='<span></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';e.firstChild.textContent=a.c}else e.textContent=a.l;w.appendChild(e)});log.appendChild(w);bottom()}
+list.forEach(function(a){var e;if(a.c){e=document.createElement("button");e.type="button";e.addEventListener("click",function(){var el=e;if(el.dataset.busy)return;var lab=el.innerHTML,al=el.getAttribute("aria-label");el.dataset.busy="1";function done(){el.textContent="Copied \u2713";el.setAttribute("aria-label","Copied "+a.c);setTimeout(function(){el.innerHTML=lab;el.setAttribute("aria-label",al);delete el.dataset.busy},2000)}function fb(){var t=document.createElement("textarea");t.value=a.c;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(x){}t.remove();done()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a.c).then(done,fb)}else fb()})}else if(a.h){e=document.createElement("a");e.href=a.h;if(a.x){e.target="_blank";e.rel="noopener noreferrer"}}else{e=document.createElement("button");e.type="button";e.addEventListener("click",function(){if(!a.k)close(false);PEND=e.textContent;try{a.f()}finally{PEND=null}})}
+e.className="gcc-a"+(a.p?" pri":"");if(a.c){e.className+=" gcc-copy";e.setAttribute("aria-label","Copy "+a.c+" to clipboard");e.innerHTML='<span></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';e.firstChild.textContent=a.c}else lbl(e,a.l);w.appendChild(e)});log.appendChild(w);bottom()}
 function chips(){var w=document.createElement("div");w.className="gcc-acts";w.dataset.chips="1";
-["What\u2019s the price?","When do they launch?","What\u2019s in the box?","Will they fit me?"].forEach(function(q){var e=document.createElement("button");e.type="button";e.className="gcc-a";e.textContent=q;e.addEventListener("click",function(){send(q)});w.appendChild(e)});log.appendChild(w);bottom()}
-function send(text){text=(text||inp.value).trim();if(!text||busy)return;inp.value="";
+["What\u2019s the price?","When do they launch?","What\u2019s in the box?","Will they fit me?"].forEach(function(q){var e=document.createElement("button");e.type="button";e.className="gcc-a";lbl(e,q);e.addEventListener("click",function(){send(q,e.textContent)});w.appendChild(e)});log.appendChild(w);bottom()}
+function send(text,shown){text=(text||inp.value).trim();if(!text||busy||locked)return;inp.value="";shown=shown||PEND;
 Array.prototype.forEach.call(log.querySelectorAll(".gcc-acts"),function(x){if(x.dataset.chips)x.remove()});
-msg(text,"me");busy=true;var d=document.createElement("div");d.className="gcc-dots";d.innerHTML="<i></i><i></i><i></i>";log.appendChild(d);bottom();
-var t0=Date.now();ask(text).then(function(r){var wait=Math.max(0,500-(Date.now()-t0));setTimeout(function(){d.remove();msg(r.a,"bot");acts(r.b);busy=false;bottom()},wait)})}
+msg(shown||text,"me");busy=true;var d=document.createElement("div");d.className="gcc-dots";d.innerHTML="<i></i><i></i><i></i>";log.appendChild(d);bottom();
+var t0=Date.now(),l=LANG,gen=GEN;(l==="en"||shown?Promise.resolve(text):tr(text,"en","auto")).then(function(en){return Promise.resolve(nameFront(en)||ask(en)).then(function(r){if(r&&!r.bye&&isBye(en)){r={a:pick(["Thanks for stopping by! Reach out any time.","Take care, and happy lifting! \uD83D\uDCAA","Bye for now! I\u2019m here whenever you need me."]),b:[],bye:1}}return nameApply(en,r)})}).then(function(r){if(l==="en")return{r:r,x:r.a};return tr(r.a,l,"en").then(function(x){return{r:r,x:x}})}).then(function(o){var wait=Math.max(0,500-(Date.now()-t0));setTimeout(function(){if(gen!==GEN)return;d.remove();msg(LANG===l?o.x:o.r.a,"bot",o.r.a);LB=o.r.a;if(LANG!==l)retr(log.lastChild);acts(o.r.b);busy=false;bottom();if(o.r.bye){var g2=GEN;setTimeout(function(){if(g2===GEN)feedback()},700)}},wait)})}
 function open(){box.classList.add("open");fit();btn.setAttribute("aria-expanded","true");
-if(!started){started=true;msg("👋 Hi there! I\u2019m Nova, your AI virtual assistant. How can I help you today?","bot");chips()}
+if(!started){started=true;greet()}
 setTimeout(function(){inp.focus()},50)}
 btn.addEventListener("click",function(){box.classList.contains("open")?close():open()});
-function clearChat(){log.innerHTML="";hist.length=0;jokeMode=0;sadJ=0;jokeQ.length=0;lastJE="";expN=0;jc=0;CTX={last:null,seen:[]};memReset();busy=false;inp.value="";msg("👋 Hi there! I\u2019m Nova, your AI virtual assistant. How can I help you today?","bot");chips();inp.focus()}
+function clearChat(){GEN++;LB="";LOGT=[];fbShown=0;locked=0;inp.disabled=false;box.querySelector(".gcc-send").disabled=false;setUI();log.innerHTML="";hist.length=0;jokeMode=0;sadJ=0;jokeQ.length=0;lastJE="";expN=0;jc=0;CTX={last:null,seen:[]};memReset();busy=false;inp.value="";greet();inp.focus()}
 box.querySelector(".gcc-clr").addEventListener("click",clearChat);
 box.querySelector(".gcc-x").addEventListener("click",function(){close()});
 box.querySelector(".gcc-send").addEventListener("click",function(){send()});
