@@ -237,6 +237,22 @@ html body .revs .rev .st,html body .rev .st,html body .rev-list .rev .st{color:v
 html body .revs .rev .st .off,html body .rev .st .off{opacity:.28}
 .rvm .rvm-stars button{color:var(--gc-star)}
 </style>
+<style id="gc-hero-natural">
+@media (max-width:700px){
+html body .hero{min-height:calc(100svh - var(--gc-hh,96px) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+html body .hero .hero-grid{--gs:min(100vw - 48px,460px,100svh - var(--gc-hh,96px) - 324px)}
+html body .hero .hero-grid .shot{max-width:var(--gs);min-width:0}
+html body .hero .hero-grid .shot .gc-dots{position:absolute;left:0;right:0;top:calc(var(--gs) - 16px);bottom:auto;margin:0;gap:5px;z-index:3;pointer-events:none}
+html body .hero .hero-grid .shot .gc-dots>*{pointer-events:auto;width:14px;height:2px;border-radius:2px;background:#0b0b0b;opacity:.16;transform:none;transition:opacity .2s,width .25s}
+html body .hero .hero-grid .shot .gc-dots>*::before{inset:-12px -3px}
+html body .hero .hero-grid .shot .gc-dots>*.on{width:24px;opacity:.8;transform:none}
+html body .hero .hero-actions{position:sticky;bottom:0;z-index:6;margin-top:auto;padding:14px 0 calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--white) 72%,rgba(255,255,255,0))}
+html body #stkIn .stk-c{font-size:1.38rem;gap:6px}
+@media (max-width:360px){html body #stkIn .stk-c{font-size:1.1rem;gap:4px}}
+html[style*="--gc-chat-b"] body #gcChatBtn,html[style*="--gc-chat-b"] body #a11yBtn{bottom:calc(var(--gc-chat-b) + 40px)!important}
+html[data-theme="dark"] body .hero .hero-actions{background:linear-gradient(to top,#101218 72%,rgba(16,18,24,0))}
+}
+</style>
 <style id="gc-verified-badge">
 html body .revs .rev-by .rev-ver{align-self:flex-start;gap:5px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1;color:#000;white-space:nowrap}
 html body .revs .rev-ver svg{width:14px;height:14px}
