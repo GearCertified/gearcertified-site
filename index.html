@@ -2665,7 +2665,7 @@ put(head("What could be improved?"),ta,row(btn("Next",1,function(){improve=ta.va
 function step3(){put(head("Can we use this chat to improve Nova?","GearCertified may use your chat log to improve the chat experience."),row(btn("Yes, that\u2019s fine",1,function(){done(true)}),btn("No thanks",0,function(){done(false)})))}
 function done(c){var p={rating:rate||null,improve:improve,chatLogConsent:c,lang:LANG,time:new Date().toISOString()};
 if(c)p.chatLog=LOGT.slice();
-var FB=window.GC_FEEDBACK_ENDPOINT||"https://script.google.com/macros/s/AKfycbwsLth6rguNdrgSmX9Juw5_BhfsReuU3IFicyr_PRUpmfGR5bUpZGtAYYFqTCXKhi44/exec";
+var FB=window.GC_FEEDBACK_ENDPOINT||"https://script.google.com/macros/s/AKfycbxNC6SVFxCZP6-8DBxPkqLmBG2bUnQcZ3icuGdL294hy_K0cu3MrA8vAc1_Y_c2kroi/exec";
 if(FB){try{fetch(FB,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p),keepalive:true}).catch(function(){})}catch(x){}}
 else{var body="Rating: "+(rate?rate+"/5":"(not given)")+"\nWhat could be improved: "+(improve||"(none)")+"\nChat log use permitted: "+(c?"yes":"no");
 if(p.chatLog)body+="\n\n--- Chat log ---\n"+p.chatLog.map(function(m){return(m.role==="user"?"Visitor: ":"Nova: ")+m.text}).join("\n");
