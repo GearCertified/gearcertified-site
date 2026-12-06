@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://challenges.cloudflare.com https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com https://translate.googleapis.com https://open.er-api.com https://latest.currency-api.pages.dev https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://accounts.google.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://challenges.cloudflare.com https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://accounts.google.com https://translate.googleapis.com https://open.er-api.com https://latest.currency-api.pages.dev https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://accounts.google.com https://challenges.cloudflare.com https://drive.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GearCertified | Premium Lifting Gear &amp; Training Essentials</title>
@@ -903,7 +903,7 @@ var by=document.createElement("div");by.className="rev-by";var nm=String(r.n||""
 var n=Math.max(0,Math.min(5,Math.round(+r.s||5))),top=document.createElement("div");top.className="rev-top";
 var st=a(top,"div","","st");st.setAttribute("role","img");st.setAttribute("aria-label","Rated "+n+" out of 5");
 a(st,"span",new Array(n+1).join("\u2605"));a(st,"span",new Array(6-n).join("\u2605"),"off");var dm=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(r.d||""));if(dm){var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],mi=+dm[2]-1;if(mi>=0&&mi<12)a(top,"span",MN[mi]+" "+(+dm[3])+", "+dm[1],"rev-dt")}c.appendChild(top);
-if(r.h)a(c,"h3",r.h);a(c,"p",r.t||"");if(r.m&&r.m.length){var md=document.createElement("div");md.className="rev-media";r.m.slice(0,5).forEach(function(x){var u=x&&String(x.u||"");if(!/^https:\/\//.test(u))return;var l=document.createElement("a");var gm=/^https:\/\/drive\.google\.com\/uc\?export=download&id=([\w-]+)$/.exec(u);l.href=gm?"https://drive.google.com/file/d/"+gm[1]+"/view":u;l.target="_blank";l.rel="noopener";var vid=x.t==="video";if(vid){l.className="vid";var v=document.createElement("video");v.muted=true;v.preload="metadata";v.src=u+"#t=0.1";l.appendChild(v)}else{var im=document.createElement("img");im.loading="lazy";im.alt="Photo from this review";im.src=u;l.appendChild(im)}l.setAttribute("aria-label",vid?"Open review video":"Open review photo");md.appendChild(l)});if(md.children.length)c.appendChild(md)}
+if(r.h)a(c,"h3",r.h);a(c,"p",r.t||"");if(r.m&&r.m.length){var md=document.createElement("div");md.className="rev-media";r.m.slice(0,5).forEach(function(x){var u=x&&String(x.u||"");if(!/^https:\/\//.test(u))return;var l=document.createElement("a");var gm=/^https:\/\/drive\.google\.com\/uc\?export=download&id=([\w-]+)$/.exec(u);l.href=gm?"https://drive.google.com/file/d/"+gm[1]+"/view":u;l.target="_blank";l.rel="noopener";var vid=x.t==="video";if(vid){l.className="vid";if(gm){var vi=document.createElement("img");vi.loading="lazy";vi.alt="Video from this review";vi.src="https://drive.google.com/thumbnail?id="+gm[1]+"&sz=w320";vi.onerror=function(){this.remove();l.style.background="#222"};l.appendChild(vi)}else{var v=document.createElement("video");v.muted=true;v.preload="metadata";v.src=u+"#t=0.1";l.appendChild(v)}}else{var im=document.createElement("img");im.loading="lazy";im.alt="Photo from this review";im.src=u;l.appendChild(im)}l.setAttribute("aria-label",vid?"Open review video":"Open review photo");md.appendChild(l)});if(md.children.length)c.appendChild(md)}
 revCards.push(c)});rs.hidden=false;
 /* build the endless horizontal strip: one set of cards (repeated until it is wider than the screen), duplicated once so the loop is seamless */
 function revBuild(){if(rg.hidden){window.GCRD=1;return}window.GCRD=0;window.GCRW=rg.clientWidth;rg.textContent="";var cw=rg.clientWidth||innerWidth,track=document.createElement("div"),s1=document.createElement("div"),g=0;track.className="rev-track";s1.className="rev-set";
@@ -3162,5 +3162,34 @@ window.addEventListener("load",function(){[0,350,900].forEach(function(ms){setTi
 })();
 </script>
 <style id="gc-rvm-consent">html body .rvm-bg .rvm label.rvm-consent{display:flex;flex-direction:row;align-items:flex-start;gap:10px;margin:14px 0 4px;font-size:.84rem;font-weight:400;line-height:1.45;text-transform:none;letter-spacing:0}html body .rvm-bg .rvm label.rvm-consent input{position:static;flex:none;width:20px;height:20px;min-height:0;margin:1px 0 0;padding:0}html body .rvm-bg .rvm label.rvm-consent span{flex:1;min-width:0}.rvm-consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:.84rem;line-height:1.45;color:var(--muted);cursor:pointer}.rvm-consent input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#000;cursor:pointer}.rvm-consent a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}.rvm-consent.bad{color:#b00020}.rvm-consent input:focus-visible{outline:2px solid #111;outline-offset:2px}html body #docBg{z-index:260}html body .doc{z-index:270}</style>
+<style id="gc-lb">
+.gclb{position:fixed;inset:0;z-index:2147483200;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:56px 16px 20px}
+.gclb[hidden],.gclb-b[hidden]{display:none}
+.gclb-st{width:min(92vw,1000px);height:min(82vh,780px);display:flex;align-items:center;justify-content:center}
+.gclb-st img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;display:block}
+.gclb-st iframe,.gclb-st video{width:100%;height:100%;border:0;border-radius:10px;background:#000;display:block}
+.gclb-b{position:fixed;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:1}
+.gclb-b:hover,.gclb-b:focus-visible{background:rgba(255,255,255,.32)}
+.gclb-x{top:max(10px,env(safe-area-inset-top));right:12px}.gclb-p{left:10px;top:50%;margin-top:-22px}.gclb-n{right:10px;top:50%;margin-top:-22px}
+</style>
+<script>
+(function(){
+var bg,st,items=[],idx=0,last=null;
+function build(){if(bg)return;bg=document.createElement("div");bg.className="gclb";bg.hidden=true;bg.setAttribute("role","dialog");bg.setAttribute("aria-modal","true");bg.setAttribute("aria-label","Review photo or video");
+bg.innerHTML='<button type="button" class="gclb-b gclb-x" aria-label="Close">&times;</button><button type="button" class="gclb-b gclb-p" aria-label="Previous">&#8249;</button><div class="gclb-st"></div><button type="button" class="gclb-b gclb-n" aria-label="Next">&#8250;</button>';
+document.body.appendChild(bg);st=bg.querySelector(".gclb-st");
+bg.querySelector(".gclb-x").onclick=close;bg.querySelector(".gclb-p").onclick=function(){go(-1)};bg.querySelector(".gclb-n").onclick=function(){go(1)};
+bg.addEventListener("click",function(e){if(e.target===bg||e.target===st)close()});
+document.addEventListener("keydown",function(e){if(bg.hidden)return;if(e.key==="Escape"){e.stopPropagation();close()}else if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1)},true)}
+function show(){st.innerHTML="";var it=items[idx],m=/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)\/view$/.exec(it.href),el;
+if(it.vid){if(m){el=document.createElement("iframe");el.src="https://drive.google.com/file/d/"+m[1]+"/preview";el.allow="autoplay; fullscreen";el.setAttribute("allowfullscreen","");el.title="Review video"}else{el=document.createElement("video");el.src=it.href;el.controls=true;el.autoplay=true;el.setAttribute("playsinline","")}}
+else{el=document.createElement("img");el.src=it.href;el.alt="Photo from this review"}
+st.appendChild(el);bg.querySelector(".gclb-p").hidden=bg.querySelector(".gclb-n").hidden=items.length<2}
+function go(d){if(items.length<2)return;idx=(idx+d+items.length)%items.length;show()}
+function open(a){build();items=[].map.call(a.parentNode.querySelectorAll("a"),function(x){return{href:x.href,vid:x.classList.contains("vid")}});idx=[].indexOf.call(a.parentNode.querySelectorAll("a"),a);last=document.activeElement;show();bg.hidden=false;document.body.style.overflow="hidden";bg.querySelector(".gclb-x").focus()}
+function close(){if(!bg)return;st.innerHTML="";bg.hidden=true;document.body.style.overflow="";if(last&&last.focus)try{last.focus({preventScroll:true})}catch(x){}}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".rev-media a");if(!a)return;e.preventDefault();e.stopPropagation();open(a)},true);
+})();
+</script>
 </body>
 </html>
