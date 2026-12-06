@@ -190,7 +190,7 @@
 </style>
 <style id="gc-ann-static">/* announcement bar is text only, not clickable */html:not(#a):not(#b) .ann-wrap .ann-link,html:not(#a):not(#b) .ann-wrap .ann-link:hover{cursor:default!important;opacity:1!important}</style>
 <style id="gc-mobile-price">.stk-p{display:none}@media (max-width:700px){html body #stkIn .stk-p{display:block;font:700 1.05rem/1 Archivo,system-ui,sans-serif;font-stretch:112.5%;letter-spacing:.01em;color:#111}html body #stkIn:not(.live) .stk-l{display:none}}</style>
-<style>#drawer .dn-ic{border-color:#16a34a;color:#16a34a;background:#f0fdf4}</style>
+<style>#drawer .dn-ic{border-color:#16a34a;color:#16a34a;background:#f0fdf4}.gc-spin{display:inline-block;flex:none;width:1em;height:1em;margin-right:.6em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:gcSpin .7s linear infinite;vertical-align:-.15em}@keyframes gcSpin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.gc-spin{animation-duration:2.4s}}[aria-busy="true"]{cursor:progress}</style>
 <script>
 /* GearCertified signup client. Talks only to the NEW signup script (not Nova or reviews).
    Paste your two values below after you deploy the script and create the Turnstile widget. */
@@ -219,6 +219,8 @@ return pre.then(function(cf){return call({action:"subscribe",email:rec.email,tok
 function remove(email,token){return call({action:"remove",email:email,token:token})}
 function check(email,token){return call({action:"check",email:email,token:token})}
 return{subscribe:subscribe,remove:remove,check:check,newToken:newToken}})();
+/* shows a spinner + label inside a button while it waits, and puts the original label back after */
+window.gcBusy=function(el,on,txt){if(!el)return;if(on){if(el.__gcH===undefined)el.__gcH=el.innerHTML;el.innerHTML='<span class="gc-spin" aria-hidden="true"></span><span>'+(txt||"Signing you up\u2026")+'</span>';el.setAttribute("aria-busy","true")}else if(el.__gcH!==undefined){el.innerHTML=el.__gcH;el.__gcH=undefined;el.removeAttribute("aria-busy")}};
 </script>
 </head>
 <body>
@@ -546,7 +548,7 @@ dbg.onclick=closeD;
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(shEl.classList.contains("open")){closeSh()}else if(dr.classList.contains("open")){closeD()}}});
 function nudge(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}
 /* shared by the email form and the Google button: stores consent, sends the signup, shows the confirmation */
-function finishSignup(em,method,proof,busy){var err=document.getElementById("dErr");err.textContent="";var rec=recordConsent(em,method,proof);function done(){try{localStorage.setItem("gc_signed_up",JSON.stringify({v:2,email:em,token:window.GC_TOK||"",at:new Date().toISOString()}))}catch(x){}var pr=document.querySelector(".promo");if(pr)pr.hidden=true;emailEl.value="";document.getElementById("dConsent").checked=false;document.getElementById("gcNote").hidden=true;if(window.gcMarkSignedUp)window.gcMarkSignedUp();showPane("coupons");if(!dr.classList.contains("open")){openD();showPane("coupons")}setNotch();dr.scrollTop=0;var xb=dr.querySelector("#dDone .tk-skip");if(xb)xb.focus({preventScroll:true})}var hk=window.GC_AUTH&&window.GC_AUTH.subscribe;busy.forEach(function(b){b.disabled=true});GCSIGN.subscribe(rec).then(function(){if(typeof hk==="function")return hk(em)}).then(done,function(er){err.textContent=(er&&er.message)||"Something went wrong. Please try again."}).then(function(){busy.forEach(function(b){b.disabled=false})})}
+function finishSignup(em,method,proof,busy){var err=document.getElementById("dErr");err.textContent="";var rec=recordConsent(em,method,proof);function done(){try{localStorage.setItem("gc_signed_up",JSON.stringify({v:2,email:em,token:window.GC_TOK||"",at:new Date().toISOString()}))}catch(x){}var pr=document.querySelector(".promo");if(pr)pr.hidden=true;emailEl.value="";document.getElementById("dConsent").checked=false;document.getElementById("gcNote").hidden=true;if(window.gcMarkSignedUp)window.gcMarkSignedUp();showPane("coupons");if(!dr.classList.contains("open")){openD();showPane("coupons")}setNotch();dr.scrollTop=0;var xb=dr.querySelector("#dDone .tk-skip");if(xb)xb.focus({preventScroll:true})}var hk=window.GC_AUTH&&window.GC_AUTH.subscribe;busy.forEach(function(b){b.disabled=true;gcBusy(b,true)});GCSIGN.subscribe(rec).then(function(){if(typeof hk==="function")return hk(em)}).then(done,function(er){err.textContent=(er&&er.message)||"Something went wrong. Please try again."}).then(function(){busy.forEach(function(b){b.disabled=false;gcBusy(b,false)})})}
 document.getElementById("signup").addEventListener("submit",function(e){e.preventDefault();var err=document.getElementById("dErr"),em=emailEl.value.trim(),btn=document.getElementById("dSubmit");var ev=checkEmail(em);if(ev){err.textContent=ev;nudge(emailEl);emailEl.focus();return}err.textContent="";finishSignup(em,"email",null,[btn])});
 /* the two email fields: typing and browser autofill are allowed; paste, copy, cut and drag-drop are blocked */
 [emailEl].forEach(function(el){var lenient=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);["paste","copy","cut","drop","dragstart","contextmenu"].forEach(function(t){el.addEventListener(t,function(e){if(!lenient)e.preventDefault()})});el.addEventListener("beforeinput",function(e){if(lenient)return;var t=e.inputType||"";if(t==="insertFromPaste"||t==="insertFromPasteAsQuotation"||t==="insertFromDrop"||t==="insertFromYank"||t==="deleteByCut")e.preventDefault()});el.addEventListener("keydown",function(e){if(lenient)return;var k=(e.key||"").toLowerCase();if(((e.ctrlKey||e.metaKey)&&(k==="v"||k==="c"||k==="x"||k==="insert"))||(e.shiftKey&&(k==="insert"||k==="delete")))e.preventDefault()});el.addEventListener("input",function(){document.getElementById("dErr").textContent=""})});
@@ -932,8 +934,8 @@ function say(t,bad){msg.className="fsub-msg"+(bad?" err":"");msg.textContent=t}
 f.addEventListener("submit",function(e){e.preventDefault();say("");if(hp.value)return;var a=em.value.trim();
 if(!a){say("Please enter your email address.",1);em.focus();return}
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a)){say("Please enter a valid email address.",1);em.focus();return}
-btn.disabled=true;
-GCSIGN.subscribe({email:a,token:GCSIGN.newToken(),source:"footer",method:"email",marketing:true,policyVersion:"2026-12-06.1",hp:hp.value}).then(function(){say("Thank you for subscribing!");em.value=""},function(er){say((er&&er.message)||"Sorry, we could not sign you up. Please try again.",1)}).then(function(){btn.disabled=false})})})();
+btn.disabled=true;gcBusy(btn,true,"Subscribing\u2026");
+GCSIGN.subscribe({email:a,token:GCSIGN.newToken(),source:"footer",method:"email",marketing:true,policyVersion:"2026-12-06.1",hp:hp.value}).then(function(){say("Thank you for subscribing!");em.value=""},function(er){say((er&&er.message)||"Sorry, we could not sign you up. Please try again.",1)}).then(function(){btn.disabled=false;gcBusy(btn,false)})})})();
 </script>
 <script>
 (function(){var KEY="gc_lang",btn=document.getElementById("langBtn"),menu=document.getElementById("langList"),flagEl=document.getElementById("langFlag"),lbl=document.getElementById("langLbl");
