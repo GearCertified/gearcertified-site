@@ -2921,15 +2921,40 @@ function showG(){var g=$("#rvmPG");if(!g)return;var sp=g.querySelector(".av");sp
 function setRate(n){rate=n;[].forEach.call($(".rvm-stars").children,function(b,i){b.classList.toggle("on",i<n);b.setAttribute("aria-checked",i+1===n?"true":"false")})}
 function fmtOrd(v){var d=String(v||"").replace(/\D/g,"").slice(0,17),o=d.slice(0,3);if(d.length>3)o+="-"+d.slice(3,10);if(d.length>10)o+="-"+d.slice(10);return o}
 function hasVideo(){return media.some(function(m){return m.type==="video"})}
-function paint(){var ml=$("#rvmML");ml.textContent="";media.forEach(function(m,i){var d=document.createElement("div");d.className="rvm-th";if(!m.url){d.textContent="\u2026";d.style.cssText="display:grid;place-items:center;color:var(--muted)";ml.appendChild(d);return}if(m.type==="video"){var v=document.createElement("video");v.muted=true;v.preload="metadata";v.setAttribute("playsinline","");v.src=m.url+"#t=0.1";d.appendChild(v);var ic=document.createElement("i");ic.innerHTML='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>';d.appendChild(ic)}else{var im=document.createElement("img");im.src=m.url;im.alt="";d.appendChild(im)}var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Remove "+m.name);b.textContent="\u00d7";b.addEventListener("click",function(){dropAt(i)});d.appendChild(b);ml.appendChild(d)});$("#rvmDW").hidden=media.length>=MAXF}
+function paint(){var ml=$("#rvmML");ml.textContent="";media.forEach(function(m,i){var d=document.createElement("div");d.className="rvm-th";if(!m.url){d.textContent=m.prog!=null?m.prog+"%":"\u2026";d.style.cssText="display:grid;place-items:center;color:var(--muted)";ml.appendChild(d);return}if(m.type==="video"){var v=document.createElement("video");v.muted=true;v.preload="metadata";v.setAttribute("playsinline","");v.src=m.url+"#t=0.1";d.appendChild(v);var ic=document.createElement("i");ic.innerHTML='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg>';d.appendChild(ic)}else{var im=document.createElement("img");im.src=m.url;im.alt="";d.appendChild(im)}var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Remove "+m.name);b.textContent="\u00d7";b.addEventListener("click",function(){dropAt(i)});d.appendChild(b);ml.appendChild(d)});$("#rvmDW").hidden=media.length>=MAXF}
 function dropAt(i){var m=media.splice(i,1)[0];if(m&&m.type==="video"&&m.url)try{URL.revokeObjectURL(m.url)}catch(x){}paint();err("");$("#rvmDW").hidden?0:$("#rvmMF").focus()}
 function pick(){var fs=[].slice.call(this.files||[]);this.value="";take(fs)}
 function take(fs){err("");
 fs.forEach(function(f){if(media.length>=MAXF){err("You can add up to 5 photos or videos.");return}
 var isV=/^video\//.test(f.type),isI=/^image\//.test(f.type);
 if(!isV&&!isI){err("Please choose photos or videos only.");return}
-if(isV){if(hasVideo()||media.some(function(m){return m.pend==="video"})){err("Please add just one video.");return}if(f.size>MAXV){err("That video is over 12 MB. Try a shorter clip.");return}addVideo(f)}else addImage(f)})}
-function addVideo(f){pending++;var tag={type:"video",pend:"video"};media.push(tag);var rd=new FileReader();rd.onerror=function(){fail(tag,"We couldn\u2019t read that video.")};rd.onload=function(){pending--;tag.pend=null;tag.data=rd.result;tag.name=f.name;tag.url=URL.createObjectURL(f);paint()};rd.readAsDataURL(f)}
+if(isV){if(hasVideo()||media.some(function(m){return m.pend==="video"})){err("Please add just one video.");return}addVideo(f,f.size>MAXV)}else addImage(f)})}
+function addVideo(f,big){pending++;var tag={type:"video",pend:"video"};media.push(tag);paint();
+function ok(b,nm){var rd=new FileReader();rd.onerror=function(){fail(tag,"We couldn\u2019t read that video.")};rd.onload=function(){pending--;tag.pend=null;tag.prog=null;tag.data=rd.result;tag.name=nm;tag.url=URL.createObjectURL(b);paint()};rd.readAsDataURL(b)}
+if(!big){ok(f,f.name);return}
+squeeze(f,function(p){tag.prog=p;paint()},function(b){ok(b,(f.name||"video").replace(/\.[^.]+$/,"")+(b.type==="video/mp4"?".mp4":".webm"))},function(m){fail(tag,m)})}
+/* Phone videos are often over the 12 MB limit. Re-record them smaller (720p, about 1.5 Mbit/s) right in the browser. The shrunken copy has no sound. */
+var MAXSEC=45,BIG="That video is over 12 MB. Try a shorter clip.";
+function squeeze(f,prog,done,bad){var T=["video/mp4;codecs=avc1","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"],mime="",cv=document.createElement("canvas");
+if(window.MediaRecorder&&MediaRecorder.isTypeSupported)for(var i=0;i<T.length;i++){if(MediaRecorder.isTypeSupported(T[i])){mime=T[i];break}}
+if(!mime||!cv.captureStream){bad(BIG);return}
+var u=URL.createObjectURL(f),v=document.createElement("video"),chunks=[],rec=null,raf=0,fin=false,guard=0,x=cv.getContext("2d");
+v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";v.src=u;
+function over(m,b){if(fin)return;fin=true;clearTimeout(guard);cancelAnimationFrame(raf);try{v.pause()}catch(e){}v.removeAttribute("src");try{v.load()}catch(e){}URL.revokeObjectURL(u);if(m)bad(m);else done(b)}
+function stop(){if(rec&&rec.state!=="inactive"){try{rec.stop()}catch(e){over(BIG)}}else over(BIG)}
+v.onerror=function(){over("We couldn\u2019t read that video. Try a different one.")};
+v.onloadedmetadata=function(){var d=v.duration,W=v.videoWidth,H=v.videoHeight;
+if(!isFinite(d)||!W||!H){over("We couldn\u2019t read that video. Try a different one.");return}
+if(d>MAXSEC){over("That video is over 12 MB and longer than "+MAXSEC+" seconds. Try a shorter clip.");return}
+var k=Math.min(1,720/Math.max(W,H));cv.width=Math.max(2,Math.round(W*k/2)*2);cv.height=Math.max(2,Math.round(H*k/2)*2);
+try{rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:1500000})}catch(e){over(BIG);return}
+rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+rec.onerror=function(){over(BIG)};
+rec.onstop=function(){var b=new Blob(chunks,{type:mime.split(";")[0]});if(!b.size||b.size>MAXV)over(BIG);else over("",b)};
+guard=setTimeout(function(){over("That video took too long to prepare. Try a shorter clip.")},(d+20)*1000);
+var pr=v.play();var go=function(){rec.start(500);(function draw(){if(fin)return;try{x.drawImage(v,0,0,cv.width,cv.height)}catch(e){}prog(Math.min(99,Math.round(v.currentTime/d*100)));raf=requestAnimationFrame(draw)})()};
+if(pr&&pr.then)pr.then(go,function(){over(BIG)});else go()};
+v.onended=stop}
 function addImage(f){pending++;var tag={type:"image"};media.push(tag);var rd=new FileReader();rd.onerror=function(){fail(tag,"We couldn\u2019t read that photo. Try a JPG or PNG.")};rd.onload=function(){var im=new Image();im.onerror=function(){fail(tag,"We couldn\u2019t read that photo. Try a JPG or PNG.")};im.onload=function(){var M=1200,w=im.width,h=im.height,k=Math.min(1,M/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);pending--;tag.data=c.toDataURL("image/jpeg",.78);tag.url=tag.data;tag.name=f.name;paint()};im.src=rd.result};rd.readAsDataURL(f)}
 function fail(tag,m){pending--;var i=media.indexOf(tag);if(i>-1)media.splice(i,1);paint();err(m)}
 function err(m,el){$("#rvmErr").textContent=m||"";if(!m){[].forEach.call(box.querySelectorAll("[aria-invalid]"),function(x){x.removeAttribute("aria-invalid")});return}if(el){if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.setAttribute("aria-invalid","true");el.focus()}}
