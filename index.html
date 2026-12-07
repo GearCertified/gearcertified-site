@@ -2561,9 +2561,9 @@ function step2(){var ta=document.createElement("textarea");ta.maxLength=500;ta.r
 tr(ta.placeholder,LANG,"en").then(function(x){ta.placeholder=x;ta.setAttribute("aria-label",x)});
 put(head("What could be improved?"),ta,row(btn("Next",1,function(){improve=ta.value.trim();step3()}),btn("Skip",0,function(){improve="";step3()})))}
 function step3(){put(head("Can we use this chat to improve Nova?","GearCertified may use your chat log to improve the chat experience."),row(btn("Yes, that\u2019s fine",1,function(){done(true)}),btn("No thanks",0,function(){done(false)})))}
-function done(c){var p={rating:rate||null,improve:improve,chatLogConsent:c,lang:LANG,time:new Date().toISOString()};
+function done(c){var p={type:"nova_feedback",rating:rate||null,improve:improve,chatLogConsent:c,lang:LANG,time:new Date().toISOString()};
 if(c)p.chatLog=LOGT.slice();
-var FB=window.GC_FEEDBACK_ENDPOINT||"https://script.google.com/macros/s/AKfycbxNC6SVFxCZP6-8DBxPkqLmBG2bUnQcZ3icuGdL294hy_K0cu3MrA8vAc1_Y_c2kroi/exec";
+var FB=window.GC_FEEDBACK_ENDPOINT||"https://script.google.com/macros/s/AKfycby7SBQVgv-j9Q5AbWMt8F6eov-gFRgoGj__U5B4zMKL8S7AAHPokkpMFvnFNIP29-OQAw/exec";
 if(FB){try{fetch(FB,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p),keepalive:true}).catch(function(){})}catch(x){}}
 else{var body="Rating: "+(rate?rate+"/5":"(not given)")+"\nWhat could be improved: "+(improve||"(none)")+"\nChat log use permitted: "+(c?"yes":"no");
 if(p.chatLog)body+="\n\n--- Chat log ---\n"+p.chatLog.map(function(m){return(m.role==="user"?"Visitor: ":"Nova: ")+m.text}).join("\n");
