@@ -31,6 +31,8 @@
 <link rel="apple-touch-icon" href="https://gearcertified.com/apple-touch-icon.png">
 <link rel="manifest" href="https://gearcertified.com/site.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gearcertified.com/#org","name":"GearCertified","alternateName":["Gear Certified","GearCertified Grips"],"url":"https://gearcertified.com/","logo":{"@type":"ImageObject","url":"https://gearcertified.com/icon-512.png","width":512,"height":512},"image":"https://gearcertified.com/share.jpg","email":"support@gearcertified.com"},{"@type":"WebSite","@id":"https://gearcertified.com/#site","url":"https://gearcertified.com/","name":"GEARCERTIFIED","alternateName":["GearCertified","Gear Certified","gearcertified.com"],"publisher":{"@id":"https://gearcertified.com/#org"},"description":"Explore gym gear designed with zero compromise. Premium fitness accessories built to last and engineered to perform better."},{"@type":"SiteNavigationElement","name":"ABOUT","url":"https://gearcertified.com/about.html"},{"@type":"SiteNavigationElement","name":"FAQ","url":"https://gearcertified.com/#faq"},{"@type":"SiteNavigationElement","name":"CONTACT US","url":"https://gearcertified.com/contact.html"}]}</script>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112.5,500..800&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2957,7 +2959,9 @@ function close(){if(!bg)return;bg.classList.remove("open");document.body.style.o
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-review]");if(!t)return;e.preventDefault();open()},true);
 window.gcOpenReview=open;
 /* approved reviews come from the review endpoint and join the strip. v:true gives the Verified badge, m = photos/videos [{t:"image"|"video",u:"https://..."}] */
-var ep=EP();if(ep&&typeof gcShowReviews==="function"){fetch(ep+(ep.indexOf("?")>-1?"&":"?")+"action=reviews").then(function(r){return r.json()}).then(function(j){var a=j&&j.reviews;if(!a||!a.length)return;a.slice(0,40).forEach(function(r){if(r&&r.t)GC_REVIEWS.push({n:String(r.n||""),d:String(r.d||""),u:+r.u||0,s:+r.s||5,h:String(r.h||""),a:String(r.a||""),t:String(r.t),v:(r.v===true||r.v==="true"),m:Array.isArray(r.m)?r.m:[]})});gcShowReviews()}).catch(function(){})}
+var ep=EP();if(ep&&typeof gcShowReviews==="function"){var CK="gc_rev_cache_v1",cached="";try{cached=localStorage.getItem(CK)||""}catch(x){}
+if(cached){try{var ca=JSON.parse(cached);if(Array.isArray(ca)&&ca.length){ca.forEach(function(r){GC_REVIEWS.push(r)});gcShowReviews()}}catch(x){cached=""}}
+fetch(ep+(ep.indexOf("?")>-1?"&":"?")+"action=reviews").then(function(r){return r.json()}).then(function(j){var a=j&&j.reviews;if(!a||!a.length)return;var out=[];a.slice(0,40).forEach(function(r){if(r&&r.t)out.push({n:String(r.n||""),d:String(r.d||""),u:+r.u||0,s:+r.s||5,h:String(r.h||""),a:String(r.a||""),t:String(r.t),v:(r.v===true||r.v==="true"),m:Array.isArray(r.m)?r.m:[]})});if(!out.length)return;var str=JSON.stringify(out);if(str===cached)return;try{localStorage.setItem(CK,str)}catch(x){}GC_REVIEWS.length=0;out.forEach(function(r){GC_REVIEWS.push(r)});gcShowReviews()}).catch(function(){})}
 })();
 </script>
 <script id="gc-hero-fit">
@@ -3192,7 +3196,7 @@ window.addEventListener("load",function(){[0,350,900].forEach(function(ms){setTi
 .gclb-who{display:flex;align-items:center;gap:12px;margin:0 0 14px}
 .gclb-av{flex:none;width:42px;height:42px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font:600 .9rem/1 Inter,system-ui,sans-serif}
 .gclb-nm{font:600 1rem/1.2 Inter,system-ui,sans-serif;color:#111}
-.gclb-vf{display:flex;align-items:center;gap:5px;margin-top:5px;font:500 .78rem/1 Inter,system-ui,sans-serif;color:#555}.gclb-vf svg{width:15px;height:15px;flex:none;display:block}.gclb-vf .vs{fill:#111}.gclb-vf .vc{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gclb .rev-ver{display:flex;width:max-content;align-items:center;gap:5px;margin-top:6px;font:600 .66rem/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#000;white-space:nowrap}.gclb .rev-ver svg{width:15px;height:15px;flex:none;display:block}.gclb .rev-ver .vs{fill:#000}.gclb .rev-ver .vc{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .gclb-sr{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px}
 .gclb-sr .st{letter-spacing:.14em;font-size:1rem;line-height:1;color:#111}
 .gclb-sr .st .off{opacity:.2}
@@ -3275,7 +3279,7 @@ else if(e.key==="Tab"){var f=[].filter.call(bg.querySelectorAll("button,iframe,v
 function fill(card){info.innerHTML="";if(!card)return;
 var nm=card.querySelector(".rev-by b"),av=card.querySelector(".rev-av"),vr=card.querySelector(".rev-ver"),sr=card.querySelector(".st"),dt=card.querySelector(".rev-dt"),h=card.querySelector("h3"),p=card.querySelector("p");
 var who=mk("div","gclb-who");who.appendChild(mk("div","gclb-av",(av&&av.textContent.trim())||(nm?nm.textContent.trim().charAt(0).toUpperCase():"")));
-var w=mk("div");w.appendChild(mk("div","gclb-nm",nm?nm.textContent.trim():"Customer"));if(vr||card.getAttribute("data-v")==="1"){var vf=mk("span","gclb-vf");vf.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="vs" cx="12" cy="12" r="11"/><path class="vc" d="M7 12.5l3.2 3.2L17 9"/></svg>';vf.appendChild(document.createTextNode("Verified Purchase"));w.appendChild(vf)}who.appendChild(w);info.appendChild(who);
+var w=mk("div");w.appendChild(mk("div","gclb-nm",nm?nm.textContent.trim():"Customer"));if(vr){var vc=vr.cloneNode(true);w.appendChild(vc)}who.appendChild(w);info.appendChild(who);
 var r=mk("div","gclb-sr");if(sr){var s=sr.cloneNode(true);r.appendChild(s)}if(dt)r.appendChild(mk("span","gclb-dt",dt.textContent.trim()));info.appendChild(r);
 if(h)info.appendChild(mk("h3","gclb-ti",h.textContent.trim()));if(p)info.appendChild(mk("p","gclb-tx",p.textContent.trim()));info.scrollTop=0}
 function hk(c){var q=function(x){var e=c.querySelector(x);return e?e.textContent:""},t=q("b")+"|"+q("h3")+"|"+q("p")+"|"+c.getAttribute("data-d"),h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return "r"+(h>>>0).toString(36)}
@@ -3299,7 +3303,7 @@ fs.onclick=function(){var f=w.requestFullscreen||w.webkitRequestFullscreen;if(do
 ["touchstart","touchend"].forEach(function(n){bar.addEventListener(n,function(e){e.stopPropagation()},{passive:true})});
 function seek(e){var r=tr.getBoundingClientRect(),d=v.duration;if(d&&r.width)v.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*d;ui()}
 var drag=false;pg.addEventListener("pointerdown",function(e){drag=true;try{pg.setPointerCapture(e.pointerId)}catch(x){}seek(e);show()});pg.addEventListener("pointermove",function(e){if(drag)seek(e)});pg.addEventListener("pointerup",function(){drag=false});pg.addEventListener("pointercancel",function(){drag=false});
-function arm(){clearTimeout(tm);tm=setTimeout(fb,6000)}
+function arm(){clearTimeout(tm);tm=setTimeout(fb,8000)}
 function fb(){k++;if(k<srcs.length){v.src=srcs[k];v.load();arm();var r=v.play();if(r&&r.catch)r.catch(function(){})}else{clearTimeout(tm);v.pause();if(id){w.innerHTML="";w.appendChild(frame(id))}}}
 v.addEventListener("error",fb);v.src=srcs[0];arm();var r0=v.play();if(r0&&r0.catch)r0.catch(function(){});ui();return w}
 function show(){var ov=st.querySelector("video");if(ov){ov.pause();ov.removeAttribute("src");ov.load()}st.innerHTML="";st.parentNode.classList.toggle("hasvid",!!items[idx].vid);var it=items[idx],m=/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)\/view$/.exec(it.href),el;
