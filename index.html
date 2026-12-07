@@ -3284,6 +3284,14 @@ video::-webkit-media-controls,video::-webkit-media-controls-enclosure,video::-we
 .gclb-pg{height:30px;padding:0 10px;align-items:flex-end;padding-bottom:6px}.gclb-tk{height:3px;background:rgba(255,255,255,.3)}
 .gclb-pp{width:56px;height:56px;margin:-28px 0 0 -28px}.gclb-pp svg{width:24px;height:24px}
 .gclb-edge{width:clamp(44px,12%,72px)}
+@media (max-width:800px) and (not (orientation:landscape) or (min-height:501px)){
+.gclb .gclb-d{display:block;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.gclb .gclb-l{display:flex;flex-direction:column}
+.gclb .gclb-sw{height:44vh;height:44dvh;min-height:220px;max-height:420px}
+.gclb .gclb-sw.hasvid{height:52vh;height:52dvh;min-height:260px;max-height:520px}
+.gclb .gclb-r{display:block;overflow:visible;height:auto;padding:16px 18px calc(110px + env(safe-area-inset-bottom))}
+.gclb .gclb-in{flex:none}
+}
 </style>
 <script>
 (function(){
@@ -3303,7 +3311,7 @@ document.body.appendChild(bg);
 st=bg.querySelector(".gclb-st");thEl=bg.querySelector(".gclb-th");info=bg.querySelector(".gclb-in");cnt=bg.querySelector(".gclb-c");pB=bg.querySelector(".gclb-p");nB=bg.querySelector(".gclb-n");
 bg.querySelector(".gclb-x").onclick=close;pB.onclick=function(){go(-1)};nB.onclick=function(){go(1)};
 bg.addEventListener("click",function(e){if(e.target===bg)close()});
-bg.addEventListener("touchmove",function(e){var t=e.target;if(t&&t.closest&&(t.closest(".gclb-r")||t.closest(".gclb-th")))return;if(e.cancelable)e.preventDefault()},{passive:false});
+bg.addEventListener("touchmove",function(e){var t=e.target;if(t&&t.closest&&(t.closest(".gclb-th")||(t.closest(".gclb-d")&&!t.closest(".gclb-st"))))return;if(e.cancelable)e.preventDefault()},{passive:false});
 st.addEventListener("pointerdown",function(e){if(items.length<2||(e.pointerType==="mouse"&&e.button!==0))return;if(e.target.closest&&e.target.closest(".gclb-vb"))return;DR={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),lock:null,dx:0}});
 st.addEventListener("pointermove",function(e){if(!DR||e.pointerId!==DR.id)return;var dx=e.clientX-DR.x,dy=e.clientY-DR.y;
 if(!DR.lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;DR.lock=Math.abs(dx)>Math.abs(dy)?"x":"y";if(DR.lock==="x"){try{st.setPointerCapture(e.pointerId)}catch(x){}}}
