@@ -262,6 +262,38 @@ body.on-about #ann.ann-wrap{display:flex!important}</style>
 }
 </style>
 <style id="gc-about-cards">#aboutPage .ab-values{align-items:stretch}#aboutPage .ab-val{display:flex;flex-direction:column;height:100%}#aboutPage .ab-val p{max-width:none}</style>
+<script>
+/* GearCertified signup client. Talks only to the NEW signup script (not Nova or reviews).
+   Paste your two values below after you deploy the script and create the Turnstile widget. */
+window.GCSIGN=(function(){
+var ENDPOINT="https://script.google.com/macros/s/AKfycbwo_ld-kShs9aP9yFwkgRHIcc-eHjo0H_EW9lT8XcTAPaBsxFAgSWgTClbkDfNObaUQ/exec",SITEKEY="0x4AAAAAAGjLzr9MwoLviv1d";
+var GENERIC="Something went wrong. Please try again.",VERIFY="We couldn\u2019t confirm you\u2019re human. Please try again.",OFF="Sign-up isn\u2019t switched on yet. Please try again soon.";
+function mk(m){var e=new Error(m);e.gc=1;return e}
+function live(){return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ENDPOINT)}
+function newToken(){try{var u=new Uint8Array(16);crypto.getRandomValues(u);return Array.prototype.map.call(u,function(b){return("0"+b.toString(16)).slice(-2)}).join("")}catch(x){return""}}
+function call(body){var ac=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ac)ac.abort()},15000);
+return fetch(ENDPOINT,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),signal:ac?ac.signal:undefined}).then(function(r){clearTimeout(t);return r.json()},function(e){clearTimeout(t);throw e})}
+var tsP=null;
+function loadTs(){if(tsP)return tsP;tsP=new Promise(function(res,rej){var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=function(){res()};s.onerror=function(){tsP=null;rej()};document.head.appendChild(s)});return tsP}
+function bot(){if(!SITEKEY||/^PASTE/.test(SITEKEY))return Promise.reject(mk(OFF));
+return loadTs().then(function(){return new Promise(function(res,rej){
+var box=document.getElementById("gcTs");if(!box){box=document.createElement("div");box.id="gcTs";box.style.cssText="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000";document.body.appendChild(box)}
+var id=null,done=false,to=setTimeout(function(){fin(rej,mk(VERIFY))},30000);
+function fin(f,v){if(done)return;done=true;clearTimeout(to);try{if(id!==null)turnstile.remove(id)}catch(x){}f(v)}
+try{id=turnstile.render(box,{sitekey:SITEKEY,appearance:"interaction-only",callback:function(t){fin(res,t)},"error-callback":function(){fin(rej,mk(VERIFY))},"timeout-callback":function(){fin(rej,mk(VERIFY))}})}catch(x){fin(rej,mk(VERIFY))}
+})},function(){throw mk(VERIFY)})}
+var MSG={busy:"We\u2019re getting a lot of sign-ups right now. Please try again in a minute.",email:"Please enter a valid email address.",verify:VERIFY};
+/* rec: {email, token, source:"popup"|"footer", method:"email"|"google", marketing:bool, proof, policyVersion, hp} */
+function subscribe(rec){if(!live())return Promise.reject(mk(OFF));
+var pre=rec.method==="google"?Promise.resolve(""):bot();
+return pre.then(function(cf){return call({action:"subscribe",email:rec.email,token:rec.token,source:rec.source,method:rec.method,marketing:!!rec.marketing,proof:rec.proof||"",cf:cf,hp:rec.hp||"",policyVersion:rec.policyVersion||""})}).then(function(j){if(j&&j.ok)return;throw mk(MSG[j&&j.error]||GENERIC)},function(e){throw(e&&e.gc)?e:mk(GENERIC)})}
+function remove(email,token){return call({action:"remove",email:email,token:token})}
+function check(email,token){return call({action:"check",email:email,token:token})}
+return{subscribe:subscribe,remove:remove,check:check,newToken:newToken,bot:bot}})();
+/* shows a spinner + label inside a button while it waits, and puts the original label back after */
+window.gcBusy=function(el,on,txt){if(!el)return;if(on){if(el.__gcH===undefined)el.__gcH=el.innerHTML;el.innerHTML='<span class="gc-spin" aria-hidden="true"></span><span>'+(txt||"Signing you up\u2026")+'</span>';el.setAttribute("aria-busy","true")}else if(el.__gcH!==undefined){el.innerHTML=el.__gcH;el.__gcH=undefined;el.removeAttribute("aria-busy")}};
+</script>
+<style id="gc-spin-css">.gc-spin{display:inline-block;flex:none;width:1em;height:1em;margin-right:.6em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:gcSpin .7s linear infinite;vertical-align:-.15em}@keyframes gcSpin{to{transform:rotate(360deg)}}</style>
 </head>
 <body>
 <header>
@@ -561,7 +593,7 @@ function posDD(){var st=dr.style;if(dr.classList.contains("home")){var g=documen
 window.addEventListener("scroll",function(){if(dr.classList.contains("dd")&&dr.classList.contains("open"))posDD()},{passive:true});
 window.addEventListener("resize",function(){document.documentElement.style.setProperty("--gc-hb",Math.round(topEdge())+"px");if(dr.classList.contains("dd")&&dr.classList.contains("open")){syncHome();posDD()}});
 window.gcSync=function(){if(dr.classList.contains("dd")&&dr.classList.contains("open")){syncHome();posDD()}};
-function openD(mode){if(window.gcSocLoad)window.gcSocLoad();document.documentElement.style.setProperty("--gc-hb",Math.round(topEdge())+"px");var su=isSignedUp();if(mode==="form")su=false;showPane(su?"coupons":"form");lastFocus=document.activeElement;/* PC + already signed up: coupon opens as a dropdown from the nav bar on the left; otherwise the focused card */var dd=false;dr.style.transition="none";dr.classList.toggle("dd",dd);dbg.classList.toggle("dd",dd);document.body.classList.toggle("gc-dd",dd);syncHome();savedY=null;if(dd)posDD();void dr.offsetWidth;setNotch();dr.style.transition="";dbg.classList.add("open");dr.classList.add("open");document.body.style.overflow=dd?"":"hidden";setTimeout(function(){var fine=window.matchMedia&&window.matchMedia("(hover: hover) and (pointer: fine)").matches;if(su){var xb=dr.querySelector("#dDone .tk-skip");if(xb)xb.focus({preventScroll:true})}else if(fine)emailEl.focus({preventScroll:true})},60)}
+function openD(mode){location.href="/#waitlist";return;/* protected sign-up lives on the home page */if(window.gcSocLoad)window.gcSocLoad();document.documentElement.style.setProperty("--gc-hb",Math.round(topEdge())+"px");var su=isSignedUp();if(mode==="form")su=false;showPane(su?"coupons":"form");lastFocus=document.activeElement;/* PC + already signed up: coupon opens as a dropdown from the nav bar on the left; otherwise the focused card */var dd=false;dr.style.transition="none";dr.classList.toggle("dd",dd);dbg.classList.toggle("dd",dd);document.body.classList.toggle("gc-dd",dd);syncHome();savedY=null;if(dd)posDD();void dr.offsetWidth;setNotch();dr.style.transition="";dbg.classList.add("open");dr.classList.add("open");document.body.style.overflow=dd?"":"hidden";setTimeout(function(){var fine=window.matchMedia&&window.matchMedia("(hover: hover) and (pointer: fine)").matches;if(su){var xb=dr.querySelector("#dDone .tk-skip");if(xb)xb.focus({preventScroll:true})}else if(fine)emailEl.focus({preventScroll:true})},60)}
 function closeD(){document.body.classList.remove("gc-dd","gc-home");document.getElementById("dErr").textContent="";dbg.classList.remove("open");dr.classList.remove("open");document.body.style.overflow="";if(savedY!==null){var y=savedY;savedY=null;if(!onAbout())window.scrollTo({top:y,behavior:"smooth"})}if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 dr.querySelector(".drawer-close").onclick=closeD;
 dbg.onclick=closeD;
@@ -634,7 +666,7 @@ shBg.onclick=closeSh;
 shGrid.addEventListener("click",function(ev){var b=ev.target.closest("button[data-a]"),a=ev.target.closest("a");if(b){var k=b.getAttribute("data-a");if(k==="copy"){copyLink();closeSh()}else if(k==="fb"){window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(SHARE_URL)+"&quote="+encodeURIComponent(SH_TEXT),"_blank","noopener,width=640,height=640");closeSh()}else if(k==="more"){if(IS_MOBILE&&navigator.share){navigator.share({text:SH_TEXT,url:SHARE_URL}).then(function(){closeSh()},function(err){if(err&&err.name==="AbortError")return;b.remove();shGrid.insertAdjacentHTML("beforeend",extraItems().map(R).join(""))})}else{b.remove();shGrid.insertAdjacentHTML("beforeend",extraItems().map(R).join(""))}}}else if(a){if(a.hasAttribute("data-ig"))igShare(ev);else if(a.hasAttribute("data-tt"))ttShare(ev);setTimeout(closeSh,200)}});
 function igShare(ev){copyLink("Message copied. Paste it in a chat on Instagram.",SH_TEXT+" "+SHARE_URL)}
 function ttShare(ev){copyLink("Message copied. Paste it in TikTok.",SH_TEXT+" "+SHARE_URL)}
-var POLICY_VERSION="2026-11-09.2";
+var POLICY_VERSION="2026-12-07.1";
 function recordConsent(email,method,proof){var rec={email:email,consentedAt:new Date().toISOString(),consentText:(document.getElementById("dConsent").checked?document.getElementById("dLegal").textContent:"No marketing consent given (box not ticked). Signed up for the discount code only."),policyVersion:POLICY_VERSION,source:"discount-signup",method:method||"email",marketingBoxTicked:document.getElementById("dConsent").checked,marketingConsent:document.getElementById("dConsent").checked?"yes":"no",list:document.getElementById("dConsent").checked?"Marketing opt-in":"Code only"};if(proof)rec.proof=proof;try{localStorage.setItem("gc_consent",JSON.stringify({consentedAt:rec.consentedAt,consentText:rec.consentText,policyVersion:rec.policyVersion}))}catch(x){}/* send the signup (email, timestamp, consent wording, policy version) to the Google Sheet; text/plain + no-cors avoids a browser preflight */try{fetch("https://script.google.com/macros/s/AKfycbwEy5-ogZTP4uPhXJqv4s1Bi1IOxr2p2etEd0pQaxd6_SewuBGo_IbeO5rufsD_oXx4Dg/exec",{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)}).catch(function(){})}catch(x){}return rec}
 (function(){
 var wrap=document.getElementById("ann"),slides=wrap.querySelectorAll(".ann-slide"),i=0,timer=null,DELAY=6000,paused=false,touchUntil=0,root=document.documentElement;
@@ -703,7 +735,7 @@ function pop(){
 if(fired)return;
 if(isSignedUp()){mark();return}
 if(document.hidden||blocked()){clearTimeout(tm);tm=setTimeout(pop,1500);return}
-openD("form")}
+/* no automatic popup: it would now leave the page */}
 if("IntersectionObserver" in window){var tg=[document.querySelector(".size"),document.getElementById("faq")].filter(Boolean);if(tg.length){io=new IntersectionObserver(function(es){for(var q=0;q<es.length;q++){if(es[q].isIntersecting){pop();return}}},{rootMargin:"0px 0px -25% 0px",threshold:0});tg.forEach(function(t){io.observe(t)})}}
 })();
 })();
@@ -855,9 +887,8 @@ function say(t,bad){msg.className="fsub-msg"+(bad?" err":"");msg.textContent=t}
 f.addEventListener("submit",function(e){e.preventDefault();say("");if(hp.value)return;var a=em.value.trim();
 if(!a){say("Please enter your email address.",1);em.focus();return}
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a)){say("Please enter a valid email address.",1);em.focus();return}
-btn.disabled=true;
-var rec={email:a,consentedAt:new Date().toISOString(),consentText:"Newsletter signup form in the site footer (launch reminder, offers and restock alerts). No separate consent notice displayed.",policyVersion:"2026-12-04.3",source:"footer-signup",method:"email",marketingConsent:"yes",list:"Marketing opt-in"};
-say("Thanks, you are subscribed.");em.value="";try{fetch("https://script.google.com/macros/s/AKfycbyFjDMxyrMG2LDc07jQtm2Hb_6zcDR337JsnMxCwCOV-HPzXiluLVLNYZyMXZ5DQiIFtw/exec",{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)}).then(function(){btn.disabled=false},function(){em.value=a;say("Sorry, we could not sign you up. Please try again.",1);btn.disabled=false})}catch(x){em.value=a;say("Sorry, we could not sign you up. Please try again.",1);btn.disabled=false}})})();
+btn.disabled=true;gcBusy(btn,true,"Subscribing\u2026");
+GCSIGN.subscribe({email:a,token:GCSIGN.newToken(),source:"footer",method:"email",marketing:true,policyVersion:"2026-12-07.1",hp:hp.value}).then(function(){say("Thank you for subscribing!");em.value=""},function(er){say((er&&er.message)||"Sorry, we could not sign you up. Please try again.",1)}).then(function(){btn.disabled=false;gcBusy(btn,false)})})})();
 </script>
 <script>
 (function(){var KEY="gc_lang",btn=document.getElementById("langBtn"),menu=document.getElementById("langList"),flagEl=document.getElementById("langFlag"),lbl=document.getElementById("langLbl");
@@ -1017,5 +1048,6 @@ addEventListener("scroll",function(){var y=Math.max(0,window.pageYOffset||0),d=y
 addEventListener("resize",function(){if(away)root.style.setProperty("--annh",bar.offsetHeight+"px")})})();
 </script>
 <style id="gc-a11y-landscape">@media (orientation:landscape) and (max-height:520px){html body #a11yPanel#a11yPanel{top:0!important;bottom:0!important;left:0!important;right:auto!important;width:min(440px,100%)!important;max-width:100%!important;height:auto!important;max-height:none!important;box-sizing:border-box;overflow:auto;z-index:2147483000!important;border-radius:0 16px 16px 0;--a11y-pl:max(14px,env(safe-area-inset-left,0px));--a11y-pr:14px;padding:0 var(--a11y-pr) calc(14px + env(safe-area-inset-bottom,0px)) var(--a11y-pl)!important}html[data-a11y-pos="right"] body #a11yPanel#a11yPanel{left:auto!important;right:0!important;border-radius:16px 0 0 16px;--a11y-pl:14px;--a11y-pr:max(14px,env(safe-area-inset-right,0px))}}</style>
+<script>/* use the protected sign-up on the home page */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-signup]");if(!a)return;e.preventDefault();e.stopImmediatePropagation();location.href="/#waitlist"},true);</script>
 </body>
 </html>
