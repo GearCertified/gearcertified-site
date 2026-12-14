@@ -3658,13 +3658,14 @@ if(h.querySelector('[aria-expanded="true"]')||y<=160||run<-24)h.classList.remove
 h.addEventListener("focusin",function(){h.classList.remove("nav-away")})})();</script>
 <style id="gc-desc-prehide">@media (max-width:700px){html.js .desc-mob-slot .desc-mob{visibility:hidden}}</style>
 <style id="gc-desc-tuck">@media (max-width:700px){
-html body .hero .desc-mob{width:100%;margin:0 0 20px;position:relative;z-index:1;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s}
-html body .hero .desc-mob.is-tucked{transform:translate3d(0,100%,0);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .3s ease .1s,visibility 0s .45s}}
+/* The accordions tuck away just above the sticky price bar. They no longer slide down past the bar (that is what made a row show up under the bar and glitch near the bottom of the screen). Instead they are wiped out inside their own box with clip-path, so nothing can ever paint below the bar. */
+html body .hero .desc-mob{width:100%;margin:0 0 20px;position:relative;z-index:1;-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0);transition:-webkit-clip-path .5s cubic-bezier(.22,1,.36,1),clip-path .5s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s}
+html body .hero .desc-mob.is-tucked{-webkit-clip-path:inset(100% 0 0 0);clip-path:inset(100% 0 0 0);opacity:0;visibility:hidden;transition:-webkit-clip-path .4s cubic-bezier(.4,0,.2,1),clip-path .4s cubic-bezier(.4,0,.2,1),opacity .25s ease .05s,visibility 0s .4s}}
 @media (prefers-reduced-motion:reduce){html body .hero .desc-mob{transition:none!important}}</style>
 <script id="gc-desc-tuck-js">/* small screens: the accordions sit above the price bar, tucked into it at the top of the page */
 (function(){var w=document.querySelector(".desc-mob"),bar=document.querySelector(".hero-actions");if(!w||!bar)return;
 var home=w.parentNode,mq=matchMedia("(max-width:700px)");
-function upd(){var y=window.pageYOffset||0,t=w.classList.contains("is-tucked");w.classList.toggle("is-tucked",mq.matches&&y<=(t?24:4))}
+function upd(){var y=window.pageYOffset||0,t=w.classList.contains("is-tucked");w.classList.toggle("is-tucked",mq.matches&&y<=(t?24:10))}
 function place(){if(mq.matches){w.style.marginTop="";bar.parentNode.insertBefore(w,bar)}else if(w.parentNode!==home)home.appendChild(w);upd()}
 addEventListener("scroll",upd,{passive:true});if(mq.addEventListener)mq.addEventListener("change",place);place()})();</script>
 <style id="gc-dark-contrast">
