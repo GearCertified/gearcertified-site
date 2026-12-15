@@ -77,6 +77,27 @@ return"They\u2019re built for two styles of training: pulling on bars and machin
 
 /* knowledge: k = keywords (prefix match; a trailing | means whole word), w = weight, a = answer, b = buttons */
 var KB=[
+/* ---- Calgary direct sale: $40 CAD, buy by email. Only answers when the question is about buying/price/availability AND mentions Calgary, Alberta, Canada or buying locally. ---- */
+{id:"calgary",k:["calgary","yyc","alberta","canada","canadian","local","nearby","in person","pick up","pickup","in town","buy","purchase","order","available","availability","in stock","sell","price","cost","how much","get a","get them","get one","ship","deliver"],w:25,
+ rq:/^(?=.*(?:calgary|\byyc\b|alberta|canada|canadian|\blocal|nearby|in person|pick ?up|in town|hand deliver))(?=.*(?:\bbuy|\bpurchas|\border|\bavailab|\bstock|\bsell|\bsold\b|\bprice|\bcost|how much|\bget\b|\bgrab\b|pick ?up|\bship|\bdeliver))/,
+ nx:/ (?:canadian|canada) dollars? | convert | exchange rate /,
+ a:function(){
+  var cal=/ (?:calgary|yyc) /.test(QN),elsewhere=/ (?:alberta|canada|canadian) /.test(QN)&&!cal,
+      pk=/ pick[ -]?up /.test(QN),dv=/ (?:deliver|delivery|delivered|ship|shipping|shipped) /.test(QN);
+  if(elsewhere)return vary("calE",[
+   "Right now the $40 CAD direct sale is only for people who live in Calgary, Canada. If that’s you, send an email to "+EMAIL+" to purchase. Anywhere else, "+(live()?"they’re live on Amazon.com at $32.95 USD.":"they launch on Amazon.com on January 15, 2027 at $32.95 USD."),
+   "The $40 CAD price is for Calgary, Canada only, and you purchase by emailing "+EMAIL+". If you’re outside Calgary, "+(live()?"you can get them on Amazon.com for $32.95 USD.":"they go live on Amazon.com on January 15, 2027, at $32.95 USD.")]);
+  if(pk&&!dv)return vary("calP",[
+   "Pickup is free! If you live in Calgary, the grips are $40 CAD and you pick them up at a location we choose. Email "+EMAIL+" to purchase. 📧",
+   "Yes, you can pick them up for free in Calgary, at a location we choose. The grips are $40 CAD, and you purchase by emailing "+EMAIL+"."]);
+  if(dv)return vary("calD",[
+   "Delivery in Calgary is priced by location, so the cost depends on where you are. The grips are $40 CAD, and pickup is free at a location we choose. Email "+EMAIL+" to purchase.",
+   "The delivery price varies depending on where in Calgary you live. If you’d rather skip it, pickup is free at a location we choose. The grips are $40 CAD, and you purchase by emailing "+EMAIL+". 📧"]);
+  return vary("calA",[
+   "Yes! If you live in Calgary, you can get GearCertified hybrid lifting grips for $40 CAD. Delivery cost depends on where in Calgary you are, and pickup is free at a location we choose. Send us an email at "+EMAIL+" to purchase. 📧",
+   "They’re available for $40 CAD if you live in Calgary, Canada. Delivery price varies by location in Calgary, and pickup is free at a spot we choose. To purchase, email us at "+EMAIL+".",
+   "Good news if you’re in Calgary: the grips are $40 CAD. Delivery varies depending on where you are, or pick them up for free at a location we choose. Email "+EMAIL+" to purchase. 🙌"])},
+ b:function(){return[{l:"Email us to purchase",h:"mailto:"+EMAIL+"?subject="+encodeURIComponent("Purchase GearCertified hybrid lifting grips (Calgary)"),p:1}]}},
 /* ---- v2 additions: customer questions that had no answer. Anything we cannot confirm says so and hands off to the team. Each answer has several variants. ---- */
 {k:["where are you based","where are you located","where is the business","where is your business","where is your company","where is gearcertified","where are you from","based in","located in","headquarter","head office","your location","your address","canadian company","are you canadian","from canada","what country are you"],w:9,
  a:function(){return vary("v2lc",["We started in Canada and operate from there. We sell GearCertified hybrid lifting grips through Amazon. I don’t have a street address to share, but our team is happy to help at support@gearcertified.com.","We’re a Canadian business: it started in Canada and is run from there. We sell the grips on Amazon, and you can reach our team at support@gearcertified.com.","Our business started and is operated in Canada. I don’t have a public street address to give you, but the contact page and support@gearcertified.com reach our team."])},b:["contact","about"]},
@@ -1375,6 +1396,7 @@ var edge=cm<16||cm>19.6;
 return{a:vary("snI",["Yes, "+d+" is inside our 5.9 to 8.1 in (15.0 to 20.6 cm) range, so they should fit you. 📏","Good news: "+d+" falls within the 5.9 to 8.1 in (15.0 to 20.6 cm) fit range, so they should fit."])+(edge?" You’re close to the edge of the range, so measure the narrowest part of your wrist, snug but not tight, to be sure.":""),b:[]}}
 var SHC=[[/ (canada|canadian|alberta|ontario|quebec|british columbia|manitoba|saskatchewan|calgary|toronto|vancouver) /,"Canada"],[/ (uk|u\.k\.|united kingdom|england|scotland|wales|britain) /,"the UK"],[/ (europe|eu) /,"Europe"],[/ (australia|aussie) /,"Australia"],[/ new zealand /,"New Zealand"],[/ mexico /,"Mexico"],[/ germany /,"Germany"],[/ france /,"France"],[/ japan /,"Japan"],[/ india /,"India"],[/ brazil /,"Brazil"],[/ ireland /,"Ireland"],[/ (spain|italy|netherlands|sweden|norway|denmark|poland) /,"your country"],[/ (uae|dubai|saudi|singapore|philippines|south africa|korea|china) /,"your country"]];
 function shipReply(text){var t=" "+String(text).toLowerCase().replace(/[\u2019']/g,"'").replace(/[^a-z0-9. ]+/g," ").replace(/\s+/g," ")+" ";
+if(/ (calgary|yyc) /.test(t))return null; /* Calgary delivery questions are answered by the Calgary entry in the knowledge base */
 if(/amazon\.|amazon (ca|uk|canada|australia|germany|france|europe)/.test(t)||!/ (ship|shipping|shipped|deliver|delivery|delivered|send|arrive|arrives|get it|get them|get these) /.test(t))return null;
 var pre=live()?"":" Orders open when they launch on January 15, 2027.";
 if(/ (how long|how fast|how soon|how quickly|when will|when would|when do|days|weeks) /.test(t))return{a:vary("shT",["I can’t promise a delivery time. Amazon shows the estimated delivery date at checkout for your address, and U.S. Prime members get free shipping on eligible items."+pre,"Delivery time depends on your location and shipping option, so I don’t want to guess. Your estimated date shows on Amazon at checkout."+pre]),b:[]};
