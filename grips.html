@@ -13,9 +13,9 @@
 <link rel="canonical" href="https://gearcertified.com/grips.html">
 
 <meta name="theme-color" content="#0b0d10"><meta name="color-scheme" content="dark light"><script>document.documentElement.className+=" js";
-/* dark is the default; the visitor's own choice (button, top right) is remembered and shared by every page */
+/* light is the default; the visitor's own choice (button, top right) is remembered and shared by every page */
 var gcT=null;try{if(/[?&]reset(=|&|$)/.test(location.search)){localStorage.removeItem("gc-theme");localStorage.removeItem("gc_theme")}gcT=localStorage.getItem("gc-theme")||localStorage.getItem("gc_theme")}catch(e){}
-document.documentElement.setAttribute("data-theme",gcT==="light"?"light":"dark");</script>
+document.documentElement.setAttribute("data-theme",gcT==="dark"?"dark":"light");</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hybrid Lifting Grips &amp; Weightlifting Grips | GearCertified">
 <meta property="og:description" content="Hybrid weightlifting grips with fast wrap and release, 7 mm neoprene wrist padding and a stainless steel triangle ring. Launching Jan 15 on Amazon.">
@@ -1622,7 +1622,8 @@ function swap(){r.classList.add("theme-switch");var d=!dark();r.setAttribute("da
 function done(){if(id===n)r.classList.remove("theme-switch")}
 if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.startViewTransition(swap).finished.then(done,done)}
 else{swap();void r.offsetWidth;requestAnimationFrame(done)}});
-window.addEventListener("storage",function(e){if(e.key==="gc-theme"&&e.newValue){r.setAttribute("data-theme",e.newValue==="light"?"light":"dark");sync()}});
+window.addEventListener("pageshow",function(){var t=null;try{t=localStorage.getItem("gc-theme")}catch(x){}if(t){r.setAttribute("data-theme",t==="dark"?"dark":"light");sync()}});
+window.addEventListener("storage",function(e){if(e.key==="gc-theme"&&e.newValue){r.setAttribute("data-theme",e.newValue==="dark"?"dark":"light");sync()}});
 sync()})();</script>
 
 
