@@ -1690,22 +1690,6 @@ f.scrollIntoView({behavior:"smooth",block:"center"});var i=f.querySelector('inpu
 
 
 
-<script id="gc-peek">
-(function(){
-  if(!matchMedia('(min-width:961px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var box=document.querySelector('.hero-grid .shot .slides');
-  if(!box||box.children.length<2||!box.animate)return;
-  var touched=false;
-  ['pointerdown','keydown','wheel'].forEach(function(t){addEventListener(t,function(){touched=true},{once:true,passive:true})});
-  setTimeout(function(){
-    var c=document.documentElement.classList;
-    if(touched||document.hidden||box.scrollLeft>2||['a11y-anim','a11y-seizure','a11y-adhd','a11y-cognitive'].some(function(n){return c.contains(n)}))return;
-    [].forEach.call(box.children,function(el){
-      el.animate([{transform:'translateX(0)'},{transform:'translateX(-56px)',offset:.4},{transform:'translateX(-56px)',offset:.6},{transform:'translateX(0)'}],{duration:1100,easing:'ease-in-out'});
-    });
-  },1500);
-})();
-</script>
 
 
 
