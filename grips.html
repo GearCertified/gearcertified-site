@@ -1706,7 +1706,7 @@ f.scrollIntoView({behavior:"smooth",block:"center"});var i=f.querySelector('inpu
 
 
 <script id="gc-rev-scroll">(function(){var g=document.getElementById("revGrid");if(!g)return;var x=0,last=0,hold=0,hover=false,down=false,sx=0,sl=0,moved=0,still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");
-function wait(){hold=Date.now()+1500}
+function wait(){hold=Date.now()+1000}
 g.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")hover=true});
 g.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")hover=false});
 ["touchstart","touchmove","touchend"].forEach(function(n){g.addEventListener(n,wait,{passive:true})});g.addEventListener("wheel",function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))wait()},{passive:true});g.addEventListener("focusin",function(e){try{if(e.target.matches(":focus-visible"))wait()}catch(x){}},{passive:true});
