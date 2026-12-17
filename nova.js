@@ -77,27 +77,6 @@ return"They\u2019re built for two styles of training: pulling on bars and machin
 
 /* knowledge: k = keywords (prefix match; a trailing | means whole word), w = weight, a = answer, b = buttons */
 var KB=[
-/* ---- Calgary direct sale: $40 CAD, buy by email. Only answers when the question is about buying/price/availability AND mentions Calgary, Alberta, Canada or buying locally. ---- */
-{id:"calgary",k:["calgary","yyc","alberta","canada","canadian","local","nearby","in person","pick up","pickup","in town","buy","purchase","order","available","availability","in stock","sell","price","cost","how much","get a","get them","get one","ship","deliver"],w:25,
- rq:/^(?=.*(?:calgary|\byyc\b|alberta|canada|canadian|\blocal|nearby|in person|pick ?up|in town|hand deliver))(?=.*(?:\bbuy|\bpurchas|\border|\bavailab|\bstock|\bsell|\bsold\b|\bprice|\bcost|how much|\bget\b|\bgrab\b|pick ?up|\bship|\bdeliver))/,
- nx:/ (?:canadian|canada) dollars? | convert | exchange rate /,
- a:function(){
-  var cal=/ (?:calgary|yyc) /.test(QN),elsewhere=/ (?:alberta|canada|canadian) /.test(QN)&&!cal,
-      pk=/ pick[ -]?up /.test(QN),dv=/ (?:deliver|delivery|delivered|ship|shipping|shipped) /.test(QN);
-  if(elsewhere)return vary("calE",[
-   "Right now the $40 CAD direct sale is only for people who live in Calgary, Canada. If that’s you, send an email to "+EMAIL+" to purchase. Anywhere else, "+(live()?"they’re live on Amazon.com at $32.95 USD.":"they launch on Amazon.com on January 15, 2027 at $32.95 USD."),
-   "The $40 CAD price is for Calgary, Canada only, and you purchase by emailing "+EMAIL+". If you’re outside Calgary, "+(live()?"you can get them on Amazon.com for $32.95 USD.":"they go live on Amazon.com on January 15, 2027, at $32.95 USD.")]);
-  if(pk&&!dv)return vary("calP",[
-   "Pickup is free! If you live in Calgary, the grips are $40 CAD and you pick them up at a location we choose. Email "+EMAIL+" to purchase. 📧",
-   "Yes, you can pick them up for free in Calgary, at a location we choose. The grips are $40 CAD, and you purchase by emailing "+EMAIL+"."]);
-  if(dv)return vary("calD",[
-   "Delivery in Calgary is priced by location, so the cost depends on where you are. The grips are $40 CAD, and pickup is free at a location we choose. Email "+EMAIL+" to purchase.",
-   "The delivery price varies depending on where in Calgary you live. If you’d rather skip it, pickup is free at a location we choose. The grips are $40 CAD, and you purchase by emailing "+EMAIL+". 📧"]);
-  return vary("calA",[
-   "Yes! If you live in Calgary, you can get GearCertified hybrid lifting grips for $40 CAD. Delivery cost depends on where in Calgary you are, and pickup is free at a location we choose. Send us an email at "+EMAIL+" to purchase. 📧",
-   "They’re available for $40 CAD if you live in Calgary, Canada. Delivery price varies by location in Calgary, and pickup is free at a spot we choose. To purchase, email us at "+EMAIL+".",
-   "Good news if you’re in Calgary: the grips are $40 CAD. Delivery varies depending on where you are, or pick them up for free at a location we choose. Email "+EMAIL+" to purchase. 🙌"])},
- b:function(){return[{l:"Email us to purchase",h:"mailto:"+EMAIL+"?subject="+encodeURIComponent("Purchase GearCertified hybrid lifting grips (Calgary)"),p:1}]}},
 /* ---- v2 additions: customer questions that had no answer. Anything we cannot confirm says so and hands off to the team. Each answer has several variants. ---- */
 {k:["where are you based","where are you located","where is the business","where is your business","where is your company","where is gearcertified","where are you from","based in","located in","headquarter","head office","your location","your address","canadian company","are you canadian","from canada","what country are you"],w:9,
  a:function(){return vary("v2lc",["We started in Canada and operate from there. We sell GearCertified hybrid lifting grips through Amazon. I don’t have a street address to share, but our team is happy to help at support@gearcertified.com.","We’re a Canadian business: it started in Canada and is run from there. We sell the grips on Amazon, and you can reach our team at support@gearcertified.com.","Our business started and is operated in Canada. I don’t have a public street address to give you, but the contact page and support@gearcertified.com reach our team."])},b:["contact","about"]},
@@ -163,7 +142,7 @@ var KB=[
 {k:["certified","certification","certify","approved by","approval","who tested","lab test","lab-tested","third party","third-party","independent test","safety test","safety tested","are they tested","been tested","were they tested","gearcertified mean","called gearcertified","name gearcertified","why gearcertified","brand name","why certified"],w:8,
  a:function(){return vary("v2ce",["GearCertified is simply our brand name, not a certification. We started in Canada and operate from there. What I can say is the grips are designed and tested by athletes.","Good question! “Certified” is just part of the brand name, GearCertified, and doesn’t refer to a third-party certification. We’re a Canadian-run business, and the grips are designed and tested by athletes.","It’s our brand name rather than a certification or lab approval. We started in Canada and operate from there. For anything more specific about testing, our team can help through the contact page."])},b:["contact","about"]},
 {k:["video","videos","demo video","tutorial","how-to video","watch a"],w:7,
- a:function(){var l=document.getElementById("vidLbl"),soon=l&&/soon/i.test(l.textContent);return soon?vary("v2vs",["The product video is coming soon and will appear in the product gallery at the top of the page. Until then, the printed user guide and my step-by-step tips cover how to wear and use them.","It isn’t up yet, but it’s coming and will show in the product gallery at the top. In the meantime I can walk you through wearing and using them."]):vary("v2vl",["You can watch it in the product gallery at the top of the page, or tap Product Video under the photos.","It’s in the product gallery at the top of the page. Tap Product Video under the photos to play it."])},b:[]},
+ a:function(){var l=document.getElementById("vidLbl"),soon=l&&/soon/i.test(l.textContent);return soon?vary("v2vs",["The product video is coming soon and will appear in the product gallery at the top of the page. Until then, the printed user guide and my step-by-step tips cover how to wear and use them.","It isn’t up yet, but it’s coming and will show in the product gallery at the top. In the meantime I can walk you through wearing and using them."]):vary("v2vl",["You can watch it in the product gallery at the top of the page.","It’s in the product gallery at the top of the page."])},b:[]},
 {k:["share this","share the page","share with a friend","send to a friend","send this to","tell a friend","refer a friend","share link","copy link"],w:7,
  a:function(){return vary("v2sh",["Use the Share button next to the product photos (or in the menu on mobile) to send the page to a friend, or copy the link from your browser.","Tap Share beside the product photos, or in the menu on mobile. You can also just copy the page link from your browser."])},b:[]},
 {k:["recommend a workout","workout plan","workout routine","pull day","back day","back workout"],w:6,
@@ -238,7 +217,7 @@ var KB=[
 {k:["guarantee","guaranteed","warranty","warranties","money back","money-back","lifetime","satisfaction"],w:6,
  a:function(){return"Returns and refunds go through Amazon, with a 30-day return window (the Amazon listing shows the exact terms). If something is wrong with the grips themselves, our team will help through the contact page."},b:["contact"]},
 {k:["leave a review","write a review","submit a review","post a review","give a review","add a review","how do i review","how to review","review the grips","review my order","leave review","write review","where do i review","can i review","can i leave a review"],w:9,
- a:function(){return vary("rvH",["Yes, you can. Tap the Leave a review button just above the FAQ on this page, fill in your rating and review. You can add photos of your GearCertified hybrid lifting grips, and if you add your Amazon order number and we can match it to an order, your review gets a Verified purchase badge. We publish reviews only after we’ve checked and approved them.","Happy to help with that. Use the Leave a review button on this page (it’s also in the footer). Photos and videos are optional, and if you add your Amazon order number and we can match it to an order, your review gets a Verified purchase badge. It goes live once we’ve approved it."])},b:[]},
+ a:function(){return vary("rvH",["Yes, you can. Tap the Write a review button at the top of the reviews section on this page, fill in your rating and review. You can add photos of your GearCertified hybrid lifting grips, and if you add your Amazon order number and we can match it to an order, your review gets a Verified Review badge. We publish reviews only after we’ve checked and approved them.","Happy to help with that. Use the Leave a review button on this page (it’s also in the footer). Photos and videos are optional, and if you add your Amazon order number and we can match it to an order, your review gets a Verified Review badge. It goes live once we’ve approved it."])},b:[]},
 {k:["dropship","drop ship","dropshipped","dropshipping","drop shipped","drop shipping","white label","whitelabel","private label","rebrand","rebranded","re-brand","resell","resold","reseller","resale","from alibaba","from aliexpress","from temu","off alibaba","off aliexpress","off temu","alibaba","knock off","knockoff","knock-off","knockoffs","copy of","copied","copycat","copy cat","clone","cloned","imitation","imitate","cheap copy","cheap quality","cheaply made","cheap material","cheap materials","cheap product","cheap strap","cheap straps","looks cheap","feels cheap","low quality","low-quality","poor quality","made in china","made in asia","manufactured in china","where in china","what part of china","which part of china","city in china","province in china","which factory","what factory","factory name","factory location","name of the factory","which supplier","your supplier","who is the supplier","which manufacturer","what manufacturer","name of the manufacturer","who is the manufacturer","where are they made","where is it made","where are these made","where are the grips made","where is this made","where do you make","where do they make","who makes them","country of origin","made in usa","made in america","made in canada","made overseas","made abroad","manufactured","manufacture","manufacturing","generic","off the shelf","off-the-shelf","mass produced","mass-produced","stock product","nothing special","same as the others","same as other","same as every","just like the others","how long did it take","how long have you been","how long has this been","in the making","how many versions","how many prototypes","prototype","prototypes","your own design","own design","who designed","who designs","did you design","did you make","did you create","did you invent","designed it yourself","your own idea"],w:10,
  a:function(){var q=QN;
   if(/ (dropship|dropshipped|dropshipping|drop ship|drop shipped|drop shipping) /.test(q))return "No, GearCertified hybrid lifting grips aren’t a dropshipped item.";
@@ -1396,7 +1375,6 @@ var edge=cm<16||cm>19.6;
 return{a:vary("snI",["Yes, "+d+" is inside our 5.9 to 8.1 in (15.0 to 20.6 cm) range, so they should fit you. 📏","Good news: "+d+" falls within the 5.9 to 8.1 in (15.0 to 20.6 cm) fit range, so they should fit."])+(edge?" You’re close to the edge of the range, so measure the narrowest part of your wrist, snug but not tight, to be sure.":""),b:[]}}
 var SHC=[[/ (canada|canadian|alberta|ontario|quebec|british columbia|manitoba|saskatchewan|calgary|toronto|vancouver) /,"Canada"],[/ (uk|u\.k\.|united kingdom|england|scotland|wales|britain) /,"the UK"],[/ (europe|eu) /,"Europe"],[/ (australia|aussie) /,"Australia"],[/ new zealand /,"New Zealand"],[/ mexico /,"Mexico"],[/ germany /,"Germany"],[/ france /,"France"],[/ japan /,"Japan"],[/ india /,"India"],[/ brazil /,"Brazil"],[/ ireland /,"Ireland"],[/ (spain|italy|netherlands|sweden|norway|denmark|poland) /,"your country"],[/ (uae|dubai|saudi|singapore|philippines|south africa|korea|china) /,"your country"]];
 function shipReply(text){var t=" "+String(text).toLowerCase().replace(/[\u2019']/g,"'").replace(/[^a-z0-9. ]+/g," ").replace(/\s+/g," ")+" ";
-if(/ (calgary|yyc) /.test(t))return null; /* Calgary delivery questions are answered by the Calgary entry in the knowledge base */
 if(/amazon\.|amazon (ca|uk|canada|australia|germany|france|europe)/.test(t)||!/ (ship|shipping|shipped|deliver|delivery|delivered|send|arrive|arrives|get it|get them|get these) /.test(t))return null;
 var pre=live()?"":" Orders open when they launch on January 15, 2027.";
 if(/ (how long|how fast|how soon|how quickly|when will|when would|when do|days|weeks) /.test(t))return{a:vary("shT",["I can’t promise a delivery time. Amazon shows the estimated delivery date at checkout for your address, and U.S. Prime members get free shipping on eligible items."+pre,"Delivery time depends on your location and shipping option, so I don’t want to guess. Your estimated date shows on Amazon at checkout."+pre]),b:[]};
@@ -1684,7 +1662,7 @@ tr(g,l,"en").then(function(x){if(gen!==GEN)return;msg(x,"bot",g);chips()})}
 function bottom(){log.scrollTop=log.scrollHeight}
 function msg(t,who,en){LOGT.push({role:who==="bot"?"assistant":"user",text:who==="bot"?(en||t):t});var m=document.createElement("div");m.className="gcc-m "+who;m.textContent=t;m.setAttribute("dir","auto");if(who==="bot")m.dataset.en=en||t;log.appendChild(m);bottom();return m}
 var MQ=window.matchMedia?window.matchMedia("(max-width:700px)"):{matches:false};
-function fit(){var vv=window.visualViewport,on=MQ.matches&&box.classList.contains("open");document.documentElement.classList.toggle("gc-chat-open",on);if(on){document.documentElement.style.overflow="hidden";if(vv){var kb=window.innerHeight-vv.height>120;box.classList.toggle("gc-kb",kb);var h=kb?vv.height-12:Math.min(560,vv.height-40);box.style.height=h+"px";box.style.bottom="auto";box.style.top=kb?(vv.offsetTop+6)+"px":(vv.offsetTop+vv.height-h-24)+"px"}bottom()}else{box.classList.remove("gc-kb");document.documentElement.style.overflow="";box.style.height="";box.style.top="";box.style.bottom=""}}
+function fit(){var vv=window.visualViewport,on=MQ.matches&&box.classList.contains("open");document.documentElement.classList.toggle("gc-chat-open",on);if(on){document.documentElement.style.overflow="hidden";if(vv){var kb=window.innerHeight-vv.height>120;box.classList.toggle("gc-kb",kb);var h=kb?vv.height-12:Math.min(680,Math.round(vv.height*.88));box.style.height=h+"px";box.style.bottom="auto";box.style.top=kb?(vv.offsetTop+6)+"px":(vv.offsetTop+vv.height-h)+"px"}bottom()}else{box.classList.remove("gc-kb");document.documentElement.style.overflow="";box.style.height="";box.style.top="";box.style.bottom=""}}
 if(window.visualViewport){window.visualViewport.addEventListener("resize",fit);window.visualViewport.addEventListener("scroll",fit)}
 if(MQ.addEventListener)MQ.addEventListener("change",fit);
 function close(f){box.classList.remove("open");fit();btn.setAttribute("aria-expanded","false");if(f!==false)btn.focus()}
@@ -1712,60 +1690,4 @@ inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault(
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("open"))close()});
 /* mobile: tapping anywhere outside the chat card closes it (the tap only dismisses, it does not click through to the page) */
 document.addEventListener("click",function(e){if(!MQ.matches||!box.classList.contains("open"))return;if(box.contains(e.target)||btn.contains(e.target))return;e.preventDefault();e.stopPropagation();close(false)},true);
-})();
-
-/* ===== Shared by every page: keep the chat button clear of the buy buttons, and open Nova from a #nova link ===== */
-(function(){
-if(window.__gcNovaDock)return;window.__gcNovaDock=1;
-var R=document.documentElement,btn=null,probe=null,pend=0,last=-1,GAP=10;
-function inset(){
-  if(!document.body)return 0;
-  if(!probe){probe=document.createElement("div");probe.setAttribute("aria-hidden","true");probe.style.cssText="position:fixed;left:0;bottom:0;width:0;height:0;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";document.body.appendChild(probe)}
-  return parseFloat(getComputedStyle(probe).paddingBottom)||0
-}
-function set(v){v=Math.max(0,Math.round(v));if(v===last)return;last=v;if(v)R.style.setProperty("--gc-nova-lift",v+"px");else R.style.removeProperty("--gc-nova-lift")}
-function shown(el){var c=getComputedStyle(el);return c.display!=="none"&&c.visibility!=="hidden"}
-function calc(){
-  pend=0;
-  btn=btn||document.getElementById("gcChatBtn");
-  if(!btn){return}
-  var cs=getComputedStyle(btn);
-  if(cs.display==="none"||cs.visibility==="hidden"){set(0);return}
-  var vh=innerHeight,vw=R.clientWidth||innerWidth,h=btn.offsetHeight||56,w=btn.offsetWidth||56,rt=parseFloat(cs.right)||8,base=8+inset();
-  /* where the button sits when nothing is in its way */
-  var zoneTop=vh-base-h-4,zoneBot=vh-base+2,x1=vw-rt+4,x0=vw-rt-w-4,need=0,els=[];
-  var stk=document.getElementById("stk");
-  if(stk&&shown(stk))els.push(stk);                       /* the sticky buy bar (slides in and out) */
-  if((window.pageYOffset||0)<8){                          /* buy buttons in the first screen: only while the page is at the top */
-    [].forEach.call(document.querySelectorAll("#stkIn,.hero-actions,.launch-cta"),function(e){if(shown(e))els.push(e)})
-  }
-  els.forEach(function(e){
-    var r=e.getBoundingClientRect();
-    if(r.width>0&&r.height>0&&r.bottom>zoneTop&&r.top<zoneBot&&r.right>x0&&r.left<x1)need=Math.max(need,vh-r.top+GAP-base)
-  });
-  set(Math.min(need,vh*.5))
-}
-function q(){if(!pend){pend=1;requestAnimationFrame(calc)}}
-function burst(){var t0=performance.now();(function f(){calc();if(performance.now()-t0<550)requestAnimationFrame(f)})()}   /* follow the bar while it slides */
-addEventListener("scroll",q,{passive:true});addEventListener("resize",q);addEventListener("orientationchange",q);addEventListener("load",q);
-if(window.visualViewport)visualViewport.addEventListener("resize",q);
-document.addEventListener("transitionend",function(e){if(e.target&&e.target.id==="stk")q()},true);
-function watch(){
-  if(!window.MutationObserver)return;
-  var mo=new MutationObserver(burst),stk=document.getElementById("stk");
-  if(stk)mo.observe(stk,{attributes:true,attributeFilter:["class","style","hidden"]});
-  mo.observe(document.body,{attributes:true,attributeFilter:["class"]});
-  var tries=0,t=setInterval(function(){var b=document.getElementById("gcChatBtn");if(b&&!btn){btn=b;q()}if(b||++tries>20)clearInterval(t)},250)
-}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watch);else watch();
-setInterval(q,1500);q();
-
-/* a link or address ending in #nova opens the chat (works on any page that loads this file) */
-function nova(){
-  if(location.hash!=="#nova")return;
-  var b=document.getElementById("gcChatBtn");if(!b)return;
-  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
-  if(b.getAttribute("aria-expanded")!=="true")b.click()
-}
-addEventListener("load",nova);addEventListener("hashchange",nova);
 })();
